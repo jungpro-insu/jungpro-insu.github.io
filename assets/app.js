@@ -999,48 +999,57 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     countView(slug);
     loadFromServer();
   }
-  /* ------------------------------------------------ 큰 그림(fig-wide)은 같은 화면에서 확대하고, 다시 누르면 닫는다 */
-  document.querySelectorAll(".post-body .fig-wide a").forEach(function (link) {
-    var thumb = link.querySelector("img");
+  /* ------------------------------------------------ 큰 그림(fig-wide)은 같은 화면에서 확대하고, 다시 누르면 닫는다
+     링크(a)로 만들면 삼성 인터넷이 새 창(팝업)으로도 열려고 하므로 button 을 쓴다. */
+  var zoomBox = null;
+  var zoomFrom = null;
+  var zoomClosedAt = 0;
+  function closeZoom(fromBack) {
+    if (!zoomBox) return;
+    zoomBox.remove();
+    zoomBox = null;
+    zoomClosedAt = Date.now();
+    root.classList.remove("is-zoomed");
+    if (zoomFrom) zoomFrom.focus({ preventScroll: true });
+    // 뒤로 가기로 닫은 것이 아니면, 열 때 넣어 둔 기록을 치운다
+    if (!fromBack && history.state && history.state.zoom) history.back();
+  }
+  window.addEventListener("popstate", function () { closeZoom(true); });
+  document.addEventListener("keydown", function (e) {
+    if (!zoomBox) return;
+    if (e.key === "Escape") closeZoom(false);
+    if (e.key === "Tab") { e.preventDefault(); zoomBox.querySelector("button").focus(); }
+  });
+  document.querySelectorAll(".post-body .zoom-open").forEach(function (opener) {
+    var thumb = opener.querySelector("img");
     if (!thumb) return;
-    link.addEventListener("click", function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      var box = document.createElement("div");
-      box.className = "zoom-box";
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-modal", "true");
-      box.setAttribute("aria-label", "크게 보기");
+    opener.addEventListener("click", function () {
+      if (zoomBox || Date.now() - zoomClosedAt < 400) return;
+      zoomFrom = opener;
+      zoomBox = document.createElement("div");
+      zoomBox.className = "zoom-box";
+      zoomBox.setAttribute("role", "dialog");
+      zoomBox.setAttribute("aria-modal", "true");
+      zoomBox.setAttribute("aria-label", "크게 보기");
       var img = document.createElement("img");
-      img.src = link.href;
+      img.src = thumb.src;
       img.alt = thumb.alt;
       var close = document.createElement("button");
       close.type = "button";
       close.className = "zoom-close";
       close.setAttribute("aria-label", "닫기");
       close.textContent = "×";
-      box.appendChild(img);
-      box.appendChild(close);
-      document.body.appendChild(box);
+      zoomBox.appendChild(img);
+      zoomBox.appendChild(close);
+      zoomBox.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeZoom(false);
+      });
+      document.body.appendChild(zoomBox);
       root.classList.add("is-zoomed");
       close.focus({ preventScroll: true });
-
-      // 휴대폰의 뒤로 가기로도 닫히게 한다
-      history.pushState({ zoom: true }, "");
-      function onPop() {
-        window.removeEventListener("popstate", onPop);
-        document.removeEventListener("keydown", onKey);
-        box.remove();
-        root.classList.remove("is-zoomed");
-        link.focus({ preventScroll: true });
-      }
-      function onKey(ev) {
-        if (ev.key === "Escape") history.back();
-        if (ev.key === "Tab") { ev.preventDefault(); close.focus(); }
-      }
-      window.addEventListener("popstate", onPop);
-      document.addEventListener("keydown", onKey);
-      box.addEventListener("click", function () { history.back(); }, { once: true });
+      history.pushState({ zoom: true }, "");  // 휴대폰의 뒤로 가기로도 닫히게 한다
     });
   });
 
