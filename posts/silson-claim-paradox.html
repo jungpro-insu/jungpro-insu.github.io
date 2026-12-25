@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko" data-base="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="2027년 1분기부터 실손24에서 지난 3년간 청구하지 않은 실손보험금을 찾아 안내할 예정입니다. 4세대·5세대 실손은 비급여 보험금 수령액이 구간 경계를 넘으면 비급여 보험료가 계단식으로 할증됩니다. 5단계 구조와 산정 기간, 2년 무사고 할인, 5세대 차등제, 새로 시행된 계약전환·선택형 할인까지 정리했습니다.">
+  <link rel="canonical" href="https://jungpro-insu.github.io/posts/silson-claim-paradox.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="정프로의 별별 이야기">
+  <meta property="og:title" content="실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배? · 정프로의 별별 이야기">
+  <meta property="og:description" content="2027년 1분기부터 실손24에서 지난 3년간 청구하지 않은 실손보험금을 찾아 안내할 예정입니다. 4세대·5세대 실손은 비급여 보험금 수령액이 구간 경계를 넘으면 비급여 보험료가 계단식으로 할증됩니다. 5단계 구조와 산정 기간, 2년 무사고 할인, 5세대 차등제, 새로 시행된 계약전환·선택형 할인까지 정리했습니다.">
+  <meta property="og:url" content="https://jungpro-insu.github.io/posts/silson-claim-paradox.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:image" content="https://jungpro-insu.github.io/assets/og/silson-claim-paradox.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배? · 정프로의 별별 이야기</title>
+  <link rel="alternate" type="application/rss+xml" title="정프로의 별별 이야기" href="https://jungpro-insu.github.io/rss.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?", "description": "2027년 1분기부터 실손24에서 지난 3년간 청구하지 않은 실손보험금을 찾아 안내할 예정입니다. 4세대·5세대 실손은 비급여 보험금 수령액이 구간 경계를 넘으면 비급여 보험료가 계단식으로 할증됩니다. 5단계 구조와 산정 기간, 2년 무사고 할인, 5세대 차등제, 새로 시행된 계약전환·선택형 할인까지 정리했습니다.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "inLanguage": "ko", "mainEntityOfPage": "https://jungpro-insu.github.io/posts/silson-claim-paradox.html", "articleSection": "실손보험", "author": {"@type": "Person", "name": "정프로", "url": "https://jungpro-insu.github.io/"}, "publisher": {"@type": "Organization", "name": "정프로의 별별 이야기", "url": "https://jungpro-insu.github.io/"}, "image": ["https://jungpro-insu.github.io/assets/og/silson-claim-paradox.png"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "아카이브", "item": "https://jungpro-insu.github.io/"}, {"@type": "ListItem", "position": 2, "name": "실손보험", "item": "https://jungpro-insu.github.io/category/silson.html"}, {"@type": "ListItem", "position": 3, "name": "실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  
+<aside class="sidebar" id="sidebar" aria-label="자료 메뉴">
+  <div class="sidebar-top">
+    <a class="brand" href="../index.html">
+      <span class="brand-title">정프로의 별별 이야기</span>
+      <span class="brand-sub">보험·부동산·AI, 소소한 일상</span>
+    </a>
+    <button class="sidebar-close" id="sidebar-close" type="button" aria-label="메뉴 닫기">×</button>
+  </div>
+
+  <div class="search-wrap">
+    <form class="search-form" action="../search.html" method="get" role="search">
+      <input id="search-input" name="q" type="search" placeholder="검색: 실손, 재가입, 치아" aria-label="자료 검색" autocomplete="off">
+    </form>
+    <div class="quick-results" id="quick-results" hidden></div>
+  </div>
+
+  <nav class="nav" aria-label="주제별 메뉴">
+    <a class="nav-link" href="../index.html" data-nav-count="all"><span>아카이브</span><span class="nav-count">7</span></a>
+    <div class="nav-heading">주제</div>
+    <a class="nav-link nav-group" href="../category/insurance.html" data-nav-count="silson,health,fire,dental,disease"><span>보험</span><span class="nav-count">6</span></a><div class="nav-subs"><a class="nav-link nav-sub is-active" href="../category/silson.html" data-nav-count="silson"><span>실손보험</span><span class="nav-count">2</span></a><a class="nav-link nav-sub" href="../category/health.html" data-nav-count="health"><span>건강보험</span><span class="nav-count">1</span></a><a class="nav-link nav-sub" href="../category/fire.html" data-nav-count="fire"><span>화재보험</span><span class="nav-count">1</span></a><a class="nav-link nav-sub" href="../category/dental.html" data-nav-count="dental"><span>치아보험</span><span class="nav-count">1</span></a><a class="nav-link nav-sub" href="../category/disease.html" data-nav-count="disease"><span>질병·의학 정보</span><span class="nav-count">1</span></a></div><a class="nav-link nav-group" href="../category/ai-trend.html" data-nav-count="ai-trend"><span>AI</span><span class="nav-count">1</span></a>
+  </nav>
+
+  <div class="sidebar-recent" data-sidebar-posts data-limit="5">
+    <div class="nav-heading" data-sidebar-heading>최근 글</div>
+    <a class="recent-item" href="../posts/tertiary-hospital-2027.html" data-post-slug="tertiary-hospital-2027"><span class="recent-date">2026-12-25</span><span class="recent-title">2027년 상급종합병원 변경 10곳, 내 보험금은 어떻게 달라질까?</span></a>
+<a class="recent-item" href="../posts/silson-claim-paradox.html" data-post-slug="silson-claim-paradox"><span class="recent-date">2026-12-20</span><span class="recent-title">실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?</span></a>
+<a class="recent-item" href="../posts/ai-agent-era-future-of-pc.html" data-post-slug="ai-agent-era-future-of-pc"><span class="recent-date">2026-12-19</span><span class="recent-title">AI 에이전트 시대, PC 앞에 앉는 시간은 줄어든다 — 피클·뮤즈·닷츠·클로드 듀엣과 PC의 역할 변화</span></a>
+<a class="recent-item" href="../posts/dental-insurance-guide.html" data-post-slug="dental-insurance-guide"><span class="recent-date">2026-12-18</span><span class="recent-title">치아보험, 왜 따로 준비해야 할까요?</span></a>
+<a class="recent-item" href="../posts/congenital-esophageal-atresia-tef.html" data-post-slug="congenital-esophageal-atresia-tef"><span class="recent-date">2026-12-18</span><span class="recent-title">식도기관루를 동반한 선천성 식도폐쇄 — 20년간 51례 치료경험 논문 요약</span></a>
+<a class="recent-item" href="../posts/family-fire-fine.html" data-post-slug="family-fire-fine" hidden><span class="recent-date">2026-12-15</span><span class="recent-title">가족화재벌금 피보험자 범위 - 현대해상 Hi2504</span></a>
+<a class="recent-item" href="../posts/silson-rejoin.html" data-post-slug="silson-rejoin" hidden><span class="recent-date">2026-08-26</span><span class="recent-title">실손보험 재가입 주기와 1~5세대 차이 — 2026년 기준</span></a>
+  </div>
+
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="topbar-title" href="../index.html">정프로의 별별 이야기</a>
+      <span class="topbar-sub">보험·부동산·AI, 소소한 일상</span>
+      <a class="topbar-post" href="#main" title="글 맨 위로">실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?</a>
+    </header>
+    <main class="main" id="main">
+
+      <article class="post">
+        <div class="visibility-notice" data-visibility-notice role="status" hidden>
+          <p class="visibility-notice-title">비공개로 전환된 글입니다.</p>
+          <p class="visibility-notice-sub">운영자가 잠시 내려 둔 글입니다.</p>
+        </div>
+        <header class="post-header">
+          <nav class="breadcrumb" aria-label="위치">
+            <a href="../index.html">아카이브</a><span aria-hidden="true">›</span>
+            <a href="../category/silson.html">실손보험</a>
+          </nav>
+          <h1 class="post-title">실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?</h1>
+          <div class="post-meta">
+            <time datetime="2026-12-20">2026년 12월 20일</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <a class="chip" href="../category/silson.html">실손보험</a>
+          </div>
+        </header>
+
+        <div class="post-body">
+<p>2027년 1분기부터 실손보험 청구 전산화 서비스 '실손24'에서 지난 3년간 청구하지 않은 실손보험금을 찾아 주는 서비스가 도입될 예정입니다. 그런데 4세대·5세대 실손 가입자는 비급여 보험금을 조금 더 받는 순간, 다음 갱신 때 비급여 보험료가 계단식으로 오를 수 있습니다. "1만 원 더 받고 연간 48만 원 더 내는" 일이 생길 수 있는 구조입니다.</p>
+<blockquote>
+<p>이 글은 금융위원회 보도자료·표준약관과 언론 보도를 바탕으로 한 일반 안내입니다. 실제 할인·할증률, 보장 여부, 보험료는 가입하신 상품의 약관과 상품설명서에 따라 달라질 수 있습니다.</p>
+</blockquote>
+<hr />
+<h2>1. 2027년 1분기, 실손24에서 미청구 보험금을 찾아 준다</h2>
+<p>금융위원회는 2026년 11월 19일 '실손보험 점검회의'를 열고, 실손24 앱에 <strong>'미청구 보험금 찾기'</strong> 서비스를 <strong>2027년 1분기 중</strong> 도입할 계획이라고 밝혔습니다. 관련 기관의 시스템 개발과 법령 개정이 전제된 계획입니다.</p>
+<ul>
+<li><strong>왜</strong>: 실손보험금은 가입자가 직접 청구해야 합니다. 다녀온 병원·약국이 기억나지 않거나 청구 절차가 번거로워 미룬 경우가 많고, 지난 3년(2024~2026년)간 청구되지 않은 실손보험금은 <strong>최대 1조 원</strong> 규모로 추정됩니다.</li>
+<li><strong>어떻게</strong>: 실손24 앱에서 금융마이데이터 조회에 동의하면, <strong>카드 결제정보(요양기관명·결제일·금액)</strong>로 과거 3년간의 진료일자를 찾고, 이를 <strong>한국신용정보원의 보험금 청구·지급정보</strong>와 대조해 청구하지 않은 내역을 안내합니다.</li>
+<li><strong>청구까지</strong>: 실손24에 연계된 병·의원에서 진료받았다면 앱 안에서 바로 보험금을 청구할 수 있습니다. 연계되지 않은 병·의원은 청구서류를 발급받아 따로 청구합니다.</li>
+</ul>
+<h3>실손24 연계 현황 (2026년 11월 18일 기준)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>규모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실손24 연계 요양기관</td>
+<td>57,258곳 (연계율 약 54.2%)</td>
+</tr>
+<tr>
+<td>실손24 가입자</td>
+<td>약 596만 명</td>
+</tr>
+<tr>
+<td>누적 청구 건수</td>
+<td>약 1,955만 건</td>
+</tr>
+</tbody>
+</table></div>
+<p>정부는 2026년 말까지 연계율을 80~90%로 높이겠다고 밝혔습니다. 실손24는 플레이스토어·앱스토어의 앱이나 네이버·토스 앱에서 이용할 수 있습니다.</p>
+<p><strong>두 가지는 미리 알아 두세요.</strong></p>
+<ul>
+<li><strong>소멸시효</strong>: 원칙적으로 보험금청구권의 소멸시효는 <strong>3년</strong>(상법 제662조)이며, 시효가 완성되면 보험금을 지급받기 어려울 수 있습니다. 기산점은 사안에 따라 달라질 수 있습니다. 서비스 도입이 2027년 1분기인 만큼 그 전에 시효가 지나는 2024년 초 진료분도 있습니다. <strong>시효가 임박한 건은 실손24를 기다리지 말고 지금 확인·청구</strong>하는 것이 좋습니다.</li>
+<li><strong>안내 금액은 확정 보험금이 아닙니다</strong>: 실손24가 찾아 주는 것은 카드 결제정보로 추정한 '미청구 가능성'입니다. 보장하지 않는 의료비, 자기부담금을 넘지 않는 의료비, 가입하지 않은 특약, 시효가 지난 의료비 등은 지급 대상이 아닐 수 있습니다. 실제 보험금은 약관과 보험사 심사로 정해집니다.</li>
+</ul>
+<h2>2. 4세대 실손의 '비급여 보험료 할인·할증' 구조</h2>
+<p>문제는 <strong>4세대 실손의 비급여 특약 보험료</strong>가 비급여 보험금 수령액에 따라 <strong>계단식으로 할인·할증</strong>된다는 점입니다.</p>
+<ul>
+<li>4세대 실손은 2021년 7월 출시된 상품으로, <strong>'급여' 주계약 + '비급여' 특약</strong> 구조입니다.</li>
+<li>2024년 7월 1일 이후 보험료 갱신 시점부터, <strong>직전 1년간 받은 비급여 보험금</strong>에 따라 5개 등급(1~5등급)으로 나눠 비급여 보험료를 차등 적용합니다.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>등급</th>
+<th>직전 1년간 비급여 보험금</th>
+<th>비급여 특약 보험료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1등급 (할인)</td>
+<td>없음</td>
+<td>할인 (약 5% 내외, 보험사별 상이)</td>
+</tr>
+<tr>
+<td>2등급 (유지)</td>
+<td>100만 원 미만</td>
+<td>변동 없음</td>
+</tr>
+<tr>
+<td>3등급 (할증)</td>
+<td>100만 원 이상 ~ 150만 원 미만</td>
+<td>+100% (요율 상대도 200%)</td>
+</tr>
+<tr>
+<td>4등급 (할증)</td>
+<td>150만 원 이상 ~ 300만 원 미만</td>
+<td>+200% (요율 상대도 300%)</td>
+</tr>
+<tr>
+<td>5등급 (할증)</td>
+<td>300만 원 이상</td>
+<td>+300% (요율 상대도 400%)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>'2배'는 비급여 특약의 순보험료 기준입니다</h3>
+<ul>
+<li>할인·할증(요율 상대도)은 <strong>비급여 특약의 순보험료</strong>에 곱해집니다. 급여 주계약 보험료에는 적용되지 않고, 전체 납입보험료가 정확히 2배·3배·4배가 되는 것은 아닙니다.</li>
+<li>나이 증가나 보험료 산출 기초율 변동에 따른 갱신 보험료 조정은 <strong>별도</strong>로 일어납니다.</li>
+<li>1등급 할인율은 해마다 할증 대상자의 할증 재원 등에 따라 정해져 <strong>회사마다 다르고, 숫자가 고정돼 있지 않습니다</strong>(보통 5% 내외).</li>
+</ul>
+<h3>어느 기간의 실적을 볼까 — '지급일' 기준입니다</h3>
+<ul>
+<li>기준은 <strong>보험료 갱신 시점 3개월 전 말일부터 직전 12개월 동안 실제로 지급된 비급여 보험금</strong>입니다. 진료일이나 청구 접수일이 아니라 <strong>보험금 지급 실적</strong>입니다.</li>
+<li>예를 들어 2027년 8월 15일 갱신되는 계약은 <strong>2026년 6월 1일 ~ 2027년 5월 31일</strong>에 지급된 비급여 보험금으로 등급을 매깁니다. 그 뒤에 지급된 보험금은 다음 해 산정에 들어갑니다.</li>
+<li>등급은 1년간만 유지되고, 매년 원점에서 다시 산정합니다.</li>
+</ul>
+<h3>빠지는 의료비와 '2년 무사고 할인'</h3>
+<ul>
+<li><strong>등급 산정에서 빠지는 것</strong>: 국민건강보험법상 <strong>산정특례 대상 질환</strong>(암, 뇌혈관·심장질환, 희귀난치성질환 등)의 비급여 의료비와 <strong>노인장기요양보험 등급 1·2등급</strong> 판정자의 비급여 의료비. (보험사에 제외 신청·증빙이 필요할 수 있습니다.)</li>
+<li><strong>2년 무사고 할인 10%</strong>: 비급여 보험료 차등제와는 <strong>별도로</strong>, 직전 2년간 비급여 보험금을 받지 않은 가입자는 다음 1년간 <strong>전체 보험료(급여+비급여)의 10%</strong>를 할인받습니다. 차등제 할인(5% 내외)과 <strong>중복</strong>해서 받을 수 있습니다. 소액의 비급여 보험금 청구가 이 할인에 영향을 줄 수 있습니다.</li>
+<li><strong>내 등급 확인</strong>: 각 보험사 홈페이지·앱에서 내 비급여 보험금 수령액, 예상 등급, 다음 할증까지 남은 금액을 확인할 수 있습니다.</li>
+</ul>
+<h2>3. 5세대 실손도 차등제가 있습니다 — '비중증 비급여 특약'만</h2>
+<p>2026년 5월 6일부터 5세대 실손보험이 판매되기 시작했습니다(16개 보험사, 신한EZ손보는 6월 1일 출시). 5세대는 급여(기본형)와 비급여를 중증(특약1)·비중증(특약2)으로 나눈 구조입니다.</p>
+<ul>
+<li>5세대의 <strong>비급여 보험료 차등제는 비중증 비급여 특약(특약2)에만</strong> 적용됩니다. <strong>중증 비급여(특약1)와 급여(기본형)는 차등 대상이 아닙니다.</strong></li>
+<li>구간은 4세대와 같습니다 — 100만·150만·300만 원 기준 5단계(+100%·+200%·+300%).</li>
+<li>다만 5세대 특약2 차등제는 약관상 <strong>2028년 5월 6일 이후 갱신도래계약부터</strong> 적용됩니다. 당장 오르는 구조는 아닙니다.</li>
+<li>5세대도 <strong>직전 2년간 특약2 보험금을 받지 않으면 다음 1년 전체 보험료(주계약+가입특약)의 10%</strong>를 할인하는 무사고 할인이 있습니다.</li>
+<li>5세대 특약2에서 받은 보험금이 2028년 5월 이후 갱신 보험료에 반영될 수 있으므로, 5세대 가입자도 청구 전 확인 대상입니다.</li>
+</ul>
+<h2>4. 왜 '1만 원 더 받고 2배'가 될 수 있나</h2>
+<p>서울신문(2026년 12월 17일)은 구간 경계에서 생기는 '청구의 역설'을 이런 사례로 설명했습니다.</p>
+<blockquote>
+<p>월 보험료 10만 원(이 가운데 비급여 특약 보험료 4만 원)을 내는 직장인 A씨. 최근 1년간 비급여 보험금으로 99만 원을 받았는데, 미처 청구하지 못한 1만 원을 더 받아 100만 원이 되면 다음 갱신 때 비급여 보험료가 100% 할증됩니다. 월 보험료는 10만 원에서 14만 원으로 뛰고, <strong>1만 원을 더 받고 연간 48만 원을 더 내는</strong> 셈입니다.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>이 금액을 넘으면</th>
+<th>등급 변화</th>
+<th>비급여 특약 보험료가 월 4만 원이면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99만 원 → 100만 원</td>
+<td>2등급 → 3등급</td>
+<td>월 4만 원 → 8만 원 (연 +48만 원)</td>
+</tr>
+<tr>
+<td>149만 원 → 150만 원</td>
+<td>3등급 → 4등급</td>
+<td>월 8만 원 → 12만 원 (연 +48만 원)</td>
+</tr>
+<tr>
+<td>299만 원 → 300만 원</td>
+<td>4등급 → 5등급</td>
+<td>월 12만 원 → 16만 원 (연 +48만 원)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>위 표는 할인·할증 외의 보험료 변동 요인을 제외한 단순 계산 예시입니다. 할인·할증은 비급여 특약의 순보험료에 적용되며, 갱신 때는 연령 증가와 기초율 변동 등이 함께 반영됩니다.</p>
+</blockquote>
+<h3>'언제 받느냐'도 영향을 줍니다</h3>
+<p>3년 동안 매년 40만 원씩 비급여 보험금을 받았다면 매년 수령액이 100만 원 미만이라 할증 대상이 아닙니다. 그러나 청구를 미루다 <strong>3년 치 120만 원을 한꺼번에 받으면</strong> 그해 수령액이 100만 원 이상 150만 원 미만이 되어 100% 할증 대상이 될 수 있습니다. 산정 기간이 1년이고 기준이 지급일이므로, 묶어서 받는 시점에 따라 결과가 달라집니다.</p>
+<p>서울신문은 "실손보험 세대가 변함에 따라 달라지는 부분이 소비자에게 명확하게 인지되지 않고 있다", "병원 말만 듣고 보험금을 청구했다가 할증이 발생할 수 있다"는 금융소비자재단 연구위원의 지적을 전했습니다. 보험개발원은 실손24에서 <strong>할증 가능성을 팝업으로 안내하는 방안</strong>을 검토 중입니다.</p>
+<h2>5. 청구 전에 확인할 것</h2>
+<ol>
+<li><strong>내 실손이 몇 세대인지 확인</strong>: 4세대는 2021년 7월 출시 이후 판매됐고, 2026년 5월부터 5세대가 출시됐습니다. 보험사별 출시 시점과 계약전환·재가입 여부에 따라 다를 수 있으니 가입한 보험사 앱·증권·약관으로 확인하세요.</li>
+<li><strong>보험사 앱에서 내 비급여 수령액·예상 등급 확인</strong>: 다음 할증까지 남은 금액도 함께 볼 수 있습니다.</li>
+<li><strong>'안 받는 게 좋다'고 단정하지 말기</strong> — 청구하지 않는 것이 무조건 유리한 것은 아닙니다. 아래 경우에는 판단이 달라집니다.
+   - 급여 의료비 보험금만 청구하는 경우(비급여 차등제와 무관)
+   - 비급여 보험금을 더 받아도 등급이 바뀌지 않는 경우
+   - 산정특례 대상 질환 등 차등제 제외 대상인 경우
+   - 예상 추가 보험료보다 받을 보험금이 더 큰 경우
+   - 청구권 소멸시효가 임박한 경우</li>
+<li><strong>소멸시효 3년은 챙기기</strong>: 시효가 임박한 진료 내역은 실손24를 기다리지 말고 지금 확인하고 청구하는 것이 좋습니다.</li>
+</ol>
+<h2>6. 함께 알아두면 좋은 제도 — 계약전환 할인·선택형 할인</h2>
+<p>2026년 11월 23일부터 <strong>재가입 조건이 없는 1·2세대 실손</strong>(2013년 3월 이전 계약) 가입자를 위한 두 가지 제도가 시행됐습니다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>계약전환 할인</th>
+<th>선택형 할인특약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대상</td>
+<td>2013년 3월 이전, 재가입 조건이 없는 1·2세대 실손 가입자</td>
+<td>동일</td>
+</tr>
+<tr>
+<td>무엇을</td>
+<td>5세대 실손으로 전환하면 전환 후 3년간 5세대 보험료의 50% 할인</td>
+<td>기존 실손계약을 유지하면서 불필요한 보장을 빼고 보험료 할인</td>
+</tr>
+<tr>
+<td>선택 항목</td>
+<td>—</td>
+<td>① 근골격계 물리치료(도수치료 등)·체외충격파치료·비급여 주사제 면책 ② 비급여 MRI/MRA 면책 ③ 자기부담률 20% 적용</td>
+</tr>
+<tr>
+<td>기간</td>
+<td>2026년 11월 23일 ~ 2027년 5월 22일 (6개월, 연장 여부 검토)</td>
+<td>시행 후 계속</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>할인율은 예시입니다</strong>: 선택형 할인특약을 모두 선택하면 1세대 약 37%, 2세대 약 27% 경감이 기대되지만, 60대 여성·6개 대형 손해보험사를 기준으로 한 예시입니다. 할인율은 보험금 지급 통계를 반영해 1년 단위로 조정(±25% 한도)됩니다. 계약전환 할인도 3년이 지나면 종료됩니다.</li>
+<li><strong>청약 철회에는 조건이 있습니다</strong>: 계약전환 할인으로 5세대에 전환한 뒤 <strong>3개월 이내</strong>에는 보험금 지급사유 발생 여부와 관계없이 철회할 수 있고, <strong>3개월 초과~6개월 이내</strong>에는 보험금 지급사유가 발생하지 않은 경우에 한해 철회할 수 있습니다. 청구 여부가 아니라 <strong>지급사유 발생 여부</strong>가 기준입니다. 선택형 할인특약도 최대 6개월의 청약철회 기간이 있지만, 철회·해지 후에는 재가입할 수 없습니다.</li>
+<li><strong>기존 계약 해지 제한</strong>: 전환 신청일 이전 6개월부터 전환 신청일 이후 할인 혜택 기간(3년)까지, 초기 실손에 특약으로 붙어 있던 기존 계약(실손 외 보장)을 해지하면 할인 혜택이 제공되지 않거나 종료됩니다. 제도 발표일(2026년 11월 19일) 이전에 일부 해지한 경우는 예외로 인정될 수 있습니다.</li>
+<li><strong>모집인 아웃바운드 영업 금지</strong> 등 소비자 보호 장치가 함께 시행됩니다. 보험사 앱·콜센터·지점·설계사를 통해 가입할 수 있습니다.</li>
+</ul>
+<h2>7. 자주 묻는 질문</h2>
+<p><strong>Q1. 실손24에서 미청구 보험금을 찾으면 꼭 청구해야 하나요?</strong>
+아니요. 서비스는 내역을 안내해 줄 뿐, 청구는 본인이 결정합니다. 다만 4세대 실손은 비급여 수령액이 100만 원을 넘는 구간에서 비급여 보험료가 할증되고, 2년 무사고 할인 10%도 끊길 수 있으므로 4세대·5세대 가입자는 청구 전에 예상 보험료를 함께 확인해 보세요.</p>
+<p><strong>Q2. '1만 원 더 받으면 보험료가 2배'는 정확히 무슨 뜻인가요?</strong>
+4세대 실손의 <strong>비급여 특약 보험료</strong>에 한해, 직전 1년 비급여 수령액이 100만 원 이상 150만 원 미만이면 +100% 할증됩니다. 비급여 특약의 순보험료가 기준이라 전체 보험료가 2배가 되는 것은 아니고, 급여 주계약 보험료에도 적용되지 않습니다.</p>
+<p><strong>Q3. 3년 전 병원 진료도 지금 청구할 수 있나요?</strong>
+원칙적으로 보험금청구권의 소멸시효는 3년입니다. 시효가 완성되면 지급받기 어려울 수 있고, 기산점은 사안에 따라 다를 수 있습니다. 2027년 1분기 서비스가 시작되면 최근 3년(2024~2026년) 진료 내역을 안내받을 수 있지만, 시효가 임박한 건은 그 전에 직접 확인·청구하세요.</p>
+<p><strong>Q4. 한 해 할증됐는데 다음 해에도 계속 할증되나요?</strong>
+아니요. 등급은 1년간만 유지되며, 매년 직전 12개월간의 지급 실적 기준으로 원점에서 다시 산정됩니다.</p>
+<p><strong>Q5. 5세대 실손도 청구하면 보험료가 오르나요?</strong>
+5세대는 <strong>비중증 비급여 특약(특약2)</strong>에만 차등제가 적용되고, 중증 비급여(특약1)·급여는 대상이 아닙니다. 또 특약2 차등제는 <strong>2028년 5월 6일 이후 갱신도래계약부터</strong> 적용됩니다. 5세대도 2년 무사고 할인(전체 보험료 10%)이 있습니다.</p>
+<p><strong>Q6. 내가 4세대 실손인지 어떻게 알 수 있나요?</strong>
+가입 시기와 약관으로 확인합니다. 4세대 실손은 2021년 7월부터 2026년 5월 사이에 판매됐고, 2026년 5월 6일부터 5세대가 출시됐습니다(보험사별 출시 시점은 다를 수 있음). 가입한 보험사 앱·증권·약관에서 확인하는 것이 가장 정확합니다.</p>
+<hr />
+<h2>정리하며</h2>
+<ul>
+<li><strong>2027년 1분기</strong>부터 실손24에서 최근 3년간 청구하지 않은 실손보험금을 찾아 안내할 예정입니다. 시효는 원칙적으로 3년이고, 시효 임박 건은 지금 확인하세요.</li>
+<li><strong>4세대 실손</strong>은 직전 1년간 비급여 보험금 지급 실적에 따라 비급여 특약 보험료가 5단계로 할인·할증됩니다(100만·150만·300만 원 경계). 할인·할증은 비급여 특약의 순보험료에 적용되므로 전체 보험료가 2배가 되는 것은 아닙니다.</li>
+<li><strong>5세대 실손</strong>은 비중증 비급여 특약(특약2)에만 같은 차등제가 2028년 5월 6일부터 적용됩니다.</li>
+<li><strong>2년 무사고 할인 10%</strong>는 차등제와 별개이며, 중복 적용될 수 있습니다.</li>
+<li><strong>청구하지 않는 것이 무조건 유리한 것은 아닙니다.</strong> 필요한 치료를 미루지 마시고, 본인의 실손 세대와 보장 내용, 비급여 지급 실적, 예상 갱신보험료를 함께 확인해 결정하세요.</li>
+<li>실제 할인·할증 여부와 보험료는 가입한 상품의 약관과 상품설명서에서 확인하는 것이 가장 정확합니다.</li>
+</ul>
+<hr />
+<p><strong>기준일</strong>: 2026년 12월 20일 기준</p>
+<p><strong>주요 참고 출처</strong></p>
+<ul>
+<li>금융위원회 보도자료, 「깜빡 잊고 지나가버린 지난 3년간 실손보험금, '실손24'를 통해 한방에 청구하고 받을 수 있습니다」(2026. 11. 19.)</li>
+<li>금융위원회 보도자료, 「'24. 7. 1.일부터 4세대 실손의료보험은 비급여 이용량에 따라 비급여 보험료가 할인 또는 할증됩니다」(2024. 6. 7.)</li>
+<li>금융위원회 보도자료, 「5월 6일부터 치료비 부담이 큰 중증질환의 보장을 강화하고, 보험료는 낮춘 5세대 실손의료보험이 새롭게 출시·판매됩니다」(2026. 5. 6.) 및 5세대 실손보험 Q&amp;A</li>
+<li>금융위원회·금융감독원, 「실손 계약전환 할인·선택형 할인특약 제도 관련 Q&amp;A」(2026. 11.)</li>
+<li>보험업감독업무시행세칙 별표 15 실손의료보험 표준약관(2026년 개정본), 실손보험사 약관(삼성화재 2605.1·현대해상 등)</li>
+<li>서울신문, 「실손 1만원 더 받고 보험료 2배 낼 판… 보험금 청구의 역설」(2026. 12. 17.)</li>
+</ul>
+        </div>
+        <p class="print-signature">정프로의 보험 상담소</p>
+
+
+        <section class="post-engagement" data-post-slug="silson-claim-paradox" data-reply-name="정프로의 보험 상담소" aria-label="공유, PDF 저장, 좋아요와 댓글">
+          <div class="post-actions">
+            <button class="action-btn share-btn" type="button" data-share-button aria-label="이 글 공유하기">
+              <span class="action-icon" aria-hidden="true">🔗</span>
+              <span>공유하기</span>
+            </button>
+            <span class="share-status" data-share-status role="status" aria-live="polite"></span>
+            <button class="action-btn print-btn" type="button" data-print-button aria-label="이 글 PDF 저장">
+              <span class="action-icon" aria-hidden="true">🖨️</span>
+              <span>PDF 저장</span>
+            </button>
+            <button class="like-btn" type="button" data-like-button aria-pressed="false" aria-label="이 글에 좋아요" hidden>
+              <span class="like-icon" aria-hidden="true">♥</span>
+              <span class="like-label">좋아요</span>
+              <span class="like-count" data-like-count>0</span>
+            </button>
+          </div>
+
+          <section class="comments-section" aria-labelledby="comments-title" hidden>
+            <div class="comments-head">
+              <h2 id="comments-title">댓글</h2>
+              <span class="comments-count" data-comment-count>0</span>
+            </div>
+
+            <form class="comment-form" data-comment-form novalidate>
+              <div class="comment-form-row">
+                <label class="field">
+                  <span class="field-label">닉네임</span>
+                  <input type="text" name="author" maxlength="40" placeholder="닉네임 (필수)" autocomplete="nickname" required>
+                </label>
+                <label class="field">
+                  <span class="field-label">비밀번호</span>
+                  <input type="password" name="password" maxlength="100" placeholder="수정·삭제할 때 사용 (필수)" autocomplete="new-password" required>
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">댓글 내용</span>
+                <textarea name="content" rows="3" maxlength="2000" placeholder="이 글에 대한 의견을 남겨 주세요. (개인정보는 입력하지 마세요)" required></textarea>
+              </label>
+              <label class="secret-field" data-secret-field hidden>
+                <input type="checkbox" name="secret">
+                <span>🔒 비밀 댓글로 남기기 <small>작성자와 관리자만 볼 수 있어요</small></span>
+              </label>
+              <div class="comment-form-actions">
+                <p class="form-message" data-form-message role="status" aria-live="polite"></p>
+                <button class="comment-submit" type="submit">댓글 등록</button>
+              </div>
+            </form>
+
+            <p class="comments-status" data-comments-status role="status" aria-live="polite"></p>
+            <ul class="comment-list" data-comment-list></ul>
+            <noscript><p class="comments-status">댓글은 JavaScript가 켜져 있을 때 사용할 수 있습니다.</p></noscript>
+          </section>
+        </section>
+
+
+        <section class="related-posts" aria-labelledby="related-title-silson-claim-paradox">
+          <div class="related-head">
+            <h2 id="related-title-silson-claim-paradox">함께 읽어보면 좋은 글</h2>
+          </div>
+          <ul class="related-list">
+          <li class="related-card">
+            <a class="related-link" href="silson-rejoin.html">
+              <span class="related-top">
+                <span class="chip">실손보험</span>
+                <time class="related-date" datetime="2026-08-26">2026년 8월 26일</time>
+              </span>
+              <span class="related-title">실손보험 재가입 주기와 1~5세대 차이 — 2026년 기준</span>
+              <span class="related-excerpt">실손보험은 세대명보다 실제 가입일과 약관의 재가입 조항 확인이 우선입니다. 2013년 3월 이전 1세대·초기 2세대는 재가입 조건이 없는 계약이 많고, 후기 2세대와 3세대는 통상 15년, 4세대와 5세대는 5년 재가입 구조입니다.</span>
+            </a>
+          </li>
+          <li class="related-card">
+            <a class="related-link" href="tertiary-hospital-2027.html">
+              <span class="related-top">
+                <span class="chip">건강보험</span>
+                <time class="related-date" datetime="2026-12-25">2026년 12월 25일</time>
+              </span>
+              <span class="related-title">2027년 상급종합병원 변경 10곳, 내 보험금은 어떻게 달라질까?</span>
+              <span class="related-excerpt">2027년 1월부터 강남세브란스·이대목동병원 등 5곳이 상급종합병원에서 제외되고 분당차·의정부성모병원 등 5곳이 새로 지정됩니다. 병원 명단과 외래 진료비 예시, 암 주요치료비 특약과 실손보험에서 확인할 점을 정리했습니다.</span>
+            </a>
+          </li>
+          <li class="related-card">
+            <a class="related-link" href="dental-insurance-guide.html">
+              <span class="related-top">
+                <span class="chip">치아보험</span>
+                <time class="related-date" datetime="2026-12-18">2026년 12월 18일</time>
+              </span>
+              <span class="related-title">치아보험, 왜 따로 준비해야 할까요?</span>
+              <span class="related-excerpt">충치 치료부터 임플란트까지, 국민건강보험·실손의료비보험과 치아보험의 역할을 알기 쉽게 정리했습니다. 급여·비급여 차이와 보존치료·보철치료 구분, 면책·감액기간, 연간 개수 제한, 고지의무, 갱신형·비갱신형, 재치료·복합치료까지 가입·청구 전 꼭 확인할 6가지와 자주 묻는 질문을 담았습니다.</span>
+            </a>
+          </li>
+          </ul>
+        </section>
+
+
+        <section class="admin-panel" data-admin-panel aria-label="관리자 설정" hidden>
+          <button class="admin-toggle" type="button" data-admin-toggle aria-expanded="false" aria-controls="admin-controls-silson-claim-paradox">
+            <span aria-hidden="true">⚙</span>
+            <span>관리자 설정</span>
+          </button>
+          <div class="admin-controls" id="admin-controls-silson-claim-paradox" data-admin-controls hidden>
+            <label class="field admin-field">
+              <span class="field-label">관리자 비밀번호</span>
+              <input type="password" data-admin-password maxlength="100" placeholder="관리자 비밀번호" autocomplete="current-password">
+            </label>
+            <div class="admin-actions">
+              <button class="admin-btn is-hide" type="button" data-admin-hide>이 글 비공개 숨김</button>
+              <button class="admin-btn is-show" type="button" data-admin-show>공개로 전환</button>
+              <button class="admin-btn is-reply" type="button" data-admin-reply hidden>댓글 답글 쓰기</button>
+            </div>
+            <p class="admin-message" data-admin-message role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <nav class="post-nav" aria-label="이전 글과 다음 글">
+          <a class="post-nav-item prev" href="tertiary-hospital-2027.html"><span class="post-nav-label">← 이전 글</span><span class="post-nav-title">2027년 상급종합병원 변경 10곳, 내 보험금은 어떻게 달라질까?</span></a><a class="post-nav-item next" href="ai-agent-era-future-of-pc.html"><span class="post-nav-label">다음 글 →</span><span class="post-nav-title">AI 에이전트 시대, PC 앞에 앉는 시간은 줄어든다 — 피클·뮤즈·닷츠·클로드 듀엣과 PC의 역할 변화</span></a>
+        </nav>
+        <p class="back-link"><a href="../index.html">← 아카이브로 돌아가기</a></p>
+      </article>
+
+    </main>
+  </div>
+  <footer class="site-footer"><span>정프로의 별별 이야기</span></footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

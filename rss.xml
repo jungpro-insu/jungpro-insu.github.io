@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>정프로의 별별 이야기</title>
+  <link>https://jungpro-insu.github.io/</link>
+  <description>보험·부동산·AI, 소소한 일상</description>
+  <language>ko</language>
+  <atom:link href="https://jungpro-insu.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>2027년 상급종합병원 변경 10곳, 내 보험금은 어떻게 달라질까?</title>
+    <link>https://jungpro-insu.github.io/posts/tertiary-hospital-2027.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/tertiary-hospital-2027.html</guid>
+    <category>건강보험</category>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+    <description>2027년 1월부터 강남세브란스·이대목동병원 등 5곳이 상급종합병원에서 제외되고 분당차·의정부성모병원 등 5곳이 새로 지정됩니다. 병원 명단과 외래 진료비 예시, 암 주요치료비 특약과 실손보험에서 확인할 점을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>실손보험금 청구의 역설 — 1만 원 더 받으면 비급여 보험료가 2배?</title>
+    <link>https://jungpro-insu.github.io/posts/silson-claim-paradox.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/silson-claim-paradox.html</guid>
+    <category>실손보험</category>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+    <description>2027년 1분기부터 실손24에서 지난 3년간 청구하지 않은 실손보험금을 찾아 안내할 예정입니다. 4세대·5세대 실손은 비급여 보험금 수령액이 구간 경계를 넘으면 비급여 보험료가 계단식으로 할증됩니다. 5단계 구조와 산정 기간, 2년 무사고 할인, 5세대 차등제, 새로 시행된 계약전환·선택형 할인까지 정리했습니다.</description>
+  </item>
+  <item>
+    <title>AI 에이전트 시대, PC 앞에 앉는 시간은 줄어든다 — 피클·뮤즈·닷츠·클로드 듀엣과 PC의 역할 변화</title>
+    <link>https://jungpro-insu.github.io/posts/ai-agent-era-future-of-pc.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/ai-agent-era-future-of-pc.html</guid>
+    <category>AI</category>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
+    <description>피클·메타 뮤즈·오픈AI 닷츠·앤트로픽 클로드 듀엣까지 개인용 AI 에이전트가 쏟아진 2026년. 이 글의 핵심은 &#x27;PC가 물리적으로 사라지느냐&#x27;가 아니라, 에이전트가 늘수록 사람이 직접 PC 앞에 앉아 일하고 개인적으로 사용하는 시간 자체가 줄어든다는 점입니다. 검색·이메일·문서 작성·예약이 에이전트에게 넘어가며 이미 관찰된 시간 절감 수치와, 그와 동시에 PC가 &#x27;에이전트가 일하는 몸&#x27;으로 재편되는 모습, 그리고 일상생활·보험·1인 사업자가 준비할 점을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>치아보험, 왜 따로 준비해야 할까요?</title>
+    <link>https://jungpro-insu.github.io/posts/dental-insurance-guide.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/dental-insurance-guide.html</guid>
+    <category>치아보험</category>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+    <description>충치 치료부터 임플란트까지, 국민건강보험·실손의료비보험과 치아보험의 역할을 알기 쉽게 정리했습니다. 급여·비급여 차이와 보존치료·보철치료 구분, 면책·감액기간, 연간 개수 제한, 고지의무, 갱신형·비갱신형, 재치료·복합치료까지 가입·청구 전 꼭 확인할 6가지와 자주 묻는 질문을 담았습니다.</description>
+  </item>
+  <item>
+    <title>식도기관루를 동반한 선천성 식도폐쇄 — 20년간 51례 치료경험 논문 요약</title>
+    <link>https://jungpro-insu.github.io/posts/congenital-esophageal-atresia-tef.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/congenital-esophageal-atresia-tef.html</guid>
+    <category>질병·의학 정보</category>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+    <description>1987~2006년 가톨릭대학교 성모병원에서 치료한 식도기관루 동반 선천성 식도폐쇄 51례를 분석한 2008년 『소아외과』 논문을 요약·해설했습니다. 국내 보고 발생률(약 10,000~11,000명당 1명), 산모 기왕력, 동반 기형 60.7%, 수술 방법, 문합부 누출·협착, 사망률(30일 이내 9.8%·전체 15.6%)과 선천이상·태아·어린이보험 실무 확인 포인트를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>가족화재벌금 피보험자 범위 - 현대해상 Hi2504</title>
+    <link>https://jungpro-insu.github.io/posts/family-fire-fine.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/family-fire-fine.html</guid>
+    <category>화재보험</category>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+    <description>가족화재벌금 특약은 증권상 피보험자 본인, 등록된 배우자, 생계 및 주민등록상 동거 요건을 충족하는 친족, 생계를 같이 하는 별거 중 미혼 자녀를 대상으로 합니다. 가족관계는 사고 발생 당시를 기준으로 판단합니다.</description>
+  </item>
+  <item>
+    <title>실손보험 재가입 주기와 1~5세대 차이 — 2026년 기준</title>
+    <link>https://jungpro-insu.github.io/posts/silson-rejoin.html</link>
+    <guid isPermaLink="true">https://jungpro-insu.github.io/posts/silson-rejoin.html</guid>
+    <category>실손보험</category>
+    <pubDate>Wed, 26 Aug 2026 00:00:00 +0900</pubDate>
+    <description>실손보험은 세대명보다 실제 가입일과 약관의 재가입 조항 확인이 우선입니다. 2013년 3월 이전 1세대·초기 2세대는 재가입 조건이 없는 계약이 많고, 후기 2세대와 3세대는 통상 15년, 4세대와 5세대는 5년 재가입 구조입니다.</description>
+  </item>
+</channel>
+</rss>
