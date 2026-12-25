@@ -999,6 +999,51 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     countView(slug);
     loadFromServer();
   }
+  /* ------------------------------------------------ 큰 그림(fig-wide)은 같은 화면에서 확대하고, 다시 누르면 닫는다 */
+  document.querySelectorAll(".post-body .fig-wide a").forEach(function (link) {
+    var thumb = link.querySelector("img");
+    if (!thumb) return;
+    link.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var box = document.createElement("div");
+      box.className = "zoom-box";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "크게 보기");
+      var img = document.createElement("img");
+      img.src = link.href;
+      img.alt = thumb.alt;
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "zoom-close";
+      close.setAttribute("aria-label", "닫기");
+      close.textContent = "×";
+      box.appendChild(img);
+      box.appendChild(close);
+      document.body.appendChild(box);
+      root.classList.add("is-zoomed");
+      close.focus({ preventScroll: true });
+
+      // 휴대폰의 뒤로 가기로도 닫히게 한다
+      history.pushState({ zoom: true }, "");
+      function onPop() {
+        window.removeEventListener("popstate", onPop);
+        document.removeEventListener("keydown", onKey);
+        box.remove();
+        root.classList.remove("is-zoomed");
+        link.focus({ preventScroll: true });
+      }
+      function onKey(ev) {
+        if (ev.key === "Escape") history.back();
+        if (ev.key === "Tab") { ev.preventDefault(); close.focus(); }
+      }
+      window.addEventListener("popstate", onPop);
+      document.addEventListener("keydown", onKey);
+      box.addEventListener("click", function () { history.back(); }, { once: true });
+    });
+  });
+
   /* ------------------------------------------------ 인쇄·PDF에서는 접어 둔 표를 펼친다 */
   let openedForPrint = [];
   window.addEventListener("beforeprint", function () {
