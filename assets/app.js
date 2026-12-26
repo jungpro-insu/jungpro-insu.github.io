@@ -110,14 +110,38 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     }).catch(function () { /* 조회 기록은 실패해도 화면에 영향이 없습니다. */ });
   }
 
-  /* ------------------------------------------------ 글 제목 고정: 제목이 화면 위로 지나가면 topbar 에 표시 */
+  /* ------------------------------------------------ 글 제목 고정 (모바일 전용 전환)
+     PC(≥961px) 게시글 페이지에서는 CSS 가 상단 제목 바를 항상 고정하므로 이 토글을 쓰지 않는다.
+     모바일(≤960px)에서만 글 제목이 화면 위로 지나가면 topbar 에 글 제목을 보여 주고,
+     맨 위로 돌아오면 사이트 이름으로 되돌린다. */
   (function () {
     var title = document.querySelector(".post-title");
-    if (!title || !document.querySelector(".topbar-post") || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(function (entries) {
-      var e = entries[entries.length - 1];
-      document.body.classList.toggle("is-reading", !e.isIntersecting && e.boundingClientRect.top < 0);
-    }, { rootMargin: "-80px 0px 0px 0px" }).observe(title);
+    var bar = document.querySelector(".topbar-post");
+    if (!title || !bar) return;
+    var mq = window.matchMedia ? window.matchMedia("(max-width: 960px)") : null;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (mq && !mq.matches) {
+        document.body.classList.remove("is-reading");
+        return;
+      }
+      var rect = title.getBoundingClientRect();
+      document.body.classList.toggle("is-reading", rect.bottom <= 80);
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(update);
+      else update();
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", update);
+      else if (mq.addListener) mq.addListener(update);
+    }
+    update();
   })();
 
   /* 아카이브·카테고리 카드, 사이드바 글 목록, 목록 개수에서 숨김 글을 가립니다. */

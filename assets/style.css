@@ -298,7 +298,8 @@ mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 2px; 
 }
 .topbar-sub { font-size: 0.72rem; color: var(--faint); margin-left: auto; }
 
-/* 글을 읽는 동안 제목을 위에 한 줄로 고정 */
+/* 글을 읽는 동안 제목을 위에 한 줄로 고정
+   모바일(≤960px)은 is-reading 으로 전환하고, PC(≥961px) 게시글 페이지는 아래에서 항상 고정한다. */
 .topbar-post {
   display: none;
   flex: 1;
@@ -317,17 +318,26 @@ mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 2px; 
 /* 고정 제목 바 높이에 맞춰 앵커(#소제목)가 바 아래로 내려오게 한다 (모바일 60px + 16px) */
 html { scroll-padding-top: 76px; }
 @media (min-width: 961px) {
-  .is-reading .topbar {
+  /* 게시글 페이지: 스크롤 위치와 상관없이 상단 제목 바를 항상 화면 맨 위에 고정한다.
+     is-reading 토글에 의존하지 않으므로 위로 스크롤해도 사라지지 않는다. */
+  body.post-page .topbar {
     display: flex;
     position: fixed;
+    top: 0;
     left: var(--sidebar-w);
     right: 0;
     height: 80px; /* 고정 제목 바 확대 (기존 56px → 80px) */
     padding: 0 48px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
     box-shadow: 0 6px 18px rgba(15, 31, 58, 0.08);
+    z-index: 50;
   }
-  .is-reading .menu-toggle { display: none; }
-  .is-reading .topbar-post {
+  body.post-page .topbar .menu-toggle,
+  body.post-page .topbar .topbar-title,
+  body.post-page .topbar .topbar-sub { display: none; }
+  body.post-page .topbar .topbar-post {
+    display: block;
     max-width: 884px;
     margin: 0 auto;
     font-size: 21px; /* 기존 17.28px(1.08rem) → 21px */
@@ -335,6 +345,8 @@ html { scroll-padding-top: 76px; }
     line-height: 1.35;
     letter-spacing: -0.025em;
   }
+  /* 고정 제목 바(80px)에 본문이 가리지 않도록 기존 위 여백(40px)에 80px 를 더한다 */
+  body.post-page .main { padding-top: 120px; }
   /* 고정 제목 바(80px) + 16px 여유 */
   html { scroll-padding-top: 96px; }
 }
