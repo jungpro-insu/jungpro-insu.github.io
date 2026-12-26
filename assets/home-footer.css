@@ -1,41 +1,48 @@
-/* 첫 화면(정프로의 별별 이야기) 전용: 아래쪽 '수정사항 제보' 오픈채팅 버튼 */
+/* 첫 화면(정프로의 별별 이야기) 전용: 푸터 위 오른쪽에 떠 있는 '수정사항 제보' 오픈채팅 버튼 */
 .site-footer .footer-report {
-  position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: fixed;
+  right: 32px;
+  bottom: 76px;
+  z-index: 46;
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: var(--accent-dark);
-  font-size: 0.78rem;
-  font-weight: 600;
-  line-height: 1;
+  background: #0b5c56;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 0.15s, background-color 0.15s;
+  box-shadow: 0 8px 22px rgba(11, 92, 86, 0.28);
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .site-footer .footer-report:hover,
 .site-footer .footer-report:focus-visible {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  background: #084a45;
+  box-shadow: 0 10px 26px rgba(11, 92, 86, 0.36);
+  transform: translateY(-2px);
+}
+.site-footer .footer-report:focus-visible {
+  outline: 3px solid rgba(11, 92, 86, 0.35);
+  outline-offset: 3px;
 }
 
+/* 떠 있는 버튼이 마지막 글 카드를 가리지 않도록 첫 화면 아래 여백만 늘린다 */
+.main { padding-bottom: calc(var(--footer-h) + 100px); }
+
 @media (max-width: 960px) {
-  .site-footer {
-    gap: 10px;
-    padding: 0 12px;
-  }
   .site-footer .footer-report {
-    position: static;
-    transform: none;
-    height: 26px;
-    padding: 0 10px;
-    font-size: 0.76rem;
+    right: 16px;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 14px;
   }
+  .main { padding-bottom: calc(var(--footer-h) + 76px + env(safe-area-inset-bottom)); }
 }
