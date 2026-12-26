@@ -1,48 +1,90 @@
-/* 첫 화면(정프로의 별별 이야기) 전용: 푸터 위 오른쪽에 떠 있는 '수정사항 제보' 오픈채팅 버튼 */
+/* 첫 화면(정프로의 별별 이야기) 전용 스타일
+   - PC: 윗부분(소개 영역)은 그대로 고정하고, 아래 아카이브 게시글만 스크롤
+   - 푸터 위 오른쪽에 떠 있는 카카오톡 노란 '수정사항 제보' 버튼
+     (아카이브 카드 오른쪽 끝과 화면 오른쪽 끝의 가운데에 놓는다) */
+
+/* '수정사항 제보' 버튼 — 카카오톡 노란색 (#FEE500 / 글자 #191919) */
 .site-footer .footer-report {
   position: fixed;
-  right: 32px;
-  bottom: 76px;
+  right: 16px;
+  bottom: calc(56px + env(safe-area-inset-bottom));
   z-index: 46;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 13px 22px;
-  border: 0;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid #E5CE00;
   border-radius: 999px;
-  background: #0b5c56;
-  color: #fff;
-  font-size: 15px;
+  background: #FEE500;
+  color: #191919;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 8px 22px rgba(11, 92, 86, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
   transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .site-footer .footer-report:hover,
 .site-footer .footer-report:focus-visible {
-  background: #084a45;
-  box-shadow: 0 10px 26px rgba(11, 92, 86, 0.36);
+  background: #F5DC00;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   transform: translateY(-2px);
 }
 .site-footer .footer-report:focus-visible {
-  outline: 3px solid rgba(11, 92, 86, 0.35);
-  outline-offset: 3px;
+  outline: 3px solid #191919;
+  outline-offset: 2px;
 }
 
 /* 떠 있는 버튼이 마지막 글 카드를 가리지 않도록 첫 화면 아래 여백만 늘린다 */
 .main { padding-bottom: calc(var(--footer-h) + 100px); }
 
-@media (max-width: 960px) {
-  .site-footer .footer-report {
-    right: 16px;
-    bottom: calc(56px + env(safe-area-inset-bottom));
-    min-height: 44px;
-    padding: 11px 18px;
-    font-size: 14px;
+/* ---------- PC (961px 이상) ---------- */
+@media (min-width: 961px) {
+  /* 스크롤해도 윗부분(소개 영역)은 화면 맨 위에 고정 — 아래 게시글만 그 밑으로 지나간다 */
+  .home-main .hero {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--bg); /* 불투명 — 지나가는 글 제목이 뒤로 비치지 않는다 */
   }
+
+  /* 버튼이 들어갈 오른쪽 여백(레일 190px)을 두고, 카드와 화면 오른쪽 끝의 가운데에 둔다 */
+  .main.home-main { padding-right: 190px; }
+  .site-footer .footer-report {
+    right: 95px; /* 961~1267px: .main 이 꽉 차 있으므로 레일(190px)의 절반 */
+    bottom: 76px;
+    min-height: 48px;
+    padding: 13px 22px;
+    font-size: 15px;
+    transform: translateX(50%); /* 버튼 중심을 'right' 지점에 맞춘다 */
+  }
+  .site-footer .footer-report:hover,
+  .site-footer .footer-report:focus-visible {
+    transform: translateX(50%) translateY(-2px);
+  }
+}
+
+/* 1268px 이상: .main(980px)이 가운데 정렬되며 양옆에 여백이 생긴다 → 남는 여백의 절반만큼 더 오른쪽으로
+   (버튼은 backdrop-filter 가 있는 .site-footer 안에 있어 %가 푸터 폭 = 화면 폭 - 사이드바 288px 기준이다) */
+@media (min-width: 1268px) {
+  .site-footer .footer-report { right: calc(25% - 150px); }
+}
+
+/* 1530px 이상: 여백이 넉넉해 원래 카드 폭(884px)으로 돌리고, 자연 여백의 가운데에 둔다 */
+@media (min-width: 1530px) {
+  .main.home-main { padding-right: 48px; }
+  .site-footer .footer-report { right: calc(25% - 221px); }
+}
+
+@media (max-width: 960px) {
+  /* 모바일: 윗부분은 기존처럼 같이 스크롤되고, 버튼은 오른쪽 아래에 붙인다 */
   .main { padding-bottom: calc(var(--footer-h) + 76px + env(safe-area-inset-bottom)); }
+}
+
+@media print {
+  .home-main .hero { position: static; }
+  .site-footer .footer-report { display: none; }
 }
