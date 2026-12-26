@@ -108,28 +108,40 @@ details.helper[open] summary::after{transform:rotate(180deg)}
 .chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
 .chip.sm{font-size:13.5px;padding:0 13px}
 
-/* 진료 건 알약 스트립 */
-.visit-strip{display:flex;flex-direction:column;gap:7px;margin-top:2px}
-.visit-pill{display:flex;align-items:center;gap:2px;min-height:54px;background:var(--fill-2);border:1.5px solid transparent;border-radius:999px;padding:3px 4px 3px 6px;transition:border-color .15s ease-out, background-color .15s ease-out}
-.visit-pill.active{background:var(--card);border-color:var(--key);box-shadow:0 2px 10px rgb(31 75 63 / .08)}
-.visit-pill.excluded{background:transparent;border:1.5px dashed var(--fill);opacity:.8}
+/* ===== ver11.2: 진료비 입력 헤더 · 다건 청구 건 선택 바 ===== */
+.ve-title{min-width:0;flex:1 1 auto}
+.ve-tools{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-left:auto}
+.slot-reset{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--quiet);flex:0 0 44px;width:44px;height:44px;border-radius:999px;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s ease-out}
+.slot-reset:active{transform:scale(.93)}
+@media (max-width:560px){
+  .ve-tools{flex:1 1 100%;margin-left:0}
+  .ve-tools .seg2{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ve-tools .seg2 button{padding:0 12px}
+}
+.visit-bar{margin-top:2px}
+.vb-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.vb-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;background:var(--fill-2);border:1.5px solid transparent;border-radius:14px;padding:1px 2px 3px;min-width:0;transition:border-color .15s ease-out, background-color .15s ease-out}
+.vb-item.active{background:var(--card);border-color:var(--key);box-shadow:0 2px 10px rgb(31 75 63 / .08)}
+.vb-item.excluded{background:transparent;border:1.5px dashed var(--fill);opacity:.8}
 .vp-check{position:relative;flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .vp-check input{position:absolute;opacity:0;width:1px;height:1px}
 .vp-check .box{position:relative;flex:0 0 20px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--quiet);transition:background-color .12s ease-out}
 .vp-check input:focus-visible + .box{box-shadow:0 0 0 2px var(--key)}
 .vp-check input:checked + .box{background:var(--key);border-color:var(--key)}
 .vp-check input:checked + .box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--on-key);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.vp-main{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);flex:1;min-width:0;min-height:44px;text-align:left;cursor:pointer;padding:4px 4px;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px;border-radius:12px}
-.vp-name{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.vp-type{font-size:12.5px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:1px 9px;line-height:1.55}
-.visit-pill.excluded .vp-type{color:var(--quiet);background:var(--fill)}
-.vp-offtag{font-size:12px;font-weight:700;color:var(--quiet)}
-.vp-amt{flex:1 0 100%;font-size:12.5px;color:var(--quiet);line-height:1.45}
-.vp-amt b{color:var(--text);font-weight:700}
-.vp-reset{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--quiet);flex:0 0 44px;width:44px;height:44px;border-radius:999px;font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s ease-out}
-.vp-reset:active{transform:scale(.93)}
+.vb-main{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);min-width:0;min-height:44px;text-align:left;cursor:pointer;padding:2px;display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:0;border-radius:10px}
+.vb-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.vb-type{font-size:11.5px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:0 7px;line-height:1.6;white-space:nowrap}
+.vb-item.excluded .vb-type{color:var(--quiet);background:var(--fill)}
+.vp-offtag{font-size:11.5px;font-weight:700;color:var(--quiet);white-space:nowrap}
+.vb-amt{grid-column:1 / -1;font-size:11.5px;color:var(--quiet);line-height:1.45;padding:0 4px 1px 5px;pointer-events:none;overflow-wrap:anywhere}
+.vb-amt b{color:var(--text);font-weight:700}
+.vb-del{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--quiet);flex:0 0 40px;width:40px;height:44px;border-radius:10px;font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s ease-out}
+.vb-del:active{transform:scale(.93)}
+.vb-add{appearance:none;-webkit-appearance:none;border:1.5px dashed var(--key-line);background:transparent;color:var(--key);border-radius:14px;min-height:46px;font-size:13.5px;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;transition:transform .12s ease-out}
+.vb-add:active{transform:scale(.985)}
+.vb-add:disabled{opacity:.45;cursor:default}
 .visit-add{appearance:none;-webkit-appearance:none;border:1.5px dashed var(--key-line);background:transparent;color:var(--key);border-radius:999px;min-height:46px;width:100%;font-size:14px;font-weight:700;cursor:pointer;padding:0 14px;margin-top:8px;transition:transform .12s ease-out, background-color .15s ease-out}
-.visit-add small{font-size:12.5px;font-weight:600;opacity:.85}
 .visit-add:active{transform:scale(.985)}
 .visit-add:disabled{opacity:.45;cursor:default}
 
@@ -153,12 +165,13 @@ details.helper[open] summary::after{transform:rotate(180deg)}
 
 .fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
 @media (min-width:560px){ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-.fgrid .wide{grid-column:1 / -1}
+.fgrid .wide,.name-tile{grid-column:1 / -1}
 
 .ftile{background:var(--card);border:1px solid var(--fill);border-radius:14px;padding:10px 12px;min-width:0}
 .ftile > label{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13.5px;font-weight:700;color:var(--quiet);margin:0 0 6px;line-height:1.4}
 .ftile.off{opacity:.62}
 .rf-help{grid-column:1/-1;font-size:12.5px;color:var(--quiet);line-height:1.5;margin:6px 0 0}
+.name-help-wide{display:none}
 
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid2 .field{display:flex;flex-direction:column}
@@ -323,14 +336,20 @@ details.guide-dec summary{cursor:pointer;font-size:14px;font-weight:700;min-heig
 /* ===== ver10: 입력 순서 스텝퍼 ===== */
 .stepper{background:var(--key-soft);border:1px solid var(--key-line);border-radius:18px;padding:10px 12px 12px;margin-bottom:12px}
 .stepper-t{font-size:13.5px;font-weight:800;color:var(--key);margin:0 0 8px}
-.stepper-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stepper-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .step-btn{appearance:none;-webkit-appearance:none;border:0;background:var(--card);color:var(--text);border-radius:12px;min-height:52px;width:100%;padding:8px 10px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:inherit;transition:transform .12s ease-out}
 .step-btn:active{transform:scale(.98)}
 .step-num{flex:0 0 26px;width:26px;height:26px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .step-tx{display:flex;flex-direction:column;min-width:0}
 .step-tx b{font-size:13.5px;line-height:1.3;letter-spacing:-.01em}
 .step-tx small{font-size:12px;color:var(--quiet);line-height:1.35}
-@media (max-width:639px){ .stepper-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:639px){
+  .stepper-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .step-btn{min-height:46px;padding:6px 7px;gap:5px}
+  .step-num{flex:0 0 22px;width:22px;height:22px;font-size:12px}
+  .step-tx b{font-size:12.5px;line-height:1.25}
+  .step-tx small{display:none}
+}
 
 /* ===== ver10: 콜아웃 (노후 365일 안내 등) ===== */
 .callout{border-radius:14px;padding:12px 14px;margin-top:12px;border:1.5px solid var(--amber-line);background:var(--amber-bg-2);color:var(--text);font-size:13.5px;line-height:1.55}
@@ -469,7 +488,7 @@ textarea::placeholder{color:var(--faint)}
 .hist-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 body.hist-lock{overflow:hidden}
 
-/* ===== 기본 접힘 안내 토글 (STEP 1 기준 · STEP 4 적용 근거/유의) ===== */
+/* ===== 기본 접힘 안내 토글 (STEP 1 기준 · STEP 3 적용 근거/유의) ===== */
 details.crit{margin-top:10px}
 details.crit > summary{min-height:46px}
 details.crit .acc-t{font-size:14px;line-height:1.3}
@@ -483,55 +502,59 @@ details.crit .help{margin:0}
 .res-actions .copy-area{order:5}
 .res-actions .help{order:6;margin:6px 0 0}
 
-/* ===== ver11.1: 데스크톱(≥1100px) STEP 1·2·3 가로 3열 + STEP 4 전체 너비 ===== */
+/* ===== ver11.2: 데스크톱(≥1100px) STEP 1 | STEP 2 가로 2열 + STEP 3 결과 전체 너비 ===== */
 @media (min-width:1100px){
-  .calc-layout{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+  .calc-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:stretch}
   .calc-main{display:contents}
   .calc-main > *{margin-bottom:0;min-width:0}
-  .calc-main > .note{grid-column:1 / -1;order:7}
-  #helperCard{grid-column:1 / -1;order:8}
-  #genCard,#visitCard,#editorCard{margin-bottom:0;min-width:0}
-  #genCard{order:2}
-  #visitCard{order:3}
-  #editorCard{order:4}
-  #priorCard{grid-column:1 / -1;order:6}
+  #genCard{grid-column:1;order:2;margin-bottom:0;min-width:0}
+  #editorCard{grid-column:2;order:3;margin-bottom:0;min-width:0}
   .calc-side{grid-column:1 / -1;order:5;position:static;max-height:none;overflow:visible;min-width:0}
   #resultCard{margin-bottom:0}
+  #priorCard{grid-column:1 / -1;order:6}
+  .calc-main > .note{grid-column:1 / -1;order:7}
+  #helperCard{grid-column:1 / -1;order:8}
   .calc-layout .gen-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .calc-layout .gencard{min-height:52px;padding:5px 2px}
   .calc-layout .gencard strong{font-size:13.5px}
   .calc-layout .gencard span{font-size:10.5px;white-space:normal;line-height:1.25;letter-spacing:-.02em}
+  #genOpts .grid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #visitEditor details[data-acc="basic"] .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .name-tile{grid-column:auto}
+  .name-tile .rf-help{display:none}
+  .name-help-wide{display:block;margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--quiet)}
   .res-actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
   .res-actions .btn{margin-top:0;flex:1 1 240px}
   .res-actions .copy-area{flex:1 1 100%;order:5;margin-top:0}
   .res-actions .help{order:6;flex:1 1 100%;margin:0}
 }
 
-/* ===== ver11.1: 데스크톱(≥1280px) 한 화면에 STEP 1~4가 최대한 함께 보이도록 콤팩트 ===== */
+/* ===== ver11.2: 데스크톱(≥1280px) 한 화면에 STEP 1~3이 최대한 함께 보이도록 콤팩트 ===== */
 @media (min-width:1280px){
-  .page-head{padding:6px 16px 0}
-  .page-head h1{font-size:20px;gap:3px}
-  .page-head p{margin-top:1px;font-size:11.5px}
-  .tabs{padding:2px 16px}
-  .tabs button{min-height:36px}
+  .page-head{padding:2px 16px 0}
+  .page-head h1{font-size:20px;gap:2px}
+  .page-head p{margin-top:0;font-size:11px;line-height:1.35}
+  .tabs{padding:0 16px}
+  .tabs .seg{padding:2px;border-radius:12px}
+  .tabs button{min-height:34px}
   main{padding:2px 16px 12px}
-  .stepper{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:4px 10px;margin-bottom:8px}
+  .stepper{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:3px 10px;margin-bottom:6px}
   .stepper-t{margin:0;font-size:11.5px;white-space:nowrap}
   .stepper-list{gap:4px}
-  .step-btn{min-height:34px;padding:2px 6px;gap:5px}
+  .step-btn{min-height:30px;padding:2px 6px;gap:5px}
   .step-num{flex:0 0 18px;width:18px;height:18px;font-size:10.5px}
   .step-tx b{font-size:11.5px}
   .step-tx small{display:none}
-  .card{padding:12px 12px;border-radius:16px}
+  .card{padding:10px 12px;border-radius:16px}
   .card h2{font-size:15.5px;margin-bottom:2px}
   .card .sub{font-size:11.5px;margin-bottom:3px;line-height:1.35}
   .card h3{font-size:13.5px;margin:8px 0 2px}
   .step-pill{font-size:11px;padding:4px 7px}
   .help{font-size:12px;line-height:1.45;margin-top:4px}
   .gen-grid{margin-top:2px}
-  .gencard{min-height:42px;padding:2px 2px}
+  .gencard{min-height:38px;padding:2px 2px}
   .calc-layout .gen-grid{gap:4px}
-  .calc-layout .gencard{min-height:42px;padding:2px}
+  .calc-layout .gencard{min-height:38px;padding:2px}
   #genDesc{margin-top:4px}
   .chips{gap:5px 6px}
   .chip{min-height:36px;font-size:13px;padding:0 11px}
@@ -539,12 +562,17 @@ details.crit .help{margin:0}
   .field > label,.ftile > label{font-size:12.5px;margin-bottom:3px}
   input[type=text],input[type=number],input[type=date],input[type=search],select{min-height:38px;font-size:15px}
   #genCard{padding:10px 12px}
-  .visit-pill{min-height:46px}
   .vp-check{flex:0 0 38px;width:38px;height:38px}
-  .vp-reset{flex:0 0 38px;width:38px;height:38px}
-  .visit-add{min-height:40px;margin-top:6px}
-  .acc{margin-top:8px}
-  .acc summary{min-height:44px;padding:6px 12px;font-size:14px}
+  .slot-reset{flex:0 0 38px;width:38px;height:38px}
+  .vb-list{gap:5px;margin-top:6px}
+  .vb-del{flex:0 0 34px;width:34px;height:38px}
+  .vb-add{min-height:36px}
+  .visit-add{min-height:34px;margin-top:2px}
+  .acc{margin-top:6px}
+  .acc summary{min-height:40px;padding:4px 12px;font-size:14px}
+  .acc-body{padding:2px 12px 10px}
+  .hf-label{font-size:12.5px;margin:8px 0 4px}
+  .seg2 button{min-height:38px}
   details.crit > summary{min-height:40px}
   .ftile{padding:8px 10px;border-radius:12px}
   #priorFields{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -578,7 +606,7 @@ details.crit .help{margin:0}
 <body>
 
 <header class="page-head">
-  <h1>실손 보험 계산기 <span class="ver">ver11.1 · 고객 이력·영수증 추가</span></h1>
+  <h1>실손 보험 계산기 <span class="ver">ver11.2 · 다건 청구 간편화</span></h1>
   <p>약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
 </header>
 
@@ -598,9 +626,8 @@ details.crit .help{margin:0}
     <p class="stepper-t">처음 쓰시면 이 순서로 입력하세요</p>
     <ol class="stepper-list">
       <li><button type="button" class="step-btn" data-go="genCard"><span class="step-num">1</span><span class="step-tx"><b>상품·세대 선택</b><small>계산 조건: 세대·특약·가입금액</small></span></button></li>
-      <li><button type="button" class="step-btn" data-go="visitCard"><span class="step-num">2</span><span class="step-tx"><b>진료 건·유형</b><small>영수증 한 장 = 진료 건 하나</small></span></button></li>
-      <li><button type="button" class="step-btn" data-go="editorCard"><span class="step-num">3</span><span class="step-tx"><b>날짜·금액 입력</b><small>급여 → 비급여 → MRI·도수</small></span></button></li>
-      <li><button type="button" class="step-btn" data-go="resultCard"><span class="step-num">4</span><span class="step-tx"><b>결과·보류 확인</b><small>예상 보험금과 보류 사유</small></span></button></li>
+      <li><button type="button" class="step-btn" data-go="editorCard"><span class="step-num">2</span><span class="step-tx"><b>진료비 입력</b><small>통원·입원 선택 후 날짜·금액</small></span></button></li>
+      <li><button type="button" class="step-btn" data-go="resultCard"><span class="step-num">3</span><span class="step-tx"><b>결과·이력 확인</b><small>예상 보험금과 보류 사유</small></span></button></li>
     </ol>
   </nav>
   <div class="calc-layout">
@@ -638,20 +665,13 @@ details.crit .help{margin:0}
       <!-- 실비보험 종류 -->
       <div class="card" id="genCard">
         <h2><span class="step-pill">STEP 1</span>계산 조건 <span class="h2-sub">상품·세대 선택</span></h2>
-        <p class="sub">세대를 고르고 증권의 유형과 가입금액을 맞춰 주세요. 모든 진료 건에 함께 적용됩니다.</p>
+        <p class="sub">세대와 증권의 유형·가입금액을 맞춰 주세요. 모든 진료 건에 함께 적용됩니다.</p>
         <div class="gen-grid" id="genChips" role="group" aria-label="실비보험 종류 선택"></div>
         <p class="help" id="genDesc"></p>
         <div id="genOpts"></div>
       </div>
 
-      <!-- 진료 건 목록 -->
-      <div class="card" id="visitCard">
-        <h2><span class="step-pill">STEP 2</span>진료 건 <span class="tag">1 / 20건</span></h2>
-        <p class="sub">영수증 한 장이 진료 건 하나입니다. 누르면 아래에서 고칠 수 있습니다. 체크한 건만 1번부터 순서대로 합산합니다. ↻는 그 건을 비웁니다.</p>
-        <div id="visitStrip" class="visit-strip" aria-label="진료 건 목록"></div>
-      </div>
-
-      <!-- 진료 건 편집 -->
+      <!-- 진료비 입력 (STEP 2 · 진료 건 편집, 다건 청구 시 건 선택 바 펼침) -->
       <div class="card" id="editorCard">
         <div id="visitEditor"></div>
       </div>
@@ -1455,26 +1475,33 @@ function slotPaidLabel(r){
   return fmt(r.totalPaid) + '원' + (r.holds ? ' + 일부 보류' : '') + (r.est ? ' (추정)' : '');
 }
 
-/* ===================== 렌더: 진료 건 알약 스트립 ===================== */
+/* ===================== 렌더: 진료 건 선택 바 (1건이면 추가 버튼만 · 2건 이상이면 펼침) ===================== */
 function renderSlots(){
-  var html = '';
-  state.slots.forEach(function(s, i){
-    var sa = slotStandalone(s), on = i === state.activeSlot;
-    html += '<div class="visit-pill' + (on ? ' active' : '') + (s.checked ? '' : ' excluded') + '" data-slot="' + i + '">' +
-      '<label class="vp-check" for="vchk-' + i + '" title="합산 포함"><input type="checkbox" id="vchk-' + i + '" data-act="check"' + (s.checked ? ' checked' : '') + ' aria-label="' + slotNo(i) + ' 합산 포함"><span class="box"></span></label>' +
-      '<button type="button" class="vp-main" data-act="open" aria-pressed="' + (on ? 'true' : 'false') + '" title="이 진료 건만 단독 계산한 금액">' +
-        '<span class="vp-name">' + slotNo(i) + '</span>' +
-        '<span class="vp-type">' + (s.type === 'inpatient' ? '입원' : '통원') + '</span>' +
-        (s.checked ? '' : '<span class="vp-offtag">합산 제외</span>') +
-        '<span class="vp-amt">이 건만: 병원비 <b>' + fmt(sa.totalBill) + '원</b> · 지급 <b>' + esc(slotPaidLabel(sa)) + '</b></span>' +
-      '</button>' +
-      '<button type="button" class="vp-reset" data-act="reset" aria-label="' + slotNo(i) + ' 초기화">↻</button>' +
-    '</div>';
-  });
-  html += '<button type="button" class="visit-add" id="addSlot"' + (state.slots.length >= MAX_SLOTS ? ' disabled' : '') + '>＋ 진료 건 추가 <small>(최대 20건)</small></button>';
-  $('#visitStrip').innerHTML = html;
-  var c = $('#visitCard h2');
-  if (c) c.innerHTML = '<span class="step-pill">STEP 2</span>진료 건 <span class="tag">' + state.slots.length + ' / ' + MAX_SLOTS + '건</span>';
+  var bar = $('#visitBar'); if (!bar) return;
+  var n = state.slots.length, html = '';
+  if (n < 2) {
+    bar.className = 'visit-bar single';
+    html = '<button type="button" class="visit-add" id="addSlot"' + (n >= MAX_SLOTS ? ' disabled' : '') + '>+ 다건 청구 (진료 건 추가)</button>';
+  } else {
+    bar.className = 'visit-bar multi';
+    html = '<div class="vb-list">';
+    state.slots.forEach(function(s, i){
+      var sa = slotStandalone(s), on = i === state.activeSlot;
+      html += '<div class="vb-item' + (on ? ' active' : '') + (s.checked ? '' : ' excluded') + '" data-slot="' + i + '">' +
+        '<label class="vp-check" for="vchk-' + i + '" title="합산 포함"><input type="checkbox" id="vchk-' + i + '" data-act="check"' + (s.checked ? ' checked' : '') + ' aria-label="' + slotNo(i) + ' 합산 포함"><span class="box"></span></label>' +
+        '<button type="button" class="vb-main" data-act="open" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + slotNo(i) + ' 단독 금액">' +
+          '<span class="vb-name">건 ' + (i + 1) + '</span>' +
+          '<span class="vb-type">' + (s.type === 'inpatient' ? '입원' : '통원') + '</span>' +
+          (s.checked ? '' : '<span class="vp-offtag">합산 제외</span>') +
+        '</button>' +
+        '<button type="button" class="vb-del" data-act="del" aria-label="' + slotNo(i) + ' 삭제" title="' + slotNo(i) + ' 삭제">✕</button>' +
+        '<span class="vb-amt">병원비 <b>' + fmt(sa.totalBill) + '원</b> · 지급 <b>' + esc(slotPaidLabel(sa)) + '</b></span>' +
+      '</div>';
+    });
+    html += '<button type="button" class="vb-add" id="addSlot"' + (n >= MAX_SLOTS ? ' disabled' : '') + '>+ 추가</button>';
+    html += '</div>';
+  }
+  bar.innerHTML = html;
 }
 
 /* ===================== 렌더: 진료 건 편집 카드 ===================== */
@@ -1527,21 +1554,25 @@ function edAccOpen(key){ if (ED_OPEN[key] !== undefined) return ED_OPEN[key]; if
 function renderEditor(){
   var s = activeSlot(), g = state.gen, isIn = s.type === 'inpatient', a = s.a;
   var h = '';
-  h += '<div class="ve-head"><div><h2><span class="step-pill">STEP 3</span>진료 건 ' + (state.activeSlot + 1) + ' 편집</h2>' +
+  var nSlots = state.slots.length;
+  h += '<div class="ve-head"><div class="ve-title"><h2><span class="step-pill">STEP 2</span>진료비 입력' +
+      (nSlots > 1 ? ' <span class="tag">건 ' + (state.activeSlot + 1) + ' / ' + nSlots + '건</span>' : '') + '</h2>' +
     '<p class="sub" id="editNote">' + (isIn ? '입원' : '통원비(외래/처방조제)') + ' · ' + esc(GEN_LABEL[g]) + '</p></div>' +
-    '<div class="seg2" role="group" aria-label="진료 구분">' +
+    '<div class="ve-tools"><div class="seg2" role="group" aria-label="진료 구분">' +
       '<button type="button" data-type="outpatient" aria-pressed="' + (!isIn) + '">통원</button>' +
       '<button type="button" data-type="inpatient" aria-pressed="' + isIn + '">입원</button>' +
-    '</div></div><div id="extraBox"></div>';
+    '</div>' +
+    '<button type="button" class="slot-reset" data-act="reset-active" aria-label="이 진료 건 초기화" title="이 진료 건을 비웁니다">↻</button></div></div>' +
+    '<div id="visitBar" class="visit-bar" aria-label="진료 건 목록"></div><div id="extraBox"></div>';
 
   /* ① 기본 진료비 */
   h += '<details class="acc" data-acc="basic"' + (edAccOpen('basic') ? ' open' : '') + '><summary><span class="acc-t">① 기본 진료비</span><span class="acc-v" id="accBasicV">' + esc(basicSummary(s, g)) + '</span></summary><div class="acc-body">';
   h += '<div class="fgrid">';
   h += '<div class="ftile"><label for="f-date">' + (isIn ? (g === 'S' ? '입원일(이번 청구의 시작일)' : '입원일') : '진료일') + '</label><input type="date" id="f-date" data-f="date" value="' + esc(s.date) + '"></div>';
   h += '<div class="ftile"><label for="f-cause">상해·질병 구분</label><select id="f-cause" data-f="cause">' + opt('ill','질병', s.cause) + opt('inj','상해(다침)', s.cause) + '</select></div>';
-  h += '<div class="ftile" style="grid-column:1/-1"><label for="f-name">병명·치료 목적(선택)</label><input type="text" id="f-name" data-f="name" maxlength="30" placeholder="예: 허리디스크" value="' + esc(s.name) + '" autocomplete="off">' +
+  h += '<div class="ftile name-tile"><label for="f-name">병명·치료 목적(선택)</label><input type="text" id="f-name" data-f="name" maxlength="30" placeholder="예: 허리디스크" value="' + esc(s.name) + '" autocomplete="off">' +
     '<p class="rf-help">같은 날 같은 치료 목적이면 한 번만 공제합니다. 병명이 같으면 자동으로 합칩니다.</p></div>';
-  h += '</div>';
+  h += '</div><p class="rf-help name-help-wide">같은 날 같은 치료 목적이면 한 번만 공제합니다. 병명이 같으면 자동으로 합칩니다.</p>';
   if (!isIn) {
     if (g !== '1' && g !== 'U' && g !== 'S') h += '<p class="hf-label">병원종류</p><div class="chips" role="group" aria-label="병원종류">' + instChips(s.inst) + '</div>';
     if (g === '1' && state.d1.preset !== 'custom') h += '<div class="fgrid"><div class="ftile"><label for="f-g1dept">진료 기관</label><select id="f-g1dept" data-f="g1Dept">' + opt('none','일반 병·의원', s.g1Dept) + opt('han','한방병원·한의원', s.g1Dept) + opt('dental','치과', s.g1Dept) + '</select></div>' + textTile('g1Days', '이 병·사고로 이미 통원한 날', '일', '365일 안에 30일까지 보상합니다.') + '</div>';
@@ -2598,7 +2629,7 @@ function holdCardHtml(res){
 
 var RES_OPEN = { basis: false, notes: false };
 function renderResult(res){
-  var gen = res.gen, hasAny = res.totalBill > 0, html = '<div class="card result" id="resultCard"><h2><span class="step-pill">STEP 4</span>계산 결과 <span class="h2-sub">보류 확인</span></h2>';
+  var gen = res.gen, hasAny = res.totalBill > 0, html = '<div class="card result" id="resultCard"><h2><span class="step-pill">STEP 3</span>계산 결과 <span class="h2-sub">보류 확인</span></h2>';
   html += '<p class="genline">' + esc(GEN_LABEL[gen] + ' · ' + subDesc(gen) + ' · 자료 대조일 2026-12-26') + '</p>';
   if (gen === '1') html += '<div class="note danger">' + esc(GEN1_NOTICE) + '</div>';
   var allHold = res.holds > 0 && !res.fixed && res.totalPaid === 0 && res.holdBill === res.totalBill, shown = res.fixed ? res.lo : res.totalPaid;
@@ -2606,7 +2637,7 @@ function renderResult(res){
   if (res.holds) html += holdCardHtml(res);
   html += '<div class="duo"><div><span class="lbl">낸 병원비 합계</span><strong>' + fmt(res.totalBill) + '<span class="u">원</span></strong></div>';
   html += '<div><span class="lbl">보험금 뺀 실제 부담' + (res.holds && !res.fixed ? ' (보류 제외)' : '') + '</span><strong>' + (allHold ? '보류' : fmt(res.fixed ? res.totalBill - res.lo : res.totalBill - res.holdBill - res.totalPaid) + '<span class="u">원</span>') + '</strong></div></div></div>';
-  if (!hasAny) html += '<div class="empty-hint"><p class="eh-t">아직 입력한 금액이 없습니다</p><ol><li><b>STEP 1</b> 계산 조건에서 세대·특약을 고릅니다.</li><li><b>STEP 2</b> 진료 건에서 통원·입원을 고릅니다.</li><li><b>STEP 3</b> 진료 건 편집에 날짜와 금액을 입력하면 결과가 바로 여기에 나옵니다.</li></ol><p>진료 내역에 금액을 입력하면 계산 과정과 결과가 여기에 표시됩니다.</p></div>';
+  if (!hasAny) html += '<div class="empty-hint"><p class="eh-t">아직 입력한 금액이 없습니다</p><ol><li><b>STEP 1</b> 계산 조건에서 세대·특약을 고릅니다.</li><li><b>STEP 2</b> 진료비 입력에서 통원·입원을 고르고 날짜와 금액을 입력하면 결과가 바로 여기에 나옵니다.</li></ol><p>진료 내역에 금액을 입력하면 계산 과정과 결과가 여기에 표시됩니다.</p></div>';
   else {
     html += '<div class="steps"><h3>계산 과정</h3>';
     res.items.forEach(function(it){
@@ -3774,8 +3805,9 @@ function setSlotType(type){
 }
 function openSlot(i){ if (i < 0 || i >= state.slots.length) return; state.activeSlot = i; renderEditor(); recalc(); }
 function deleteSlot(i){
-  if (state.slots.length < 2) return;
+  if (state.slots.length < 2 || i < 0 || i >= state.slots.length) return;
   state.slots.splice(i, 1);
+  if (i < state.activeSlot) state.activeSlot -= 1;
   state.activeSlot = Math.min(state.activeSlot, state.slots.length - 1);
   renderEditor(); recalc();
 }
@@ -3875,32 +3907,16 @@ function bindEvents(){
   }
   opts.addEventListener('input', onOptInput);
 
-  // 진료 건 알약 스트립
-  var strip = $('#visitStrip');
-  strip.addEventListener('click', function(e){
-    var add = e.target.closest('#addSlot');
-    if (add) { addSlot(); return; }
-    var card = e.target.closest('.visit-pill');
-    if (!card) return;
-    if (e.target.closest('.vp-check')) return; // 체크박스는 change 이벤트로
-    var i = Number(card.dataset.slot);
-    if (e.target.closest('[data-act="reset"]')) { resetSlot(i); return; }
-    openSlot(i);
-  });
-  strip.addEventListener('change', function(e){
-    var inp = e.target.closest('input[data-act="check"]');
-    if (!inp) return;
-    var card = inp.closest('.visit-pill');
-    state.slots[Number(card.dataset.slot)].checked = inp.checked;
-    recalc();
-  });
-
-  // 진료 건 편집 카드
+  // STEP 2 진료비 입력 카드 (건 선택 바 + 편집 영역)
   var ed = $('#visitEditor');
   ed.addEventListener('click', function(e){
     var t = e.target.closest('button');
     if (!t) return;
     var s = activeSlot();
+    if (t.id === 'addSlot') { addSlot(); return; }
+    if (t.dataset.act === 'open') { openSlot(Number(t.closest('[data-slot]').dataset.slot)); return; }
+    if (t.dataset.act === 'del') { deleteSlot(Number(t.closest('[data-slot]').dataset.slot)); return; }
+    if (t.dataset.act === 'reset-active') { resetSlot(state.activeSlot); return; }
     if (t.dataset.type) { setSlotType(t.dataset.type); return; }
     if (t.dataset.inst) { s.inst = t.dataset.inst; renderEditor(); recalc(); return; }
     if (t.dataset.act === 'del-slot') { deleteSlot(state.activeSlot); return; }
@@ -3920,8 +3936,13 @@ function bindEvents(){
     }
   });
   ed.addEventListener('change', function(e){
-    var inp = e.target, s = activeSlot(), k = inp.dataset.f;
+    var inp = e.target, k = inp.dataset.f;
+    if (inp.dataset.act === 'check' && inp.closest('.vb-item')) {
+      state.slots[Number(inp.closest('.vb-item').dataset.slot)].checked = inp.checked;
+      recalc(); return;
+    }
     if (!k) return;
+    var s = activeSlot();
     if (inp.type === 'checkbox') { s[k] = inp.checked; recalc(); return; }
     if (k === 'ghSel' || k === 'mriCnt' || k === 'dosuCnt') { s[k] = inp.value; renderEditor(); recalc(); if (document.getElementById(inp.id)) document.getElementById(inp.id).focus(); return; }
     if (inp.tagName === 'SELECT') { s[k] = inp.value; if (k === 'cause') renderEditor(); recalc(); return; }
