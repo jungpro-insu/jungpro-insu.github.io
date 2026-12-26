@@ -117,7 +117,7 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     new IntersectionObserver(function (entries) {
       var e = entries[entries.length - 1];
       document.body.classList.toggle("is-reading", !e.isIntersecting && e.boundingClientRect.top < 0);
-    }, { rootMargin: "-56px 0px 0px 0px" }).observe(title);
+    }, { rootMargin: "-80px 0px 0px 0px" }).observe(title);
   })();
 
   /* 아카이브·카테고리 카드, 사이드바 글 목록, 목록 개수에서 숨김 글을 가립니다. */

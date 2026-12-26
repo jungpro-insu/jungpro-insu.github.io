@@ -260,7 +260,7 @@ mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 2px; 
   display: none;
   position: sticky;
   top: 0;
-  height: 56px;
+  height: 60px;
   align-items: center;
   gap: 10px;
   padding: 0 14px;
@@ -306,26 +306,37 @@ mark { background: #fff1a8; color: inherit; padding: 0 2px; border-radius: 2px; 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1rem; /* 16px */
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--navy-900);
   text-decoration: none;
 }
 .is-reading .topbar-title, .is-reading .topbar-sub { display: none; }
 .is-reading .topbar-post { display: block; }
-html { scroll-padding-top: 72px; }
+/* 고정 제목 바 높이에 맞춰 앵커(#소제목)가 바 아래로 내려오게 한다 (모바일 60px + 16px) */
+html { scroll-padding-top: 76px; }
 @media (min-width: 961px) {
   .is-reading .topbar {
     display: flex;
     position: fixed;
     left: var(--sidebar-w);
     right: 0;
+    height: 80px; /* 고정 제목 바 확대 (기존 56px → 80px) */
     padding: 0 48px;
-    box-shadow: 0 4px 14px rgba(15, 31, 58, 0.06);
+    box-shadow: 0 6px 18px rgba(15, 31, 58, 0.08);
   }
   .is-reading .menu-toggle { display: none; }
-  .is-reading .topbar-post { max-width: 884px; margin: 0 auto; font-size: 1.08rem; }
+  .is-reading .topbar-post {
+    max-width: 884px;
+    margin: 0 auto;
+    font-size: 21px; /* 기존 17.28px(1.08rem) → 21px */
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+  }
+  /* 고정 제목 바(80px) + 16px 여유 */
+  html { scroll-padding-top: 96px; }
 }
 
 .main {
