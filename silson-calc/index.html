@@ -601,13 +601,54 @@ details.crit .help{margin:0}
   .foot{padding-top:2px;padding-bottom:16px}
   .foot p{margin:0 0 4px}
 }
+
+/* ===== ver11.3: 계산 과정 확대 (신입 설계사 읽기·공부용) ===== */
+.steps{margin-top:18px}
+.steps h3{font-size:17px;line-height:1.4;color:var(--key);margin:0 0 4px;letter-spacing:-.01em}
+.step-block{padding:16px 18px;margin-top:10px;border-radius:16px}
+.step-block .st{font-size:16px;font-weight:800;color:var(--key);margin:0 0 8px;line-height:1.55}
+.step-block ul{font-size:15.5px;line-height:1.75;color:var(--text);padding-left:20px}
+.step-block ul li{margin:0 0 7px}
+.step-block ul li:last-child{margin-bottom:0}
+.step-block ul li b{font-weight:800;color:var(--key)}
+.step-block .st2{font-size:16.5px;font-weight:800;color:var(--key);margin:12px 0 0;line-height:1.55;padding-top:10px;border-top:1px solid var(--key-line)}
+.step-block .st2.hold-line{color:var(--amber)}
+.step-block .wlist{margin-top:8px}
+.step-block .wlist li{font-size:14px;line-height:1.7;margin:4px 0 0}
+.step-block .hold-why{font-size:14.5px;line-height:1.7;margin-top:4px}
+
+/* ===== ver11.3: 상단 헤더 여백 + 오류·수정 제보 안내 ===== */
+.page-head{padding:18px 16px 8px}
+.page-head h1{gap:8px}
+.page-head p{margin-top:8px}
+.page-head .report-bar{margin:0 0 10px;padding:6px 10px;font-size:12.5px;line-height:1.5;color:var(--text);background:var(--key-soft);border:1px solid var(--key-line);border-radius:10px}
+.page-head .report-bar .rb-label{font-weight:700;color:var(--quiet)}
+.page-head .report-bar a{color:var(--key);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.page-head .report-bar .rb-sep{margin:0 6px;color:var(--faint)}
+.page-head .report-bar a.rb-kakao{display:inline-block;padding:0 7px;border-radius:999px;background:#F7DC5C;color:#3B2E00;text-decoration:none;line-height:1.55}
+@media (min-width:1280px){
+  .page-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start;padding:14px 16px 8px}
+  .page-head h1{grid-column:1;grid-row:1;gap:6px}
+  .page-head .sub{grid-column:1;grid-row:2;margin-top:6px}
+  .page-head .report-bar{grid-column:2;grid-row:1 / span 2;align-self:center;margin:0;padding:5px 12px}
+  .steps{margin-top:16px}
+  .steps h3{font-size:18px;margin-bottom:6px}
+  .step-block{padding:18px 20px;margin-top:12px}
+  .step-block .st{font-size:16.5px;margin-bottom:10px}
+  .step-block ul{font-size:16px;line-height:1.8}
+  .step-block ul li{margin-bottom:7px}
+  .step-block .st2{font-size:17px;margin-top:14px;padding-top:12px}
+  .step-block .wlist li{font-size:14.5px}
+  .step-block .hold-why{font-size:15px}
+}
 </style>
 </head>
 <body>
 
 <header class="page-head">
-  <h1>실손 보험 계산기 <span class="ver">ver11.2 · 다건 청구 간편화</span></h1>
-  <p>약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
+  <p class="report-bar"><span class="rb-label">오류·수정 제보</span> <a class="rb-mail" href="prompt:실손 계산기 오류·수정 제보: " data-mail="jungjk@kakao.com">jungjk@kakao.com</a><span class="rb-sep" aria-hidden="true">·</span><a class="rb-kakao" href="https://open.kakao.com/me/jungjk" target="_blank" rel="noopener noreferrer">카카오톡 문의</a></p>
+  <h1>실손 보험 계산기 <span class="ver">ver11.3 · 계산 과정 확대</span></h1>
+  <p class="sub">약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
 </header>
 
 <nav class="tabs" aria-label="계산기 탭">
@@ -4023,6 +4064,9 @@ function init(){
   renderHelper();
   setTab('calc');
   histInit();
+  // 오류·수정 제보 메일 링크: 웹(파일 열기·GitHub Pages)에서는 mailto:, 미니앱에서는 prompt: 로 동작
+  var rbMail = document.querySelector('.page-head .report-bar a.rb-mail');
+  if (rbMail && (location.protocol === 'file:' || /(^|\.)github\.io$/i.test(location.hostname))) rbMail.href = 'mailto:' + rbMail.getAttribute('data-mail');
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
