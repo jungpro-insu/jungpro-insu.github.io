@@ -920,6 +920,39 @@ a.chip:hover { background: #d3ebe6; }
 .admin-message:empty { display: none; }
 .admin-message.is-error { color: #b42318; }
 
+/* 관리자 전용 빠른 버튼 (수정 · 비공개 · 삭제) — #admin 을 켠 기기에서만 보입니다 */
+.admin-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 3px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: #f8fafc;
+}
+.admin-quick-btn.action-btn {
+  gap: 5px;
+  padding: 6px 12px;
+  border-color: transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--navy-800);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.admin-quick-btn.action-btn:hover { border-color: var(--line-strong); background: #fff; color: var(--navy-800); box-shadow: none; }
+.admin-quick-btn.action-btn:active { transform: none; }
+.admin-quick-btn.is-danger.action-btn { color: #9a2a1f; }
+.admin-quick-btn.is-danger.action-btn:hover { border-color: #e2b4ad; background: #fef3f2; color: #b42318; }
+.admin-quick-btn.is-visibility.is-show.action-btn { color: var(--accent-dark); }
+.admin-quick-btn.is-visibility.is-show.action-btn:hover { border-color: #a7d8d1; background: var(--accent-soft); color: var(--accent-dark); }
+.admin-quick-btn.action-btn:disabled { opacity: 0.5; cursor: wait; }
+.admin-quick-btn.action-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .visibility-notice {
   padding: 44px 28px;
   background: var(--card);
@@ -933,9 +966,13 @@ a.chip:hover { background: #d3ebe6; }
 .post.is-hidden-post .post-body,
 .post.is-hidden-post .print-signature,
 .post.is-hidden-post .consult-cta,
-.post.is-hidden-post .post-engagement,
 .post.is-hidden-post .post-nav,
 .post.is-hidden-post .back-link { display: none; }
+/* 비공개로 숨긴 글에서도 관리자 기기에는 '공개' 버튼만 남깁니다. */
+.post.is-hidden-post .post-engagement { display: block; margin: 18px 0 0; padding: 0; border-top: 0; }
+.post.is-hidden-post .post-actions { margin-bottom: 0; }
+.post.is-hidden-post .post-actions > :not(.admin-quick) { display: none; }
+.post.is-hidden-post .comments-section { display: none; }
 .post.is-hidden-post .admin-panel { margin-top: 20px; }
 
 /* ---------------------------------------------------------------- search */

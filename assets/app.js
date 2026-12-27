@@ -44,6 +44,9 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
      주소 끝에 #admin 을 붙여 한 번 열면 이 기기에서 '관리자 설정' 버튼이 보입니다. (#admin-off 로 해제)
      버튼을 가리는 편의 기능일 뿐이고, 실제 보호는 서버의 관리자 비밀번호 확인이 맡습니다. */
   var ADMIN_KEY = "jungpro_admin_device";
+  /* 관리자 전용 '수정'·'삭제'가 여는 비공개 원본 저장소(GitHub)의 글 파일 주소.
+     저장소가 비공개라서 권한 있는 GitHub 계정으로 로그인해야 열립니다. */
+  var SOURCE_REPO_URL = "https://github.com/jungpro-insu/site-source/";
   var adminDevice = false;
   try {
     if (window.location.hash === "#admin") window.localStorage.setItem(ADMIN_KEY, "1");
@@ -935,12 +938,26 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     var adminShowBtn = adminPanel ? adminPanel.querySelector("[data-admin-show]") : null;
     var adminReplyBtn = adminPanel ? adminPanel.querySelector("[data-admin-reply]") : null;
     var adminMessage = adminPanel ? adminPanel.querySelector("[data-admin-message]") : null;
+    var adminQuick = document.querySelector("[data-admin-quick]");
+    var adminQuickEdit = adminQuick ? adminQuick.querySelector("[data-admin-edit]") : null;
+    var adminQuickDelete = adminQuick ? adminQuick.querySelector("[data-admin-delete]") : null;
+    var adminQuickVisibility = adminQuick ? adminQuick.querySelector("[data-admin-visibility]") : null;
+    var adminQuickVisibilityLabel = adminQuick ? adminQuick.querySelector("[data-admin-visibility-label]") : null;
+    var adminQuickVisibilityIcon = adminQuick ? adminQuick.querySelector("[data-admin-visibility-icon]") : null;
     var currentHidden = false;
 
     function setAdminMessage(text, isError) {
       if (!adminMessage) return;
       adminMessage.textContent = text || "";
       adminMessage.classList.toggle("is-error", !!isError);
+    }
+    /* 글 행동 버튼 줄의 빠른 '비공개' 버튼은 지금 상태에 따라 '공개'로 바뀝니다. */
+    function applyQuickVisibilityState(hidden) {
+      if (!adminQuickVisibility) return;
+      adminQuickVisibility.setAttribute("aria-label", hidden ? "이 글 공개로 전환" : "이 글 비공개로 숨김");
+      adminQuickVisibility.classList.toggle("is-show", !!hidden);
+      if (adminQuickVisibilityLabel) adminQuickVisibilityLabel.textContent = hidden ? "공개" : "비공개";
+      if (adminQuickVisibilityIcon) adminQuickVisibilityIcon.textContent = hidden ? "🔓" : "🔒";
     }
     function applyHiddenState(hidden) {
       currentHidden = !!hidden;
@@ -949,6 +966,8 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
       if (noticeEl) noticeEl.hidden = !currentHidden;
       if (adminHideBtn) adminHideBtn.disabled = currentHidden;
       if (adminShowBtn) adminShowBtn.disabled = !currentHidden;
+      if (adminQuickVisibility) adminQuickVisibility.disabled = false;
+      applyQuickVisibilityState(currentHidden);
     }
     function requestVisibility(nextHidden) {
       var password = adminPasswordInput ? adminPasswordInput.value : "";
@@ -959,6 +978,7 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
       }
       if (adminHideBtn) adminHideBtn.disabled = true;
       if (adminShowBtn) adminShowBtn.disabled = true;
+      if (adminQuickVisibility) adminQuickVisibility.disabled = true;
       setAdminMessage(nextHidden ? "비공개로 전환하는 중…" : "공개로 전환하는 중…", false);
 
       apiPost({ action: "setVisibility", slug: slug, hidden: nextHidden, password: password })
@@ -972,6 +992,7 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
         .catch(function (err) {
           if (adminHideBtn) adminHideBtn.disabled = currentHidden;
           if (adminShowBtn) adminShowBtn.disabled = !currentHidden;
+          if (adminQuickVisibility) adminQuickVisibility.disabled = false;
           setAdminMessage((err && err.message) ? err.message : "상태를 변경하지 못했습니다.", true);
         });
     }
@@ -1010,6 +1031,54 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
     }
     if (adminHideBtn) adminHideBtn.addEventListener("click", function () { requestVisibility(true); });
     if (adminShowBtn) adminShowBtn.addEventListener("click", function () { requestVisibility(false); });
+    if (adminPasswordInput) {
+      /* 비밀번호를 누르고 Enter 를 치면 지금 상태의 반대로 전환합니다. */
+      adminPasswordInput.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        requestVisibility(!currentHidden);
+      });
+    }
+
+    /* -------- 관리자 전용 빠른 버튼 (수정 · 비공개 · 삭제) --------
+       #admin 을 켠 기기에서만 보이고, 일반 방문자 화면에는 주소도 버튼도 남기지 않습니다. */
+    function adminPostFileUrl(action) {
+      return SOURCE_REPO_URL + action + "/main/content/posts/" + encodeURIComponent(slug) + ".md";
+    }
+    function revealAdminControls(message) {
+      if (adminControls && adminControls.hidden) {
+        adminControls.hidden = false;
+        if (adminToggle) adminToggle.setAttribute("aria-expanded", "true");
+      }
+      setAdminMessage(message, false);
+      if (adminPanel && adminPanel.scrollIntoView) adminPanel.scrollIntoView({ block: "center" });
+      if (adminPasswordInput) adminPasswordInput.focus({ preventScroll: true });
+    }
+    if (adminQuickVisibility) {
+      adminQuickVisibility.addEventListener("click", function () {
+        if (!apiEnabled) return;
+        /* 관리자 비밀번호가 이미 입력돼 있으면 곧바로 전환하고, 없으면 관리자 설정을 열어 비밀번호를 받습니다. */
+        if (adminPasswordInput && !adminPasswordInput.value && adminPw) adminPasswordInput.value = adminPw;
+        if (adminPasswordInput && adminPasswordInput.value) {
+          requestVisibility(!currentHidden);
+          return;
+        }
+        revealAdminControls(currentHidden
+          ? "관리자 비밀번호를 입력하고 Enter 를 누르면 이 글을 공개로 전환합니다."
+          : "관리자 비밀번호를 입력하고 Enter 를 누르면 이 글을 비공개로 숨깁니다.");
+      });
+    }
+    if (adminQuick) {
+      if (adminDevice) {
+        if (adminQuickEdit) adminQuickEdit.href = adminPostFileUrl("edit");
+        if (adminQuickDelete) adminQuickDelete.href = adminPostFileUrl("delete");
+        if (adminQuickVisibility && !apiEnabled) adminQuickVisibility.hidden = true;
+        adminQuick.hidden = false;
+        applyQuickVisibilityState(currentHidden);
+      } else {
+        adminQuick.hidden = true;
+      }
+    }
 
     /* -------- 초기화 -------- */
     if (!apiEnabled) {
