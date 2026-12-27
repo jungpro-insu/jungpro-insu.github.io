@@ -394,7 +394,13 @@ details.guide-dec summary{cursor:pointer;font-size:14px;font-weight:700;min-heig
 textarea{appearance:none;-webkit-appearance:none;width:100%;border:0;border-radius:12px;background:var(--fill);color:var(--text);font-size:16px;line-height:1.5;padding:10px 12px;resize:vertical;min-height:88px}
 textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--key)}
 textarea::placeholder{color:var(--faint)}
-#histSearch{flex:1 1 150px;min-width:0}
+.hist-search{position:relative;flex:1 1 150px;min-width:0;display:flex}
+.hist-search #histSearch{flex:1 1 100%;width:100%;min-width:0;padding-right:46px}
+.hist-search #histSearch::-webkit-search-cancel-button,.hist-search #histSearch::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.hist-search-x{appearance:none;-webkit-appearance:none;position:absolute;top:0;right:0;width:44px;height:100%;min-height:44px;border:0;background:transparent;color:var(--quiet);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.hist-search-x:active{color:var(--text)}
+.hist-search-x[hidden]{display:none}
+.hist-empty-t{margin:0 0 4px;font-size:14.5px;font-weight:800;color:var(--text)}
 .hist-note{margin:2px 0 10px;font-size:13px;color:var(--quiet);line-height:1.5}
 .hist-actions{display:flex;flex-wrap:wrap;gap:8px}
 .hist-actions .btn{flex:1 1 auto;min-height:44px;font-size:14px;padding:0 12px;white-space:nowrap}
@@ -424,6 +430,9 @@ textarea::placeholder{color:var(--faint)}
 .hv-date{font-size:15px;font-weight:800;letter-spacing:-.01em}
 .hv-type{font-size:12px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:1px 8px;line-height:1.55}
 .hv-hosp{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.hv-info{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+.hv-info p{margin:0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.hv-lbl{display:inline-block;font-size:11.5px;font-weight:800;color:var(--quiet);background:var(--card);border-radius:6px;padding:0 6px;margin-right:5px;line-height:1.75;vertical-align:baseline}
 .hv-calc{margin-top:5px;font-size:13px;color:var(--quiet);line-height:1.55;overflow-wrap:anywhere}
 .hv-calc b{color:var(--text);font-weight:800}
 .hv-calc .hv-gen{display:inline-block;font-size:11.5px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:0 7px;margin-right:4px;line-height:1.6}
@@ -748,6 +757,8 @@ details.crit .help{margin:0}
   #printDoc .pd-visit{border:1px solid #555;padding:5px 8px;margin:0 0 5px;break-inside:avoid}
   #printDoc .pd-visit-h{font-weight:800;margin:0 0 2px;font-size:10pt}
   #printDoc .pd-visit-c{margin:0 0 2px;font-size:9pt}
+  #printDoc .pd-visit-d{margin:1px 0 0;font-size:9pt;line-height:1.45;overflow-wrap:anywhere}
+  #printDoc .pd-visit-d b{font-weight:800}
   #printDoc .pd-visit-m{margin:2px 0 0;font-size:9pt;white-space:pre-wrap}
   #printDoc .pd-receipts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
   #printDoc .pd-receipts figure{margin:0;max-width:46%}
@@ -760,7 +771,7 @@ details.crit .help{margin:0}
 
 <header class="page-head">
   <p class="report-bar"><span class="rb-label">오류·수정 제보</span> <a class="rb-mail" href="prompt:실손 계산기 오류·수정 제보: " data-mail="jungjk@kakao.com">jungjk@kakao.com</a><span class="rb-sep" aria-hidden="true">·</span><a class="rb-kakao" href="https://open.kakao.com/me/jungjk" target="_blank" rel="noopener noreferrer">카카오톡 제보</a></p>
-  <h1>실손 보험 계산기 <span class="ver">ver11.4 · 항목별 PDF/인쇄</span></h1>
+  <h1>실손 보험 계산기 <span class="ver">ver11.5 · 고객 이력 진단·검색</span></h1>
   <p class="sub">약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
 </header>
 
@@ -1184,7 +1195,10 @@ details.crit .help{margin:0}
       <input type="file" id="histImportFile" accept="application/json,.json" hidden>
     </div>
     <div class="hist-tools">
-      <input type="search" id="histSearch" placeholder="고객명 검색" aria-label="고객명 검색" autocomplete="off">
+      <div class="hist-search">
+        <input type="search" id="histSearch" placeholder="고객명, 진단명·코드, 통원 사유, 병원명, 메모 검색" aria-label="고객 이력 검색 — 고객명, 진단명·코드, 통원 사유, 병원명, 메모" autocomplete="off">
+        <button type="button" class="hist-search-x" id="histSearchClear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
       <div class="hist-sort" role="group" aria-label="정렬 방식">
         <button type="button" class="chip sm" data-sort="name" aria-pressed="true">가나다순</button>
         <button type="button" class="chip sm" data-sort="recent" aria-pressed="false">최근방문순</button>
@@ -1232,6 +1246,8 @@ details.crit .help{margin:0}
         <div class="grid2">
           <div class="field"><label for="hsvDate">방문일</label><input type="date" id="hsvDate"></div>
           <div class="field"><label for="hsvType">유형</label><select id="hsvType"></select></div>
+          <div class="field wide"><label for="hsvDiagnosis">진단명 · 진단코드 (선택)</label><input type="text" id="hsvDiagnosis" maxlength="80" placeholder="예: 급성 인두염 · J02.9" autocomplete="off"></div>
+          <div class="field wide"><label for="hsvReason">통원 사유 (선택)</label><input type="text" id="hsvReason" maxlength="120" placeholder="예: 목 통증·발열로 외래 진료" autocomplete="off"><p class="help">유형이 입원·응급 등이면 그 사유를 적어도 됩니다.</p></div>
           <div class="field wide"><label for="hsvHospital">병원명 (선택)</label><input type="text" id="hsvHospital" maxlength="40" placeholder="예: ○○정형외과" autocomplete="off"></div>
         </div>
         <div class="hsv-snap" id="hsvSnapWrap">
@@ -3225,7 +3241,7 @@ function renderSelfCheck(){
 var HIST_APP = 'silson-calc', HIST_SCHEMA = 1, HIST_DB_NAME = 'silson-calc-history', HIST_DB_VER = 1;
 var HIST_TYPES = ['통원', '입원', '응급', '도수치료', '비급여 주사', 'MRI·MRA', '기타'];
 var HIST_MAX_RECEIPTS = 12;
-var H = { ready: false, readyP: null, db: null, fallback: false, reason: '', customers: [], visits: [], search: '', sort: 'name', openId: null, sheet: null, dlgActions: null, dlgPick: null };
+var H = { ready: false, readyP: null, db: null, fallback: false, reason: '', customers: [], visits: [], search: '', searchClosed: {}, sort: 'name', openId: null, sheet: null, dlgActions: null, dlgPick: null };
 
 function histNow(){ return new Date().toISOString(); }
 function histToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -3272,7 +3288,8 @@ function histNormCustomer(c){
 function histNormVisit(v){
   v = v || {}; var t = histNow();
   return { id: String(v.id || histUid('v_')), customer_id: String(v.customer_id || ''), visit_date: String(v.visit_date || ''),
-    hospital: String(v.hospital || ''), visit_type: String(v.visit_type || ''), calc_summary: histNormCalc(v.calc_summary), memo: String(v.memo || ''),
+    hospital: String(v.hospital || ''), visit_type: String(v.visit_type || ''), diagnosis: String(v.diagnosis || ''), visitReason: String(v.visitReason || ''),
+    calc_summary: histNormCalc(v.calc_summary), memo: String(v.memo || ''),
     receipts: Array.isArray(v.receipts) ? v.receipts.map(histNormReceipt).filter(Boolean) : [],
     created_at: String(v.created_at || t), updated_at: String(v.updated_at || v.created_at || t) };
 }
@@ -3412,6 +3429,37 @@ function histToast(msg){
   clearTimeout(histToast._tm);
   histToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
+function histSearchNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+function histVisitMatches(v, qn){
+  if (!qn) return true;
+  var hay = histSearchNorm([v.diagnosis, v.visitReason, v.hospital, v.memo, v.visit_date, histFmtDate(v.visit_date)].join('|'));
+  return hay.indexOf(qn) >= 0;
+}
+function histCustSelfMatches(c, qn){
+  if (!qn) return true;
+  return histSearchNorm([c.name, c.memo].join('|')).indexOf(qn) >= 0;
+}
+function histCustMatches(c, qn){
+  if (!qn) return true;
+  if (histCustSelfMatches(c, qn)) return true;
+  return histVisitsOf(c.id).some(function(v){ return histVisitMatches(v, qn); });
+}
+function histVisibleList(){
+  var qn = histSearchNorm(H.search);
+  var list = H.customers.filter(function(c){ return histCustMatches(c, qn); });
+  list.sort(function(a, b){
+    if (H.sort === 'recent') {
+      var da = histLastDate(a.id), db = histLastDate(b.id);
+      if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? 1 : -1; }
+    }
+    return a.name.localeCompare(b.name, 'ko');
+  });
+  return list;
+}
+function histSyncSearchClear(){
+  var si = $('#histSearch'), xb = $('#histSearchClear');
+  if (xb) xb.hidden = !(si && si.value);
+}
 function renderHistory(){
   var fb = $('#histFallbackNote');
   if (fb) {
@@ -3421,28 +3469,32 @@ function renderHistory(){
   var note = $('#histStoreNote'); if (note) note.hidden = !!H.fallback;
   var sum = $('#histSummary');
   var rc = 0; H.visits.forEach(function(v){ rc += (v.receipts || []).length; });
-  if (sum) sum.textContent = H.customers.length ? ('고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건 · 영수증 ' + rc + '장') : '';
   var host = $('#histList'); if (!host) return;
-  if (!H.ready) { host.innerHTML = '<div class="card"><p class="help">저장된 이력을 불러오는 중…</p></div>'; return; }
+  if (!H.ready) { if (sum) sum.textContent = ''; host.innerHTML = '<div class="card"><p class="help">저장된 이력을 불러오는 중…</p></div>'; return; }
   if (!H.customers.length) {
+    if (sum) sum.textContent = '';
     host.innerHTML = '<div class="card"><div class="empty-hint"><p class="eh-t">아직 저장한 고객이 없습니다</p><p>실손 계산 결과의 <b>이력에 저장</b>을 누르거나 위의 <b>+ 새 기록</b>으로 첫 기록을 남겨 보세요. 기록은 이 기기 안에만 저장됩니다.</p></div></div>';
     return;
   }
-  var q = H.search.trim().toLowerCase();
-  var list = H.customers.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q) >= 0 || (c.memo || '').toLowerCase().indexOf(q) >= 0; });
-  list.sort(function(a, b){
-    if (H.sort === 'recent') {
-      var da = histLastDate(a.id), db = histLastDate(b.id);
-      if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? 1 : -1; }
-    }
-    return a.name.localeCompare(b.name, 'ko');
-  });
-  if (!list.length) { host.innerHTML = '<div class="card"><p class="help">‘' + esc(H.search.trim()) + '’에 맞는 고객이 없습니다.</p></div>'; return; }
+  var qn = histSearchNorm(H.search);
+  var list = histVisibleList();
+  if (sum) sum.textContent = qn
+    ? ('검색 결과 ' + list.length + '명 · 전체 고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건')
+    : ('고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건 · 영수증 ' + rc + '장');
+  if (!list.length) {
+    host.innerHTML = '<div class="card hist-empty"><p class="hist-empty-t">일치하는 고객 이력이 없습니다.</p><p class="help">‘' + esc(H.search.trim()) + '’ 검색 결과가 없습니다. 다른 검색어를 입력하거나 × 버튼으로 검색을 지워 보세요.</p></div>';
+    return;
+  }
   host.innerHTML = list.map(histCustHtml).join('');
 }
 function histCustHtml(c){
-  var vs = histVisitsOf(c.id).sort(histVisitSort), open = H.openId === c.id;
-  var meta = vs.length ? ('방문 ' + vs.length + '회 · 최근 ' + histDateShort(vs[0].visit_date)) : '기록 없음';
+  var allVs = histVisitsOf(c.id).sort(histVisitSort);
+  var qn = histSearchNorm(H.search);
+  var selfHit = qn ? histCustSelfMatches(c, qn) : false;
+  var open = qn ? (H.searchClosed[c.id] !== true) : (H.openId === c.id);
+  var vs = (qn && !selfHit) ? allVs.filter(function(v){ return histVisitMatches(v, qn); }) : allVs;
+  var meta = allVs.length ? ('방문 ' + allVs.length + '회 · 최근 ' + histDateShort(allVs[0].visit_date)) : '기록 없음';
+  if (qn) meta = (selfHit ? '고객명·메모 일치' : '기록 ' + vs.length + '건 일치') + ' · 방문 ' + allVs.length + '회';
   var h = '<section class="hist-cust' + (open ? ' open' : '') + '" data-cid="' + esc(c.id) + '">' +
     '<button type="button" class="hist-cust-head" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
     '<span class="hc-name">' + esc(c.name) + '</span><span class="hc-meta">' + esc(meta) + '</span></button>';
@@ -3459,7 +3511,14 @@ function histVisitHtml(v){
   var h = '<article class="hist-visit" data-vid="' + esc(v.id) + '"><div class="hv-top"><span class="hv-date">' + esc(histFmtDate(v.visit_date)) + '</span>';
   if (v.visit_type) h += '<span class="hv-type">' + esc(v.visit_type) + '</span>';
   if (v.hospital) h += '<span class="hv-hosp">' + esc(v.hospital) + '</span>';
-  h += '</div>' + histVisitCalcHtml(v.calc_summary);
+  h += '</div>';
+  if (v.diagnosis || v.visitReason) {
+    h += '<div class="hv-info">';
+    if (v.diagnosis) h += '<p class="hv-diag"><span class="hv-lbl">진단명·코드</span> ' + esc(v.diagnosis) + '</p>';
+    if (v.visitReason) h += '<p class="hv-reason"><span class="hv-lbl">통원 사유</span> ' + esc(v.visitReason) + '</p>';
+    h += '</div>';
+  }
+  h += histVisitCalcHtml(v.calc_summary);
   if (v.memo) h += '<p class="hv-memo">' + esc(v.memo) + '</p>';
   if (v.receipts.length) h += '<div class="hv-receipts">' + v.receipts.map(function(r){
     return '<button type="button" class="hv-thumb" data-act="zoom" data-rid="' + esc(r.id) + '" aria-label="영수증 크게 보기"><img src="' + esc(r.data_url) + '" alt="영수증 사진"></button>';
@@ -3579,6 +3638,8 @@ function histOpenSheet(opt){
   if (sh.mode === 'edit') {
     $('#hsvCustStatic').textContent = '고객: ' + (cust ? cust.name : '(알 수 없는 고객)');
     $('#hsvDate').value = v.visit_date || histToday();
+    $('#hsvDiagnosis').value = v.diagnosis || '';
+    $('#hsvReason').value = v.visitReason || '';
     $('#hsvHospital').value = v.hospital || '';
     histFillTypeSelect(v.visit_type || '통원');
     $('#hsvMemo').value = v.memo || '';
@@ -3588,6 +3649,8 @@ function histOpenSheet(opt){
   } else {
     $('#hsvCust').value = cust ? cust.name : '';
     $('#hsvDate').value = (sh.mode === 'calc') ? histDefaultDate() : histToday();
+    $('#hsvDiagnosis').value = '';
+    $('#hsvReason').value = '';
     $('#hsvHospital').value = '';
     histFillTypeSelect(sh.mode === 'calc' ? histDefaultType() : '통원');
     $('#hsvMemo').value = '';
@@ -3623,12 +3686,14 @@ function histSaveSheet(){
 
   var vdate = ($('#hsvDate').value || '').trim() || histToday();
   var vtype = $('#hsvType').value || '통원';
+  var diag = ($('#hsvDiagnosis').value || '').trim();
+  var reason = ($('#hsvReason').value || '').trim();
   var hosp = ($('#hsvHospital').value || '').trim();
   var memo = ($('#hsvMemo').value || '').trim();
 
   if (sh.mode === 'edit') {
     var v0 = histVisit(sh.visitId); if (!v0) return;
-    var nv = Object.assign({}, v0, { visit_date: vdate, visit_type: vtype, hospital: hosp, memo: memo,
+    var nv = Object.assign({}, v0, { visit_date: vdate, visit_type: vtype, diagnosis: diag, visitReason: reason, hospital: hosp, memo: memo,
       receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), updated_at: now });
     histDbPut('visits', nv).then(function(){
       var i = H.visits.indexOf(v0); if (i >= 0) H.visits[i] = nv;
@@ -3642,6 +3707,7 @@ function histSaveSheet(){
   var cust = histFindCustomerByName(name), newCust = null;
   if (!cust) { newCust = { id: histUid('c_'), name: name, memo: '', created_at: now, updated_at: now }; cust = newCust; }
   var visit = { id: histUid('v_'), customer_id: cust.id, visit_date: vdate, hospital: hosp, visit_type: vtype,
+    diagnosis: diag, visitReason: reason,
     calc_summary: sh.snapshot ? Object.assign({}, sh.snapshot) : null, memo: memo,
     receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), created_at: now, updated_at: now };
   var p = Promise.resolve();
@@ -3650,7 +3716,7 @@ function histSaveSheet(){
     if (newCust) H.customers.push(newCust);
     H.visits.push(visit);
     H.openId = cust.id;
-    if (H.search) { H.search = ''; var si = $('#histSearch'); if (si) si.value = ''; }
+    if (H.search) { H.search = ''; H.searchClosed = {}; var si = $('#histSearch'); if (si) si.value = ''; histSyncSearchClear(); }
     histCloseSheet(); renderHistory(); histToast('고객 이력에 저장했습니다');
   }).catch(histDbFail);
 }
@@ -3769,6 +3835,7 @@ function histBuildExport(includeReceipts){
   var custs = H.customers.map(function(c){ return { id: c.id, name: c.name, memo: c.memo, created_at: c.created_at, updated_at: c.updated_at }; });
   var visits = H.visits.map(function(v){
     return { id: v.id, customer_id: v.customer_id, visit_date: v.visit_date, hospital: v.hospital, visit_type: v.visit_type,
+      diagnosis: v.diagnosis || '', visitReason: v.visitReason || '',
       calc_summary: v.calc_summary ? Object.assign({}, v.calc_summary) : null, memo: v.memo,
       receipts: includeReceipts ? v.receipts.map(function(r){ return { id: r.id, name: r.name, mime: r.mime, data_url: r.data_url, size: r.size }; }) : [],
       created_at: v.created_at, updated_at: v.updated_at };
@@ -3893,7 +3960,11 @@ function histListClick(e){
   var custEl = t.closest('.hist-cust'), visitEl = t.closest('.hist-visit');
   var cid = custEl ? custEl.dataset.cid : null, vid = visitEl ? visitEl.dataset.vid : null;
   var act = t.dataset.act;
-  if (act === 'toggle') { H.openId = H.openId === cid ? null : cid; renderHistory(); return; }
+  if (act === 'toggle') {
+    if (histSearchNorm(H.search)) { if (H.searchClosed[cid] === true) delete H.searchClosed[cid]; else H.searchClosed[cid] = true; }
+    else H.openId = H.openId === cid ? null : cid;
+    renderHistory(); return;
+  }
   if (act === 'add-visit') { histOpenSheet({ mode: 'manual', customerId: cid }); return; }
   if (act === 'edit-customer') { histOpenSheet({ mode: 'customer', customerId: cid }); return; }
   if (act === 'del-customer') { histRequestDeleteCustomer(cid); return; }
@@ -3906,7 +3977,11 @@ function histBindEvents(){
   $('#histExportBtn').addEventListener('click', histOpenExportDialog);
   $('#histImportBtn').addEventListener('click', function(){ $('#histImportFile').click(); });
   $('#histImportFile').addEventListener('change', function(){ var f = this.files && this.files[0]; this.value = ''; if (f) histReadImportFile(f); });
-  $('#histSearch').addEventListener('input', function(){ H.search = this.value || ''; renderHistory(); });
+  $('#histSearch').addEventListener('input', function(){ H.search = this.value || ''; H.searchClosed = {}; histSyncSearchClear(); renderHistory(); });
+  $('#histSearchClear').addEventListener('click', function(){
+    H.search = ''; H.searchClosed = {}; var si = $('#histSearch'); if (si) { si.value = ''; try { si.focus(); } catch (e) {} }
+    histSyncSearchClear(); renderHistory();
+  });
   $$('.hist-sort [data-sort]').forEach(function(b){
     b.addEventListener('click', function(){
       H.sort = b.dataset.sort;
@@ -4198,7 +4273,7 @@ function printToast(msg){
   printToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
 function printHead(title, sub){
-  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.4</span></div>' +
+  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.5</span></div>' +
     '<h1>' + esc(title) + '</h1>' +
     (sub ? '<p class="pd-sub">' + esc(sub) + '</p>' : '') +
     '<p class="pd-meta">출력 일시 ' + esc(printStamp()) + ' · 참고용(실제 지급액·보험료 확정 아님)</p></header>';
@@ -4454,18 +4529,6 @@ function printGuideHtml(idx){
   });
   return h + '</div>' + printFoot();
 }
-function histVisibleList(){
-  var q = H.search.trim().toLowerCase();
-  var list = H.customers.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q) >= 0 || (c.memo || '').toLowerCase().indexOf(q) >= 0; });
-  list.sort(function(a, b){
-    if (H.sort === 'recent') {
-      var da = histLastDate(a.id), db = histLastDate(b.id);
-      if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? 1 : -1; }
-    }
-    return a.name.localeCompare(b.name, 'ko');
-  });
-  return list;
-}
 function printHistCustHtml(c, withReceipts){
   var vs = histVisitsOf(c.id).sort(histVisitSort);
   var h = '<section class="pd-block pd-cust"><h2>' + esc(c.name) + ' <span class="pd-cust-meta">' + (vs.length ? '방문 ' + vs.length + '회 · 최근 ' + esc(histDateShort(vs[0].visit_date)) : '기록 없음') + '</span></h2>';
@@ -4473,6 +4536,8 @@ function printHistCustHtml(c, withReceipts){
   if (!vs.length) h += '<p class="pd-empty">기록이 없습니다.</p>';
   vs.forEach(function(v){
     h += '<div class="pd-visit"><p class="pd-visit-h">' + esc(histFmtDate(v.visit_date)) + (v.visit_type ? ' <span class="pd-tag">' + esc(v.visit_type) + '</span>' : '') + (v.hospital ? ' · ' + esc(v.hospital) : '') + '</p>';
+    if (v.diagnosis) h += '<p class="pd-visit-d"><b>진단명·코드</b> ' + esc(v.diagnosis) + '</p>';
+    if (v.visitReason) h += '<p class="pd-visit-d"><b>통원 사유</b> ' + esc(v.visitReason) + '</p>';
     var cs = v.calc_summary;
     if (cs) {
       var allHold = cs.held && (cs.all_hold || !(cs.expected_payout > 0));
