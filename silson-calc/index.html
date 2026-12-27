@@ -51,8 +51,9 @@ button,input,select,textarea{font-family:inherit}
 
 .tabs{position:sticky;top:0;z-index:20;background:var(--ground);max-width:1080px;margin:0 auto;padding:8px 16px 8px}
 .tabs .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--fill);border-radius:14px;padding:4px}
-.tabs button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--quiet);font-size:14.5px;font-weight:700;min-height:44px;border-radius:10px;cursor:pointer;padding:0 4px;white-space:nowrap;transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out}
+.tabs button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--quiet);font-size:14.5px;font-weight:700;min-height:44px;border-radius:10px;cursor:pointer;padding:0 4px;white-space:normal;word-break:keep-all;text-wrap:balance;line-height:1.2;transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out}
 @media (max-width:480px){ .tabs button{font-size:13px;padding:0 2px;letter-spacing:-.02em} }
+@media (max-width:359px){ .tabs button{font-size:12px} }
 .tabs button:active{transform:scale(.97)}
 .tabs button[aria-selected="true"]{background:var(--key);color:var(--on-key)}
 
@@ -766,8 +767,8 @@ details.crit .help{margin:0}
 <nav class="tabs" aria-label="계산기 탭">
   <div class="seg" role="tablist">
     <button type="button" role="tab" id="tabbtn-calc" data-tab="calc" aria-controls="panel-calc" aria-selected="true">실손 계산</button>
-    <button type="button" role="tab" id="tabbtn-cancel" data-tab="cancel" aria-controls="panel-cancel" aria-selected="false">해지·유지</button>
-    <button type="button" role="tab" id="tabbtn-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">세대 가이드</button>
+    <button type="button" role="tab" id="tabbtn-cancel" data-tab="cancel" aria-controls="panel-cancel" aria-selected="false">실손 전환 시뮬레이션</button>
+    <button type="button" role="tab" id="tabbtn-guide" data-tab="guide" aria-controls="panel-guide" aria-selected="false">세대별 가이드</button>
     <button type="button" role="tab" id="tabbtn-history" data-tab="history" aria-controls="panel-history" aria-selected="false">고객 이력</button>
   </div>
 </nav>
@@ -854,8 +855,8 @@ details.crit .help{margin:0}
 <!-- ============================ 해지·유지 ============================ -->
 <section id="panel-cancel" role="tabpanel" aria-labelledby="tabbtn-cancel" hidden>
   <div class="print-bar" id="printBarCancel">
-    <span class="print-bar-t">해지·유지 비교</span>
-    <button type="button" class="print-btn" data-print="cancel" aria-label="해지·유지 비교 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+    <span class="print-bar-t">실손 전환 시뮬레이션</span>
+    <button type="button" class="print-btn" data-print="cancel" aria-label="실손 전환 시뮬레이션 PDF 저장 또는 인쇄">PDF / 인쇄</button>
   </div>
   <div class="cancel-grid">
     <div class="card">
@@ -916,8 +917,8 @@ details.crit .help{margin:0}
 <!-- ============================ 세대 가이드 ============================ -->
 <section id="panel-guide" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
   <div class="print-bar" id="printBarGuide">
-    <span class="print-bar-t">세대 가이드 전체</span>
-    <button type="button" class="print-btn" data-print="guide" aria-label="세대 가이드 전체 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+    <span class="print-bar-t">세대별 가이드 전체</span>
+    <button type="button" class="print-btn" data-print="guide" aria-label="세대별 가이드 전체 PDF 저장 또는 인쇄">PDF / 인쇄</button>
   </div>
 
   <div class="card">
@@ -3006,7 +3007,7 @@ function gapNote(r){
 
 function cancelSummary(r){
   var L = [];
-  L.push('[보험 해지·유지 비교 · 참고용]');
+  L.push('[실손 전환 시뮬레이션 · 참고용]');
   L.push('지금까지 낸 보험료: ' + (r.noTotal ? '미입력' : won(r.totalPaid)));
   L.push('지금 해지하면 받는 환급금: ' + (r.noSurr ? '미입력' : won(r.surr)) + (!r.noSurr && r.recovery !== null ? ' (낸 보험료의 ' + r.recovery.toFixed(1) + '%)' : ''));
   L.push('');
@@ -3030,7 +3031,7 @@ function recalcCancel(){
   var hasAny = r.totalPaid > 0 || r.surr > 0 || r.future > 0;
   var cls = r.diff < 0 ? 'neg' : (r.diff > 0 ? 'pos' : '');
   function row(a, b, c){ return '<p class="cmp-item"><span class="cl">' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></p>'; }
-  var html = '<div class="card"><h2>해지 vs 유지 — 나란히 비교<button type="button" class="card-print" data-print="cancel" aria-label="해지·유지 비교 PDF 저장 또는 인쇄">PDF / 인쇄</button></h2>';
+  var html = '<div class="card"><h2>해지 vs 유지 — 나란히 비교<button type="button" class="card-print" data-print="cancel" aria-label="실손 전환 시뮬레이션 PDF 저장 또는 인쇄">PDF / 인쇄</button></h2>';
   html += '<p class="sub">왼쪽은 지금 해지했을 때, 오른쪽은 계속 유지했을 때입니다.</p>';
   html += '<div class="cmp2"><div class="cmp-col"><p class="cmp-h">지금 해지하면</p><p class="cmp-label">받는 환급금</p>';
   html += '<p class="cmp-num">' + (r.noSurr ? '미입력' : fmt(r.surr) + '<span class="u">원</span>') + '</p>';
@@ -4401,7 +4402,7 @@ function printCalcHtml(){
 }
 function printCancelHtml(){
   var r = cancelCalc(), c = state.claim;
-  var h = printHead('보험 해지·유지 비교', '지금 해지하면 받는 돈과 계속 유지할 때 내는 돈을 비교합니다');
+  var h = printHead('실손 전환 시뮬레이션', '지금 해지하면 받는 돈과 계속 유지할 때 내는 돈을 비교합니다');
   var rows = [
     ['지금까지 낸 총 보험료', blank(c.totalPaid) ? '미입력' : won(num(c.totalPaid))],
     ['현재 해지환급금', blank(c.surrender) ? '미입력' : won(num(c.surrender))],
@@ -4441,9 +4442,9 @@ function printStripCloned(root){
 function printGuideHtml(idx){
   var cards = $$('#panel-guide > .card');
   var picked = idx === null ? cards : [cards[idx]].filter(Boolean);
-  if (!picked.length) return printHead('세대 가이드', '실손 보험 계산기') + '<p class="pd-empty">인쇄할 항목이 없습니다.</p>' + printFoot();
-  var title = idx === null ? '세대 가이드' : (picked[0].dataset.printTitle || '세대 가이드');
-  var sub = idx === null ? '실손보험 세대별 기준 · 보상하지 않는 손해 · 근거 자료' : '실손 보험 계산기 · 세대 가이드';
+  if (!picked.length) return printHead('세대별 가이드', '실손 보험 계산기') + '<p class="pd-empty">인쇄할 항목이 없습니다.</p>' + printFoot();
+  var title = idx === null ? '세대별 가이드' : (picked[0].dataset.printTitle || '세대별 가이드');
+  var sub = idx === null ? '실손보험 세대별 기준 · 보상하지 않는 손해 · 근거 자료' : '실손 보험 계산기 · 세대별 가이드';
   var h = printHead(title, sub) + '<div class="pd-guide' + (idx === null ? '' : ' pd-single') + '">';
   picked.forEach(function(card){
     var tmp = document.createElement('div');
