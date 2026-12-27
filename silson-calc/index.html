@@ -4896,7 +4896,8 @@ function copyCodeGs(){
   var txt = el ? (el.textContent || '').replace(/^\n+/, '').replace(/\s+$/, '') + '\n' : '';
   function done(ok){
     var m = $('#copyGsMsg');
-    if (m) { m.hidden = false; m.textContent = ok ? 'Code.gs를 복사했습니다. Apps Script 편집기에서 전체 선택 → 붙여넣기 하세요.' : '자동 복사가 막혔습니다. 아래 [Code.gs 직접 보기]의 글을 길게 눌러 전체 복사해 주세요.'; }
+    if (m) { m.hidden = false; m.textContent = ok ? 'Code.gs를 복사했습니다. Apps Script 편집기에서 전체 선택 → 붙여넣기 하세요.' : '자동 복사가 막혔습니다. 아래 [Code.gs 직접 보기]를 펼쳐, 나온 글을 길게 눌러 전체 선택 → 복사해 주세요.'; }
+    if (!ok) { var dv = $('#syncGuide .sg-code'); if (dv) { dv.open = true; try { dv.scrollIntoView({ block: 'nearest' }); } catch (e) {} } }
     histToast(ok ? 'Code.gs를 복사했습니다' : '복사하지 못했습니다');
   }
   function fallback(){
