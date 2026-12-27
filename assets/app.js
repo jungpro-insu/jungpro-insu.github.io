@@ -99,6 +99,7 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
   function countView(slug) {
     if (!apiEnabled || !slug || adminDevice) return;
     if (window.location.hostname !== "jungpro-insu.github.io") return;
+    trackReferral(slug);
     var key = "jungpro_viewed_" + slug;
     var today = new Date().toISOString().slice(0, 10);
     try {
@@ -111,6 +112,55 @@ const ENGAGEMENT_API_URL = "https://script.google.com/macros/s/AKfycbww_CzivxxgO
       body: JSON.stringify({ action: "view", slug: slug }),
       keepalive: true
     }).catch(function () { /* 조회 기록은 실패해도 화면에 영향이 없습니다. */ });
+  }
+
+  /* 유입 경로 기록: 같은 기기에서 같은 글·같은 source 는 하루 한 번만 셉니다. */
+  function trackReferral(slug) {
+    if (!apiEnabled || !slug || adminDevice) return;
+    if (window.location.hostname !== "jungpro-insu.github.io") return;
+    var qs;
+    try { qs = new URLSearchParams(window.location.search); } catch (e) { qs = null; }
+    var utmSource = qs ? String(qs.get("utm_source") || "").trim().toLowerCase() : "";
+    var utmMedium = qs ? String(qs.get("utm_medium") || "").trim().toLowerCase() : "";
+    var utmCampaign = qs ? String(qs.get("utm_campaign") || "").trim() : "";
+    var rawRef = document.referrer || "";
+    var source = utmSource || hostSource(rawRef);
+    var key = "jungpro_ref_" + slug + "_" + source;
+    var today = new Date().toISOString().slice(0, 10);
+    try {
+      if (window.localStorage.getItem(key) === today) return;
+      window.localStorage.setItem(key, today);
+    } catch (e) { return; }
+    fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "trackVisit",
+        slug: slug,
+        source: source,
+        medium: utmMedium,
+        campaign: utmCampaign,
+        referrer: rawRef.slice(0, 300),
+        path: window.location.pathname
+      }),
+      keepalive: true
+    }).catch(function () { /* 유입 기록은 실패해도 화면에 영향이 없습니다. */ });
+  }
+
+  function hostSource(ref) {
+    if (!ref) return "direct";
+    try {
+      var h = new URL(ref).hostname.replace(/^www\./, "").toLowerCase();
+      if (/(^|\.)threads\.(net|com)$/.test(h)) return "threads";
+      if (/(^|\.)instagram\.com$/.test(h)) return "instagram";
+      if (/(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(h)) return "facebook";
+      if (/(^|\.)(kakao\.com|kakaotalk\.com|kakao\.co\.kr)$/.test(h)) return "kakao";
+      if (/(^|\.)blog\.naver\.com$/.test(h) || h === "naver.me") return "naver_blog";
+      if (/(^|\.)naver\.com$/.test(h)) return "naver";
+      if (/(^|\.)google\.[a-z.]+$/.test(h)) return "google";
+      if (/(^|\.)daum\.net$/.test(h)) return "daum";
+      return h.slice(0, 60);
+    } catch (e) { return "other"; }
   }
 
   /* ------------------------------------------------ 글 제목 고정 (모바일 전용 전환)
