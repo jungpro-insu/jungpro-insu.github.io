@@ -405,44 +405,62 @@ textarea::placeholder{color:var(--faint)}
 .hist-actions{display:flex;flex-wrap:wrap;gap:8px}
 .hist-actions .btn{flex:1 1 auto;min-height:44px;font-size:14px;padding:0 12px;white-space:nowrap}
 .hist-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.hist-toolbtns{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 0 auto}
 .hist-sort{display:inline-flex;gap:4px;flex:0 0 auto}
 .hist-sort .chip{min-height:44px}
+.hist-delmode{flex:0 0 auto;white-space:nowrap}
+.hist-delmode[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
 .hist-sum{margin:8px 0 0;font-size:12.5px;color:var(--quiet)}
 .hist-reason{font-size:12px;opacity:.85}
-.hist-list{display:flex;flex-direction:column;gap:12px}
+.hist-list{display:flex;flex-direction:column;gap:10px}
 .hist-list > .card{margin-bottom:0}
 .hist-cust{background:var(--card);border-radius:18px;overflow:hidden;border:1.5px solid transparent}
 .hist-cust.open{border-color:var(--key-line)}
-.hist-cust-head{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);width:100%;min-height:58px;padding:10px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;font-family:inherit}
+.hc-head-row{display:flex;align-items:stretch;min-width:0}
+.hist-cust-head{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);width:100%;min-height:48px;padding:7px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;font-family:inherit;flex:1 1 auto;min-width:0}
 .hist-cust-head .hc-name{font-size:16px;font-weight:800;min-width:0;overflow-wrap:anywhere}
 .hist-cust-head .hc-meta{font-size:12.5px;color:var(--quiet);margin-left:auto;text-align:right;white-space:nowrap;flex:0 0 auto}
 .hist-cust-head::after{content:"";flex:0 0 14px;width:14px;height:14px;background:var(--chev) center / 14px no-repeat;transition:transform .15s ease-out}
 .hist-cust-head[aria-expanded="true"]::after{transform:rotate(180deg)}
-.hist-detail{padding:10px 14px 14px;border-top:1px solid var(--fill)}
-.hc-memo{margin:0;font-size:13px;color:var(--quiet);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
-.hc-memo.hc-memo-none{color:var(--faint)}
-.hc-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hc-add{margin-top:8px}
-.hc-add .btn{font-size:14px;min-height:44px}
-.hist-timeline{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.hist-visit{background:var(--fill-2);border:1px solid var(--fill);border-radius:14px;padding:12px 14px;min-width:0}
-.hv-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.hv-date{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.hv-type{font-size:12px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:1px 8px;line-height:1.55}
-.hv-hosp{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
-.hv-info{margin-top:6px;display:flex;flex-direction:column;gap:2px}
-.hv-info p{margin:0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
-.hv-lbl{display:inline-block;font-size:11.5px;font-weight:800;color:var(--quiet);background:var(--card);border-radius:6px;padding:0 6px;margin-right:5px;line-height:1.75;vertical-align:baseline}
-.hv-calc{margin-top:5px;font-size:13px;color:var(--quiet);line-height:1.55;overflow-wrap:anywhere}
+.hc-delbtn{appearance:none;-webkit-appearance:none;align-self:center;flex:0 0 auto;margin:0 10px 0 0;border:1.5px solid var(--red);background:var(--red-bg);color:var(--red);font-size:12.5px;font-weight:800;line-height:1;border-radius:999px;padding:0 12px;min-height:30px;cursor:pointer;white-space:nowrap}
+.hc-delbtn:active{transform:scale(.96)}
+.hc-delaskrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 12px 8px;border-top:1px solid var(--fill)}
+.hc-delq{margin-right:auto;font-size:12px;font-weight:800;color:var(--red);line-height:1.35}
+.hc-delaskrow .btn.sm{min-height:30px;padding:3px 10px;font-size:12px;border-radius:9px;line-height:1.2}
+.hist-detail{padding:8px 12px 10px;border-top:1px solid var(--fill)}
+.hc-toprow{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.hc-memo{margin:5px 0 0;font-size:13px;color:var(--quiet);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.hc-memo-none{margin-left:auto;font-size:10px;line-height:1.2;color:var(--faint);white-space:nowrap}
+.hc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.hc-btns .btn.sm{min-height:29px;padding:3px 8px;font-size:12px;border-radius:9px;line-height:1.2}
+.hc-add{margin-top:6px}
+.hc-add .btn{font-size:13.5px;min-height:36px;padding:4px 12px}
+.hist-timeline{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.hv-grp{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hv-grp + .hv-grp{border-top:1px dashed var(--key-line);padding-top:8px}
+.hv-day{display:flex;align-items:center;gap:6px;line-height:1.3}
+.hv-date{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.hv-day-n{font-size:11px;font-weight:700;color:var(--quiet);background:var(--card);border-radius:999px;padding:0 7px;line-height:1.6}
+.hist-visit{background:var(--fill-2);border:1px solid var(--fill);border-radius:12px;padding:8px 12px;min-width:0}
+.hv-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.hv-type{font-size:12px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:0 8px;line-height:1.55}
+.hv-hosp{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.hv-info{margin-top:4px;display:flex;flex-direction:column;gap:1px}
+.hv-info p{margin:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.hv-lbl{display:inline-block;font-size:11px;font-weight:800;color:var(--quiet);background:var(--card);border-radius:6px;padding:0 6px;margin-right:4px;line-height:1.7;vertical-align:baseline}
+.hv-lbl-code{margin-left:6px}
+.hv-code-v{display:inline-block;font-size:12px;font-weight:800;color:var(--key);background:var(--key-soft);border-radius:6px;padding:0 6px;line-height:1.6}
+.hv-calc{margin-top:4px;font-size:12.5px;color:var(--quiet);line-height:1.45;overflow-wrap:anywhere}
 .hv-calc b{color:var(--text);font-weight:800}
-.hv-calc .hv-gen{display:inline-block;font-size:11.5px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:0 7px;margin-right:4px;line-height:1.6}
+.hv-calc .hv-gen{display:inline-block;font-size:11px;font-weight:700;color:var(--key);background:var(--key-soft);border-radius:999px;padding:0 7px;margin-right:4px;line-height:1.6}
 .hv-calc.hv-nocalc{color:var(--faint)}
-.hv-memo{margin:6px 0 0;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.hv-receipts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hv-thumb{appearance:none;-webkit-appearance:none;border:0;padding:0;background:var(--fill);border-radius:10px;overflow:hidden;width:68px;height:68px;cursor:pointer;flex:0 0 auto;transition:transform .12s ease-out}
+.hv-memo{margin:4px 0 0;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.hv-receipts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hv-thumb{appearance:none;-webkit-appearance:none;border:0;padding:0;background:var(--fill);border-radius:10px;overflow:hidden;width:60px;height:60px;cursor:pointer;flex:0 0 auto;transition:transform .12s ease-out}
 .hv-thumb:active{transform:scale(.95)}
 .hv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.hv-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.hv-actions{display:flex;justify-content:flex-end;gap:5px;margin-top:5px}
+.hv-actions .btn.sm{min-height:29px;padding:3px 10px;font-size:12px;border-radius:9px;line-height:1.2}
 .btn.sm{min-height:40px;font-size:13.5px;padding:0 12px;border-radius:10px}
 .btn.danger{color:var(--red)}
 .btn.danger-key{background:var(--red);color:#fff}
@@ -667,7 +685,7 @@ details.crit .help{margin:0}
   .print-bar-calc{display:none}
   #resultCard h2 .card-print{margin-top:-8px;margin-bottom:-8px}
 }
-.hc-btns .btn[data-print]{min-height:44px;font-weight:800}
+.hc-btns .btn[data-print]{font-weight:800}
 .print-doc{display:none}
 #printToast{z-index:96}
 
@@ -823,7 +841,7 @@ body.app-locked > *:not(.lock-screen){visibility:hidden}
 <header class="page-head">
   <p class="report-bar"><span class="rb-label">오류·수정 제보</span> <a class="rb-mail" href="prompt:실손 계산기 오류·수정 제보: " data-mail="jungjk@kakao.com">jungjk@kakao.com</a><span class="rb-sep" aria-hidden="true">·</span><a class="rb-kakao" href="https://open.kakao.com/me/jungjk" target="_blank" rel="noopener noreferrer">카카오톡 제보</a></p>
   <div class="head-top">
-    <h1>실손 보험 계산기 <span class="ver">ver11.6 · 비밀번호·시트 동기화</span></h1>
+    <h1>실손 보험 계산기 <span class="ver">ver11.7 · 진단 분리·슬림 이력</span></h1>
     <button type="button" class="sync-open" id="syncOpenBtn" aria-label="잠금 · 동기화 설정" title="잠금 · 동기화"><span aria-hidden="true">🔒</span> 잠금 · 동기화 <span class="sync-dot" id="syncDot" data-state="off" aria-hidden="true"></span></button>
   </div>
   <p class="sub">약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
@@ -1250,12 +1268,15 @@ body.app-locked > *:not(.lock-screen){visibility:hidden}
     </div>
     <div class="hist-tools">
       <div class="hist-search">
-        <input type="search" id="histSearch" placeholder="고객명, 진단명·코드, 통원 사유, 병원명, 메모 검색" aria-label="고객 이력 검색 — 고객명, 진단명·코드, 통원 사유, 병원명, 메모" autocomplete="off">
+        <input type="search" id="histSearch" placeholder="고객명, 진단명, 진단코드, 통원 사유, 병원명, 메모 검색" aria-label="고객 이력 검색 — 고객명, 진단명, 진단코드, 통원 사유, 병원명, 메모" autocomplete="off">
         <button type="button" class="hist-search-x" id="histSearchClear" aria-label="검색어 지우기" hidden>×</button>
       </div>
-      <div class="hist-sort" role="group" aria-label="정렬 방식">
-        <button type="button" class="chip sm" data-sort="name" aria-pressed="true">가나다순</button>
-        <button type="button" class="chip sm" data-sort="recent" aria-pressed="false">최근방문순</button>
+      <div class="hist-toolbtns">
+        <button type="button" class="chip sm hist-delmode" id="histDelModeBtn" aria-pressed="false" aria-label="고객 삭제 모드 켜기">삭제</button>
+        <div class="hist-sort" role="group" aria-label="정렬 방식">
+          <button type="button" class="chip sm" data-sort="name" aria-pressed="true">가나다순</button>
+          <button type="button" class="chip sm" data-sort="recent" aria-pressed="false">최근방문순</button>
+        </div>
       </div>
     </div>
     <p class="hist-sum" id="histSummary"></p>
@@ -1300,7 +1321,8 @@ body.app-locked > *:not(.lock-screen){visibility:hidden}
         <div class="grid2">
           <div class="field"><label for="hsvDate">방문일</label><input type="date" id="hsvDate"></div>
           <div class="field"><label for="hsvType">유형</label><select id="hsvType"></select></div>
-          <div class="field wide"><label for="hsvDiagnosis">진단명 · 진단코드 (선택)</label><input type="text" id="hsvDiagnosis" maxlength="80" placeholder="예: 급성 인두염 · J02.9" autocomplete="off"></div>
+          <div class="field"><label for="hsvDiagName">진단명 (선택)</label><input type="text" id="hsvDiagName" maxlength="60" placeholder="예: 급성 인두염" autocomplete="off"></div>
+          <div class="field"><label for="hsvDiagCode">진단코드 (선택)</label><input type="text" id="hsvDiagCode" maxlength="20" placeholder="예: J02.9" autocomplete="off"></div>
           <div class="field wide"><label for="hsvReason">통원 사유 (선택)</label><input type="text" id="hsvReason" maxlength="120" placeholder="예: 목 통증·발열로 외래 진료" autocomplete="off"><p class="help">유형이 입원·응급 등이면 그 사유를 적어도 됩니다.</p></div>
           <div class="field wide"><label for="hsvHospital">병원명 (선택)</label><input type="text" id="hsvHospital" maxlength="40" placeholder="예: ○○정형외과" autocomplete="off"></div>
         </div>
@@ -3784,7 +3806,7 @@ function renderSelfCheck(){
 var HIST_APP = 'silson-calc', HIST_SCHEMA = 1, HIST_DB_NAME = 'silson-calc-history', HIST_DB_VER = 1;
 var HIST_TYPES = ['통원', '입원', '응급', '도수치료', '비급여 주사', 'MRI·MRA', '기타'];
 var HIST_MAX_RECEIPTS = 12;
-var H = { ready: false, readyP: null, db: null, fallback: false, reason: '', customers: [], visits: [], search: '', searchClosed: {}, sort: 'name', openId: null, sheet: null, dlgActions: null, dlgPick: null };
+var H = { ready: false, readyP: null, db: null, fallback: false, reason: '', customers: [], visits: [], search: '', searchClosed: {}, sort: 'name', openId: null, sheet: null, dlgActions: null, dlgPick: null, delMode: false, delConfirm: null };
 
 function histNow(){ return new Date().toISOString(); }
 function histToday(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -3832,14 +3854,40 @@ function histNormCustomer(c){
   return { id: String(c.id || histUid('c_')), name: String(c.name == null ? '' : c.name).trim() || '(이름 없음)', memo: String(c.memo || ''),
     created_at: ca, updated_at: ua, updatedAt: u, deletedAt: d };
 }
+/* ---- ver11.7: 진단명 · 진단코드 분리 (기존 한 칸 diagnosis 문자열과 양방향 호환) ---- */
+var HIST_DIAG_END_RE = /(?:^|[\s(])([A-Z][0-9]{2}(?:\.[0-9A-Z]{1,4})?)\s*$/;
+function histDiagSplit(s){
+  var d = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if (!d) return { name: '', code: '' };
+  var parts = d.split(/\s*[·ㆍ・]\s*/);
+  if (parts.length > 1) return { name: parts[0].trim(), code: parts.slice(1).join(' ').trim() };
+  var m = d.match(HIST_DIAG_END_RE);
+  if (m) { var nm = d.slice(0, m.index).trim(); return nm ? { name: nm, code: m[1] } : { name: '', code: m[1] }; }
+  return { name: d, code: '' };
+}
+function histDiagJoin(name, code){
+  var n = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+  var c = String(code == null ? '' : code).replace(/\s+/g, ' ').trim();
+  if (n && c) return n + ' · ' + c;
+  return n || c;
+}
+function histVisitDiag(v){
+  v = v || {};
+  var dn = String(v.diagnosisName == null ? '' : v.diagnosisName).replace(/\s+/g, ' ').trim();
+  var dc = String(v.diagnosisCode == null ? '' : v.diagnosisCode).replace(/\s+/g, ' ').trim();
+  if (!dn && !dc) return histDiagSplit(v.diagnosis);
+  return { name: dn, code: dc };
+}
 function histNormVisit(v){
   v = v || {}; var t = histNow();
   var u = Number(v.updatedAt); if (!(u > 0)) u = Date.parse(v.updated_at || v.created_at || '') || Date.now();
   var d = v.deletedAt ? Number(v.deletedAt) : null; if (d && !(d > 0)) d = null;
   var ca = String(v.created_at || ''); if (!ca || isNaN(Date.parse(ca))) ca = new Date(u).toISOString();
   var ua = String(v.updated_at || ''); if (!ua || isNaN(Date.parse(ua))) ua = new Date(u).toISOString();
+  var dg = histVisitDiag(v);
   return { id: String(v.id || histUid('v_')), customer_id: String(v.customer_id || ''), visit_date: String(v.visit_date || ''),
-    hospital: String(v.hospital || ''), visit_type: String(v.visit_type || ''), diagnosis: String(v.diagnosis || ''), visitReason: String(v.visitReason || ''),
+    hospital: String(v.hospital || ''), visit_type: String(v.visit_type || ''), diagnosis: histDiagJoin(dg.name, dg.code),
+    diagnosisName: dg.name, diagnosisCode: dg.code, visitReason: String(v.visitReason || ''),
     calc_summary: histNormCalc(v.calc_summary), memo: String(v.memo || ''),
     receipts: Array.isArray(v.receipts) ? v.receipts.map(histNormReceipt).filter(Boolean) : [],
     created_at: ca, updated_at: ua, updatedAt: u, deletedAt: d };
@@ -3850,9 +3898,9 @@ function histCustomer(id){ return H.customers.filter(function(c){ return c.id ==
 function histVisit(id){ return H.visits.filter(function(v){ return v.id === id && !v.deletedAt; })[0] || null; }
 function histVisitsOf(cid){ return H.visits.filter(function(v){ return v.customer_id === cid && !v.deletedAt; }); }
 function histFindCustomerByName(name, excludeId){
-  var n = String(name || '').trim().toLowerCase();
+  var n = normName(name);
   if (!n) return null;
-  return H.customers.filter(function(c){ return !c.deletedAt && c.id !== excludeId && c.name.trim().toLowerCase() === n; })[0] || null;
+  return H.customers.filter(function(c){ return !c.deletedAt && c.id !== excludeId && normName(c.name) === n; })[0] || null;
 }
 function histVisitSort(a, b){
   if (a.visit_date !== b.visit_date) return a.visit_date < b.visit_date ? 1 : -1;
@@ -3953,13 +4001,60 @@ function histDbDeleteCustomer(cid){
     req.onsuccess = function(){ var cur = req.result; if (cur) { cur.delete(); cur.continue(); } };
   });
 }
+function histDedupeCustomers(){
+  var groups = {}, order = [];
+  histActiveCustomers().forEach(function(c){
+    var k = normName(c.name); if (!k) return;
+    if (!groups[k]) { groups[k] = []; order.push(k); }
+    groups[k].push(c);
+  });
+  var nowMs = Date.now(), nowIso = new Date(nowMs).toISOString();
+  var putC = [], putV = [], idMap = {}, touched = false;
+  order.forEach(function(k){
+    var g = groups[k]; if (g.length < 2) return;
+    g.sort(function(a, b){
+      var ta = Date.parse(a.created_at || '') || (a.updatedAt || 0), tb = Date.parse(b.created_at || '') || (b.updatedAt || 0);
+      if (ta !== tb) return ta - tb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+    var keep = g[0], keepChanged = false;
+    for (var i = 1; i < g.length; i++) {
+      var dup = g[i];
+      idMap[dup.id] = keep.id;
+      if (!keep.memo && dup.memo) { keep = Object.assign({}, keep, { memo: dup.memo }); keepChanged = true; }
+      var nd = Object.assign({}, dup, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso });
+      putC.push(nd);
+      var di = H.customers.indexOf(dup); if (di >= 0) H.customers[di] = nd;
+      for (var j = 0; j < H.visits.length; j++) {
+        var v = H.visits[j];
+        if (!v.deletedAt && v.customer_id === dup.id) {
+          var nv = Object.assign({}, v, { customer_id: keep.id, updatedAt: nowMs, updated_at: nowIso });
+          putV.push(nv); H.visits[j] = nv;
+        }
+      }
+      touched = true;
+    }
+    if (keepChanged) {
+      keep = Object.assign({}, keep, { updatedAt: nowMs, updated_at: nowIso });
+      putC.push(keep);
+      var ki = H.customers.indexOf(g[0]); if (ki >= 0) H.customers[ki] = keep;
+    }
+  });
+  if (!touched) return null;
+  if (H.openId && idMap[H.openId]) H.openId = idMap[H.openId];
+  return { customers: putC, visits: putV };
+}
 function histInit(){
   renderHistory();
   H.readyP = histIdbOpen().then(function(db){ H.db = db; return histLoadAll(); }).then(function(data){
     H.customers = (data.customers || []).map(histNormCustomer);
     H.visits = (data.visits || []).map(histNormVisit);
     H.ready = true; H.fallback = false;
+    var dd = histDedupeCustomers();
     renderHistory();
+    if (dd) {
+      try { histDbPutMany(dd.customers, dd.visits).catch(function(){}); syncSchedule(); } catch (e) {}
+    }
     return true;
   }).catch(function(err){
     H.db = null; H.ready = true; H.fallback = true;
@@ -3985,7 +4080,8 @@ function histToast(msg){
 function histSearchNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
 function histVisitMatches(v, qn){
   if (!qn) return true;
-  var hay = histSearchNorm([v.diagnosis, v.visitReason, v.hospital, v.memo, v.visit_date, histFmtDate(v.visit_date)].join('|'));
+  var dg = histVisitDiag(v);
+  var hay = histSearchNorm([dg.name, dg.code, v.diagnosis, v.visitReason, v.hospital, v.memo, v.visit_date, histFmtDate(v.visit_date)].join('|'));
   return hay.indexOf(qn) >= 0;
 }
 function histCustSelfMatches(c, qn){
@@ -4013,7 +4109,15 @@ function histSyncSearchClear(){
   var si = $('#histSearch'), xb = $('#histSearchClear');
   if (xb) xb.hidden = !(si && si.value);
 }
+function histRenderDelMode(){
+  var b = $('#histDelModeBtn'); if (!b) return;
+  b.setAttribute('aria-pressed', H.delMode ? 'true' : 'false');
+  b.textContent = H.delMode ? '완료' : '삭제';
+  b.setAttribute('aria-label', H.delMode ? '고객 삭제 모드 닫기' : '고객 삭제 모드 켜기');
+  var host = $('#histList'); if (host) host.classList.toggle('del-mode', !!H.delMode);
+}
 function renderHistory(){
+  histRenderDelMode();
   var fb = $('#histFallbackNote');
   if (fb) {
     fb.hidden = !H.fallback;
@@ -4049,26 +4153,58 @@ function histCustHtml(c){
   var vs = (qn && !selfHit) ? allVs.filter(function(v){ return histVisitMatches(v, qn); }) : allVs;
   var meta = allVs.length ? ('방문 ' + allVs.length + '회 · 최근 ' + histDateShort(allVs[0].visit_date)) : '기록 없음';
   if (qn) meta = (selfHit ? '고객명·메모 일치' : '기록 ' + vs.length + '건 일치') + ' · 방문 ' + allVs.length + '회';
-  var h = '<section class="hist-cust' + (open ? ' open' : '') + '" data-cid="' + esc(c.id) + '">' +
+  var asking = !!(H.delMode && H.delConfirm === c.id);
+  var h = '<section class="hist-cust' + (open ? ' open' : '') + (asking ? ' asking' : '') + '" data-cid="' + esc(c.id) + '">' +
+    '<div class="hc-head-row">' +
     '<button type="button" class="hist-cust-head" data-act="toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
-    '<span class="hc-name">' + esc(c.name) + '</span><span class="hc-meta">' + esc(meta) + '</span></button>';
+    '<span class="hc-name">' + esc(c.name) + '</span><span class="hc-meta">' + esc(meta) + '</span></button>' +
+    (H.delMode && !asking ? '<button type="button" class="hc-delbtn" data-act="del-customer-ask" aria-label="' + esc(c.name) + ' 고객 삭제">삭제</button>' : '') +
+    '</div>';
+  if (asking) {
+    h += '<div class="hc-delaskrow"><span class="hc-delq">' + (allVs.length ? '기록 ' + allVs.length + '건과 함께 삭제' : '이 고객 삭제') + '</span>' +
+      '<button type="button" class="btn sm danger-key" data-act="del-customer-ok">정말 삭제?</button>' +
+      '<button type="button" class="btn sm" data-act="del-customer-cancel">취소</button></div>';
+  }
   if (!open) return h + '</section>';
   h += '<div class="hist-detail">';
-  h += '<p class="hc-memo' + (c.memo ? '' : ' hc-memo-none') + '">' + (c.memo ? esc(c.memo) : '고객 메모 없음') + '</p>';
-  h += '<div class="hc-btns"><button type="button" class="btn sm key" data-print="history:' + esc(c.id) + '" aria-label="이 고객의 이력 PDF 저장 또는 인쇄">PDF / 인쇄</button><button type="button" class="btn sm" data-act="edit-customer">이름·메모 수정</button><button type="button" class="btn sm danger" data-act="del-customer">고객 삭제</button></div>';
+  h += '<div class="hc-toprow"><div class="hc-btns"><button type="button" class="btn sm key" data-print="history:' + esc(c.id) + '" aria-label="이 고객의 이력 PDF 저장 또는 인쇄">PDF / 인쇄</button><button type="button" class="btn sm" data-act="edit-customer">이름·메모 수정</button><button type="button" class="btn sm danger" data-act="del-customer">고객 삭제</button></div>' +
+    (c.memo ? '' : '<span class="hc-memo-none">고객 메모 없음</span>') + '</div>';
+  if (c.memo) h += '<p class="hc-memo">' + esc(c.memo) + '</p>';
   if (!vs.length) h += '<p class="help">이 고객의 기록이 아직 없습니다. 아래 버튼으로 남겨 보세요.</p>';
-  h += '<div class="hist-timeline">' + vs.map(histVisitHtml).join('') + '</div>';
+  h += '<div class="hist-timeline">' + histTimelineHtml(vs) + '</div>';
   h += '<div class="hc-add"><button type="button" class="btn block" data-act="add-visit">+ 이 고객에 새 기록</button></div>';
   return h + '</div></section>';
 }
+/* 같은 고객 카드 안에서 날짜별로 묶어 보이게 (방문일 내림차순) */
+function histTimelineHtml(vs){
+  if (!vs || !vs.length) return '';
+  var h = '', i = 0;
+  while (i < vs.length) {
+    var day = vs[i].visit_date, grp = [];
+    while (i < vs.length && vs[i].visit_date === day) { grp.push(vs[i]); i++; }
+    h += '<div class="hv-grp" data-day="' + esc(day) + '"><div class="hv-day"><span class="hv-date">' + esc(histFmtDate(day)) + '</span>' +
+      (grp.length > 1 ? '<span class="hv-day-n">' + grp.length + '건</span>' : '') + '</div>' +
+      grp.map(histVisitHtml).join('') + '</div>';
+  }
+  return h;
+}
 function histVisitHtml(v){
-  var h = '<article class="hist-visit" data-vid="' + esc(v.id) + '"><div class="hv-top"><span class="hv-date">' + esc(histFmtDate(v.visit_date)) + '</span>';
-  if (v.visit_type) h += '<span class="hv-type">' + esc(v.visit_type) + '</span>';
-  if (v.hospital) h += '<span class="hv-hosp">' + esc(v.hospital) + '</span>';
-  h += '</div>';
-  if (v.diagnosis || v.visitReason) {
+  var h = '<article class="hist-visit" data-vid="' + esc(v.id) + '">';
+  if (v.visit_type || v.hospital) {
+    h += '<div class="hv-top">';
+    if (v.visit_type) h += '<span class="hv-type">' + esc(v.visit_type) + '</span>';
+    if (v.hospital) h += '<span class="hv-hosp">' + esc(v.hospital) + '</span>';
+    h += '</div>';
+  }
+  var dg = histVisitDiag(v);
+  if (dg.name || dg.code || v.visitReason) {
     h += '<div class="hv-info">';
-    if (v.diagnosis) h += '<p class="hv-diag"><span class="hv-lbl">진단명·코드</span> ' + esc(v.diagnosis) + '</p>';
+    if (dg.name || dg.code) {
+      h += '<p class="hv-diag">';
+      if (dg.name) h += '<span class="hv-lbl">진단명</span> ' + esc(dg.name);
+      if (dg.code) h += (dg.name ? ' ' : '') + '<span class="hv-lbl hv-lbl-code">진단코드</span> <span class="hv-code-v">' + esc(dg.code) + '</span>';
+      h += '</p>';
+    }
     if (v.visitReason) h += '<p class="hv-reason"><span class="hv-lbl">통원 사유</span> ' + esc(v.visitReason) + '</p>';
     h += '</div>';
   }
@@ -4151,8 +4287,8 @@ function histSheetCustHint(){
     hint.textContent = histActiveCustomers().length ? '기존 고객 이름을 고르거나 새 고객 이름을 입력하세요.' : '새 고객 이름을 입력하세요.';
     return;
   }
-  var q = name.toLowerCase();
-  var ms = histActiveCustomers().filter(function(c){ return c.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 5);
+  var q = normName(name);
+  var ms = histActiveCustomers().filter(function(c){ return normName(c.name).indexOf(q) >= 0; }).slice(0, 5);
   box.innerHTML = ms.map(function(c){ return '<button type="button" class="chip sm" data-pickcust="' + esc(c.id) + '">' + esc(c.name) + '</button>'; }).join('');
   var exact = histFindCustomerByName(name);
   hint.textContent = exact ? ('기존 고객 ‘' + exact.name + '’에 저장됩니다.') : ('새 고객 ‘' + name + '’으로 저장됩니다.');
@@ -4192,7 +4328,9 @@ function histOpenSheet(opt){
   if (sh.mode === 'edit') {
     $('#hsvCustStatic').textContent = '고객: ' + (cust ? cust.name : '(알 수 없는 고객)');
     $('#hsvDate').value = v.visit_date || histToday();
-    $('#hsvDiagnosis').value = v.diagnosis || '';
+    var dg0 = histVisitDiag(v);
+    $('#hsvDiagName').value = dg0.name;
+    $('#hsvDiagCode').value = dg0.code;
     $('#hsvReason').value = v.visitReason || '';
     $('#hsvHospital').value = v.hospital || '';
     histFillTypeSelect(v.visit_type || '통원');
@@ -4203,7 +4341,8 @@ function histOpenSheet(opt){
   } else {
     $('#hsvCust').value = cust ? cust.name : '';
     $('#hsvDate').value = (sh.mode === 'calc') ? histDefaultDate() : histToday();
-    $('#hsvDiagnosis').value = '';
+    $('#hsvDiagName').value = '';
+    $('#hsvDiagCode').value = '';
     $('#hsvReason').value = '';
     $('#hsvHospital').value = '';
     histFillTypeSelect(sh.mode === 'calc' ? histDefaultType() : '통원');
@@ -4226,7 +4365,7 @@ function histSaveSheet(){
   var nowMs = Date.now(); var now = new Date(nowMs).toISOString();
 
   if (sh.mode === 'customer') {
-    var cname = ($('#hsvCust').value || '').trim();
+    var cname = ($('#hsvCust').value || '').replace(/\s+/g, ' ').trim();
     if (!cname) { fail('고객 이름을 입력하세요.'); $('#hsvCust').focus(); return; }
     if (histFindCustomerByName(cname, sh.customerId)) { fail('같은 이름의 고객이 이미 있습니다.'); $('#hsvCust').focus(); return; }
     var c0 = histCustomer(sh.customerId); if (!c0) return;
@@ -4240,7 +4379,9 @@ function histSaveSheet(){
 
   var vdate = ($('#hsvDate').value || '').trim() || histToday();
   var vtype = $('#hsvType').value || '통원';
-  var diag = ($('#hsvDiagnosis').value || '').trim();
+  var dname = ($('#hsvDiagName').value || '').replace(/\s+/g, ' ').trim();
+  var dcode = ($('#hsvDiagCode').value || '').replace(/\s+/g, ' ').trim();
+  var diag = histDiagJoin(dname, dcode);
   var reason = ($('#hsvReason').value || '').trim();
   var hosp = ($('#hsvHospital').value || '').trim();
   var memo = ($('#hsvMemo').value || '').trim();
@@ -4250,7 +4391,7 @@ function histSaveSheet(){
     var newReceipts = sh.receipts.map(function(r){ return Object.assign({}, r); });
     var newIds = {}; newReceipts.forEach(function(r){ newIds[r.id] = 1; });
     var removedIds = (v0.receipts || []).map(function(r){ return r.id; }).filter(function(id){ return !newIds[id]; });
-    var nv = Object.assign({}, v0, { visit_date: vdate, visit_type: vtype, diagnosis: diag, visitReason: reason, hospital: hosp, memo: memo,
+    var nv = Object.assign({}, v0, { visit_date: vdate, visit_type: vtype, diagnosis: diag, diagnosisName: dname, diagnosisCode: dcode, visitReason: reason, hospital: hosp, memo: memo,
       receipts: newReceipts, updated_at: now, updatedAt: nowMs });
     histDbPut('visits', nv).then(function(){
       var i = H.visits.indexOf(v0); if (i >= 0) H.visits[i] = nv;
@@ -4260,12 +4401,12 @@ function histSaveSheet(){
     return;
   }
 
-  var name = ($('#hsvCust').value || '').trim();
+  var name = ($('#hsvCust').value || '').replace(/\s+/g, ' ').trim();
   if (!name) { fail('고객 이름을 입력하세요.'); try { $('#hsvCust').focus(); } catch (e) {} return; }
   var cust = histFindCustomerByName(name), newCust = null;
   if (!cust) { newCust = { id: histUid('c_'), name: name, memo: '', created_at: now, updated_at: now, updatedAt: nowMs, deletedAt: null }; cust = newCust; }
   var visit = { id: histUid('v_'), customer_id: cust.id, visit_date: vdate, hospital: hosp, visit_type: vtype,
-    diagnosis: diag, visitReason: reason,
+    diagnosis: diag, diagnosisName: dname, diagnosisCode: dcode, visitReason: reason,
     calc_summary: sh.snapshot ? Object.assign({}, sh.snapshot) : null, memo: memo,
     receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), created_at: now, updated_at: now, updatedAt: nowMs, deletedAt: null };
   var p = Promise.resolve();
@@ -4354,6 +4495,23 @@ function histRequestDeleteVisit(vid){
     }
   });
 }
+function histDeleteCustomerNow(cid){
+  var c = histCustomer(cid); if (!c) return;
+  var nowMs = Date.now(), nowIso = new Date(nowMs).toISOString();
+  var nc = Object.assign({}, c, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso });
+  var vs = H.visits.filter(function(x){ return x.customer_id === cid && !x.deletedAt; });
+  var nvs = vs.map(function(x){ return Object.assign({}, x, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso }); });
+  histDbPutMany([nc], nvs).then(function(){
+    var ci = H.customers.indexOf(c); if (ci >= 0) H.customers[ci] = nc;
+    for (var k = 0; k < vs.length; k++) {
+      var vi = H.visits.indexOf(vs[k]); if (vi >= 0) H.visits[vi] = nvs[k];
+      photoMetaNote(nvs[k].id, (nvs[k].receipts || []).map(function(r){ return r.id; }), []);
+    }
+    if (H.openId === cid) H.openId = null;
+    if (H.delConfirm === cid) H.delConfirm = null;
+    renderHistory(); histToast('고객을 삭제했습니다'); syncSchedule();
+  }).catch(histDbFail);
+}
 function histRequestDeleteCustomer(cid){
   var c = histCustomer(cid); if (!c) return;
   var n = histVisitsOf(cid).length;
@@ -4363,19 +4521,7 @@ function histRequestDeleteCustomer(cid){
     actions: [{ label: '취소', value: 'cancel' }, { label: '고객 삭제', value: 'ok', kind: 'danger' }],
     onPick: function(val){
       if (val !== 'ok') return;
-      var nowMs = Date.now(), nowIso = new Date(nowMs).toISOString();
-      var nc = Object.assign({}, c, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso });
-      var vs = H.visits.filter(function(x){ return x.customer_id === cid && !x.deletedAt; });
-      var nvs = vs.map(function(x){ return Object.assign({}, x, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso }); });
-      histDbPutMany([nc], nvs).then(function(){
-        var ci = H.customers.indexOf(c); if (ci >= 0) H.customers[ci] = nc;
-        for (var k = 0; k < vs.length; k++) {
-          var vi = H.visits.indexOf(vs[k]); if (vi >= 0) H.visits[vi] = nvs[k];
-          photoMetaNote(nvs[k].id, (nvs[k].receipts || []).map(function(r){ return r.id; }), []);
-        }
-        if (H.openId === cid) H.openId = null;
-        renderHistory(); histToast('고객을 삭제했습니다'); syncSchedule();
-      }).catch(histDbFail);
+      histDeleteCustomerNow(cid);
     }
   });
 }
@@ -4403,8 +4549,9 @@ function histUpdateLock(){
 function histBuildExport(includeReceipts){
   var custs = histActiveCustomers().map(function(c){ return { id: c.id, name: c.name, memo: c.memo, created_at: c.created_at, updated_at: c.updated_at }; });
   var visits = histActiveVisits().map(function(v){
+    var dg = histVisitDiag(v);
     return { id: v.id, customer_id: v.customer_id, visit_date: v.visit_date, hospital: v.hospital, visit_type: v.visit_type,
-      diagnosis: v.diagnosis || '', visitReason: v.visitReason || '',
+      diagnosis: histDiagJoin(dg.name, dg.code), diagnosisName: dg.name, diagnosisCode: dg.code, visitReason: v.visitReason || '',
       calc_summary: v.calc_summary ? Object.assign({}, v.calc_summary) : null, memo: v.memo,
       receipts: includeReceipts ? v.receipts.map(function(r){ return { id: r.id, name: r.name, mime: r.mime, data_url: r.data_url, size: r.size }; }) : [],
       created_at: v.created_at, updated_at: v.updated_at };
@@ -4541,6 +4688,9 @@ function histListClick(e){
   if (act === 'add-visit') { histOpenSheet({ mode: 'manual', customerId: cid }); return; }
   if (act === 'edit-customer') { histOpenSheet({ mode: 'customer', customerId: cid }); return; }
   if (act === 'del-customer') { histRequestDeleteCustomer(cid); return; }
+  if (act === 'del-customer-ask') { H.delConfirm = cid; renderHistory(); return; }
+  if (act === 'del-customer-cancel') { H.delConfirm = null; renderHistory(); return; }
+  if (act === 'del-customer-ok') { H.delConfirm = null; histDeleteCustomerNow(cid); return; }
   if (act === 'edit-visit') { histOpenSheet({ mode: 'edit', visitId: vid }); return; }
   if (act === 'del-visit') { histRequestDeleteVisit(vid); return; }
   if (act === 'zoom') { histOpenZoom(vid, t.dataset.rid); return; }
@@ -4550,7 +4700,10 @@ function histBindEvents(){
   $('#histExportBtn').addEventListener('click', histOpenExportDialog);
   $('#histImportBtn').addEventListener('click', function(){ $('#histImportFile').click(); });
   $('#histImportFile').addEventListener('change', function(){ var f = this.files && this.files[0]; this.value = ''; if (f) histReadImportFile(f); });
-  $('#histSearch').addEventListener('input', function(){ H.search = this.value || ''; H.searchClosed = {}; histSyncSearchClear(); renderHistory(); });
+  $('#histSearch').addEventListener('input', function(){ H.search = this.value || ''; H.searchClosed = {}; H.delConfirm = null; histSyncSearchClear(); renderHistory(); });
+  $('#histDelModeBtn').addEventListener('click', function(){
+    H.delMode = !H.delMode; H.delConfirm = null; renderHistory();
+  });
   $('#histSearchClear').addEventListener('click', function(){
     H.search = ''; H.searchClosed = {}; var si = $('#histSearch'); if (si) { si.value = ''; try { si.focus(); } catch (e) {} }
     histSyncSearchClear(); renderHistory();
@@ -4936,8 +5089,9 @@ function photoMetaNote(visitId, removedIds, newReceipts){
 /* ---- 텍스트 동기화 ---- */
 function syncOutCust(c){ return { id: c.id, name: c.name, memo: c.memo || '', updatedAt: c.updatedAt || 0, deletedAt: c.deletedAt || '' }; }
 function syncOutVisit(v){
+  var dg = histVisitDiag(v);
   return { id: v.id, customerId: v.customer_id || '', visitDate: v.visit_date || '', visitType: v.visit_type || '',
-    diagnosis: v.diagnosis || '', visitReason: v.visitReason || '', hospital: v.hospital || '', memo: v.memo || '',
+    diagnosis: histDiagJoin(dg.name, dg.code), visitReason: v.visitReason || '', hospital: v.hospital || '', memo: v.memo || '',
     snapshotJson: v.calc_summary ? Object.assign({}, v.calc_summary) : null, receiptCount: (v.receipts || []).length,
     updatedAt: v.updatedAt || 0, deletedAt: v.deletedAt || '' };
 }
@@ -4950,8 +5104,10 @@ function syncInCust(r){
 function syncInVisit(r){
   if (!r || !r.id) return null;
   var u = Number(r.updatedAt) || 0, d = r.deletedAt ? Number(r.deletedAt) : null; if (d && !(d > 0)) d = null;
+  var dg = histVisitDiag({ diagnosisName: r.diagnosisName, diagnosisCode: r.diagnosisCode, diagnosis: r.diagnosis });
   return { id: String(r.id), customer_id: String(r.customerId || ''), visit_date: String(r.visitDate || ''),
-    hospital: String(r.hospital || ''), visit_type: String(r.visitType || ''), diagnosis: String(r.diagnosis || ''),
+    hospital: String(r.hospital || ''), visit_type: String(r.visitType || ''), diagnosis: histDiagJoin(dg.name, dg.code),
+    diagnosisName: dg.name, diagnosisCode: dg.code,
     visitReason: String(r.visitReason || ''), calc_summary: histNormCalc(r.snapshotJson || null), memo: String(r.memo || ''),
     receipts: [], created_at: isoFromMs(u), updated_at: isoFromMs(u), updatedAt: u, deletedAt: d };
 }
@@ -4970,7 +5126,7 @@ function syncMergeVisit(cur, rem){
   if (!newer) return null;
   var m = Object.assign({}, cur, {
     customer_id: rem.customer_id, visit_date: rem.visit_date, hospital: rem.hospital, visit_type: rem.visit_type,
-    diagnosis: rem.diagnosis, visitReason: rem.visitReason, calc_summary: rem.calc_summary, memo: rem.memo,
+    diagnosis: rem.diagnosis, diagnosisName: rem.diagnosisName, diagnosisCode: rem.diagnosisCode, visitReason: rem.visitReason, calc_summary: rem.calc_summary, memo: rem.memo,
     updatedAt: rem.updatedAt, updated_at: isoFromMs(rem.updatedAt), deletedAt: rem.deletedAt || null
   });
   m.receipts = cur.receipts || [];
@@ -5471,7 +5627,7 @@ function printToast(msg){
   printToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
 function printHead(title, sub){
-  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.6</span></div>' +
+  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.7</span></div>' +
     '<h1>' + esc(title) + '</h1>' +
     (sub ? '<p class="pd-sub">' + esc(sub) + '</p>' : '') +
     '<p class="pd-meta">출력 일시 ' + esc(printStamp()) + ' · 참고용(실제 지급액·보험료 확정 아님)</p></header>';
@@ -5734,7 +5890,9 @@ function printHistCustHtml(c, withReceipts){
   if (!vs.length) h += '<p class="pd-empty">기록이 없습니다.</p>';
   vs.forEach(function(v){
     h += '<div class="pd-visit"><p class="pd-visit-h">' + esc(histFmtDate(v.visit_date)) + (v.visit_type ? ' <span class="pd-tag">' + esc(v.visit_type) + '</span>' : '') + (v.hospital ? ' · ' + esc(v.hospital) : '') + '</p>';
-    if (v.diagnosis) h += '<p class="pd-visit-d"><b>진단명·코드</b> ' + esc(v.diagnosis) + '</p>';
+    var dgp = histVisitDiag(v);
+    if (dgp.name) h += '<p class="pd-visit-d"><b>진단명</b> ' + esc(dgp.name) + '</p>';
+    if (dgp.code) h += '<p class="pd-visit-d"><b>진단코드</b> ' + esc(dgp.code) + '</p>';
     if (v.visitReason) h += '<p class="pd-visit-d"><b>통원 사유</b> ' + esc(v.visitReason) + '</p>';
     var cs = v.calc_summary;
     if (cs) {
@@ -5845,7 +6003,8 @@ else init();
 // 테스트용 노출(읽기 전용 계산 함수 + 진단용)
 window.__silson = { state: state, calc: calc, cancelCalc: cancelCalc, setGen: setGen, classifyDate: classifyDate, runSelfCheck: runSelfCheck,
   syncRows: syncRows, slotToRows: slotToRows, slotStandalone: slotStandalone, activeSlot: activeSlot, renderAll: renderAll,
-  openPrint: openPrint, finishPrint: finishPrint };
+  openPrint: openPrint, finishPrint: finishPrint,
+  H: H, histBuildExport: histBuildExport, histDiagSplit: histDiagSplit, histDiagJoin: histDiagJoin, histVisitDiag: histVisitDiag };
 
 })();
 </script>
