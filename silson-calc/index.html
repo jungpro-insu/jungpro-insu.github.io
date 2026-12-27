@@ -644,13 +644,122 @@ details.crit .help{margin:0}
   .step-block .wlist li{font-size:14.5px}
   .step-block .hold-why{font-size:15px}
 }
+
+/* ===== ver11.4: 항목별 PDF / 인쇄 ===== */
+.print-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;min-width:0}
+.print-bar-t{font-size:13px;font-weight:800;color:var(--quiet);letter-spacing:-.01em;line-height:1.35;min-width:0}
+.print-btn{appearance:none;-webkit-appearance:none;flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--key);background:var(--key-soft);color:var(--key);font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out}
+.print-btn:active{transform:scale(.97)}
+.print-btn .pb-ico{font-size:15px;line-height:1}
+.card h2 .card-print{appearance:none;-webkit-appearance:none;flex:0 0 auto;margin-left:auto;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--key-line);background:var(--key-soft);color:var(--key);font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out}
+.card h2 .card-print:active{transform:scale(.96)}
+@media (min-width:1280px){
+  .print-bar-calc{display:none}
+  #resultCard h2 .card-print{margin-top:-8px;margin-bottom:-8px}
+}
+.hc-btns .btn[data-print]{min-height:44px;font-weight:800}
+.print-doc{display:none}
+#printToast{z-index:96}
+
+@page{size:A4 portrait;margin:12mm 11mm}
+@media print{
+  :root{--ground:#fff;--card:#fff;--fill:#fff;--fill-2:#fff;--text:#000;--quiet:#222;--faint:#444;--key:#000;--on-key:#fff;--key-soft:#fff;--key-line:#555;--red:#000;--amber:#000;--green:#000;--red-bg:#fff;--amber-bg:#fff;--green-bg:#fff;--amber-line:#777;--amber-bg-2:#fff;--key-bg-2:#fff;}
+  html,body{background:#fff !important;color:#000 !important}
+  body{padding:0 !important;font-size:10pt;line-height:1.5;overflow:visible !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing > *:not(.print-scope){display:none !important}
+  #printDoc.print-scope{display:block !important}
+  .print-scope *{box-shadow:none !important;text-shadow:none !important;background-image:none !important}
+  .print-scope button,.print-scope input,.print-scope select,.print-scope textarea,.print-scope .print-bar{display:none !important}
+  #printDoc .pd-head{border-bottom:2px solid #000;padding-bottom:8px;margin:0 0 12px}
+  #printDoc .pd-brand{font-size:9pt;font-weight:700;color:#333;display:flex;gap:6px;align-items:center}
+  #printDoc .pd-ver{font-size:8pt;border:1px solid #444;border-radius:999px;padding:0 6px}
+  #printDoc .pd-head h1{font-size:18pt;margin:4px 0 2px;line-height:1.25;letter-spacing:-.01em}
+  #printDoc .pd-sub{margin:0;font-size:10pt;color:#222}
+  #printDoc .pd-meta{margin:4px 0 0;font-size:9pt;color:#333}
+  #printDoc .pd-block{margin:0 0 14px}
+  #printDoc .pd-block > h2{font-size:12.5pt;margin:0 0 6px;padding:3px 0 3px 8px;border-left:4px solid #000;line-height:1.3;break-after:avoid}
+  #printDoc .pd-block > h3{font-size:11pt;margin:10px 0 4px}
+  #printDoc .pd-slot{margin:0 0 8px;break-inside:avoid}
+  #printDoc .pd-slot h3{font-size:10.5pt;margin:8px 0 4px}
+  #printDoc .pd-tag{display:inline-block;font-size:8pt;font-weight:700;border:1px solid #555;border-radius:999px;padding:0 6px;line-height:1.5;vertical-align:middle}
+  #printDoc .pd-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.5pt;line-height:1.45}
+  #printDoc .pd-table th,#printDoc .pd-table td{border:1px solid #444;padding:4px 6px;text-align:left;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;color:#000}
+  #printDoc .pd-table th{width:34%;background:#efefef !important;font-weight:800}
+  #printDoc .pd-table tr{break-inside:avoid}
+  #printDoc .pd-big{display:flex;gap:8px;margin:0 0 8px}
+  #printDoc .pd-big > div{flex:1 1 0;min-width:0;border:1.5px solid #000;padding:7px 9px}
+  #printDoc .pd-big span{display:block;font-size:8.5pt;color:#222;line-height:1.35}
+  #printDoc .pd-big strong{display:block;font-size:15pt;line-height:1.3}
+  #printDoc .pd-holds{border:1px solid #000;padding:5px 8px;margin:0 0 8px;font-size:9.5pt;line-height:1.5}
+  #printDoc .pd-step{border:1px solid #555;padding:6px 9px;margin:0 0 6px;break-inside:avoid}
+  #printDoc .pd-step-h{font-weight:800;margin:0 0 3px;font-size:10pt;line-height:1.4}
+  #printDoc .pd-step ul{margin:0;padding-left:16px;font-size:9.5pt;line-height:1.5}
+  #printDoc .pd-step li{margin:0 0 2px}
+  #printDoc .pd-step .pd-substeps{margin:1px 0 2px;padding-left:0;list-style:none;color:#222;font-size:9pt}
+  #printDoc .pd-step .pd-substeps li{margin:0 0 1px}
+  #printDoc .pd-step .pd-warn{color:#000;font-weight:600}
+  #printDoc .pd-step-f{font-weight:800;margin:4px 0 0;border-top:1px solid #888;padding-top:3px;font-size:10pt}
+  #printDoc .pd-h3{font-size:10.5pt;margin:10px 0 4px}
+  #printDoc .pd-list{margin:0;padding-left:17px;font-size:9pt;line-height:1.55}
+  #printDoc .pd-list li{margin:0 0 2px}
+  #printDoc .pd-empty{margin:0;font-size:9.5pt;color:#333}
+  #printDoc .pd-cmp2{display:flex;gap:10px;align-items:flex-start}
+  #printDoc .pd-cmp2 > div{flex:1 1 0;min-width:0;border:1px solid #555;padding:6px 8px}
+  #printDoc .pd-cmp2 h3{font-size:10.5pt;margin:0 0 4px}
+  #printDoc .pd-cmp2 .pd-table th{width:46%;font-weight:700}
+  #printDoc .pd-gap{border:1.5px solid #000;padding:6px 9px;margin:8px 0}
+  #printDoc .pd-gap span{display:block;font-size:8.5pt;color:#222}
+  #printDoc .pd-gap strong{display:block;font-size:12.5pt;margin:1px 0 3px}
+  #printDoc .pd-gap p{margin:2px 0 0;font-size:9pt;line-height:1.5}
+  #printDoc .pd-warnbox{border:1px solid #000;padding:5px 8px;font-size:9pt;line-height:1.5}
+  #printDoc .pd-foot{margin-top:12px;border-top:1px solid #444;padding-top:5px;font-size:7.8pt;color:#333;line-height:1.45}
+  /* 가이드 카드(원본 마크업 복제)용 인쇄 스타일 */
+  #printDoc .pd-guide .card{background:#fff !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 0 14px !important;box-shadow:none !important;min-width:0}
+  #printDoc .pd-guide .card h2{display:block;font-size:12.5pt;border-bottom:1.5px solid #000;padding:0 0 4px;margin:0 0 6px;break-after:avoid}
+  #printDoc .pd-guide.pd-single .card > h2{display:none}
+  #printDoc .pd-guide .card h3{font-size:10.5pt;margin:9px 0 4px}
+  #printDoc .pd-guide .card .sub{font-size:9pt;color:#222;margin:0 0 6px;line-height:1.5}
+  #printDoc .pd-guide .card .help{font-size:8.5pt;color:#222;line-height:1.5;margin:5px 0 0}
+  #printDoc .pd-guide .card p{font-size:9.5pt}
+  #printDoc .pd-guide .card .tag{display:inline-block;font-size:8pt;font-weight:700;border:1px solid #555;border-radius:0;padding:0 5px;margin-left:6px;vertical-align:middle}
+  #printDoc .pd-guide .tbl-wrap{overflow:visible !important;max-width:100% !important;border-radius:0}
+  #printDoc .pd-guide table.guide{width:100% !important;min-width:0 !important;table-layout:fixed;border-collapse:collapse;font-size:8pt;line-height:1.4}
+  #printDoc .pd-guide table.guide th,#printDoc .pd-guide table.guide td{border:1px solid #555;padding:3px 4px;white-space:normal !important;word-break:break-word;overflow-wrap:anywhere;color:#000;text-align:left;vertical-align:top}
+  #printDoc .pd-guide table.guide thead th{background:#e8e8e8 !important;font-weight:800}
+  #printDoc .pd-guide table.guide th[scope="row"]{background:#f3f3f3 !important;font-weight:700}
+  #printDoc .pd-guide table.guide.xwide{font-size:7pt}
+  #printDoc .pd-guide table.guide.wide{font-size:7.4pt}
+  #printDoc .pd-guide table.guide.small{font-size:8.6pt}
+  #printDoc .pd-guide .note{border:1px solid #333;background:#fff !important;color:#000 !important;padding:5px 8px;font-size:9pt;margin:6px 0;border-radius:0}
+  #printDoc .pd-guide ul.guide-list{margin:4px 0;padding-left:17px;font-size:9.5pt;line-height:1.55}
+  #printDoc .pd-guide ul.guide-list li{margin:0 0 3px}
+  #printDoc .pd-guide ul.links{list-style:none;padding:0;margin:0;font-size:8.5pt;line-height:1.5}
+  #printDoc .pd-guide ul.links li{margin:0 0 3px}
+  #printDoc .pd-guide ul.links .url{display:none}
+  #printDoc .pd-guide .acc-body{display:block;padding:0}
+  #printDoc .pd-guide .sc-table{font-size:8pt}
+  #printDoc .pd-guide .sc-ok{color:#000;font-weight:700}
+  /* 고객 이력 */
+  #printDoc .pd-cust{margin:0 0 12px}
+  #printDoc .pd-cust > h2{font-size:12pt}
+  #printDoc .pd-cust-meta{font-size:8.5pt;font-weight:600;border:0;padding:0;margin-left:6px}
+  #printDoc .pd-memo{font-size:9.5pt;margin:0 0 6px;white-space:pre-wrap;border:1px solid #555;padding:4px 6px}
+  #printDoc .pd-visit{border:1px solid #555;padding:5px 8px;margin:0 0 5px;break-inside:avoid}
+  #printDoc .pd-visit-h{font-weight:800;margin:0 0 2px;font-size:10pt}
+  #printDoc .pd-visit-c{margin:0 0 2px;font-size:9pt}
+  #printDoc .pd-visit-m{margin:2px 0 0;font-size:9pt;white-space:pre-wrap}
+  #printDoc .pd-receipts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  #printDoc .pd-receipts figure{margin:0;max-width:46%}
+  #printDoc .pd-receipts img{display:block;max-width:100%;max-height:62mm;border:1px solid #555}
+  #printDoc .pd-receipts figcaption{font-size:7.5pt;color:#333}
+}
 </style>
 </head>
 <body>
 
 <header class="page-head">
   <p class="report-bar"><span class="rb-label">오류·수정 제보</span> <a class="rb-mail" href="prompt:실손 계산기 오류·수정 제보: " data-mail="jungjk@kakao.com">jungjk@kakao.com</a><span class="rb-sep" aria-hidden="true">·</span><a class="rb-kakao" href="https://open.kakao.com/me/jungjk" target="_blank" rel="noopener noreferrer">카카오톡 제보</a></p>
-  <h1>실손 보험 계산기 <span class="ver">ver11.3.1 · 계산 과정 확대</span></h1>
+  <h1>실손 보험 계산기 <span class="ver">ver11.4 · 항목별 PDF/인쇄</span></h1>
   <p class="sub">약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
 </header>
 
@@ -674,6 +783,10 @@ details.crit .help{margin:0}
       <li><button type="button" class="step-btn" data-go="resultCard"><span class="step-num">3</span><span class="step-tx"><b>결과·이력 확인</b><small>예상 보험금과 보류 사유</small></span></button></li>
     </ol>
   </nav>
+  <div class="print-bar print-bar-calc" id="printBarCalc">
+    <span class="print-bar-t">실손 계산 결과</span>
+    <button type="button" class="print-btn" data-print="calc" aria-label="실손 계산 결과 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+  </div>
   <div class="calc-layout">
     <div class="calc-main">
 
@@ -740,6 +853,10 @@ details.crit .help{margin:0}
 
 <!-- ============================ 해지·유지 ============================ -->
 <section id="panel-cancel" role="tabpanel" aria-labelledby="tabbtn-cancel" hidden>
+  <div class="print-bar" id="printBarCancel">
+    <span class="print-bar-t">해지·유지 비교</span>
+    <button type="button" class="print-btn" data-print="cancel" aria-label="해지·유지 비교 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+  </div>
   <div class="cancel-grid">
     <div class="card">
       <h2>해지하면 돌려받는 금액</h2>
@@ -798,6 +915,10 @@ details.crit .help{margin:0}
 
 <!-- ============================ 세대 가이드 ============================ -->
 <section id="panel-guide" role="tabpanel" aria-labelledby="tabbtn-guide" hidden>
+  <div class="print-bar" id="printBarGuide">
+    <span class="print-bar-t">세대 가이드 전체</span>
+    <button type="button" class="print-btn" data-print="guide" aria-label="세대 가이드 전체 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+  </div>
 
   <div class="card">
     <h2>1~5세대 핵심 차이</h2>
@@ -1047,6 +1168,10 @@ details.crit .help{margin:0}
 
 <!-- ============================ 고객 이력 ============================ -->
 <section id="panel-history" role="tabpanel" aria-labelledby="tabbtn-history" hidden>
+  <div class="print-bar" id="printBarHistory">
+    <span class="print-bar-t">고객 이력 목록</span>
+    <button type="button" class="print-btn" data-print="history" aria-label="고객 이력 목록 PDF 저장 또는 인쇄">PDF / 인쇄</button>
+  </div>
   <div class="card">
     <h2>고객 이력 <span class="h2-sub">내 기기에만 저장</span></h2>
     <p class="hist-note" id="histStoreNote">이 기기에만 저장되며 외부로 전송되지 않습니다.</p>
@@ -1159,6 +1284,9 @@ details.crit .help{margin:0}
 </div>
 
 <div class="hist-toast" id="histToast" role="status" aria-live="polite"></div>
+<div class="hist-toast" id="printToast" role="status" aria-live="polite"></div>
+<!-- 항목별 PDF / 인쇄 출력 전용 영역(화면에서는 숨김, 인쇄 시에만 표시) -->
+<div id="printDoc" class="print-doc" aria-hidden="true"></div>
 
 <script>
 (function(){
@@ -2673,7 +2801,7 @@ function holdCardHtml(res){
 
 var RES_OPEN = { basis: false, notes: false };
 function renderResult(res){
-  var gen = res.gen, hasAny = res.totalBill > 0, html = '<div class="card result" id="resultCard"><h2><span class="step-pill">STEP 3</span>계산 결과 <span class="h2-sub">보류 확인</span></h2>';
+  var gen = res.gen, hasAny = res.totalBill > 0, html = '<div class="card result" id="resultCard"><h2><span class="step-pill">STEP 3</span>계산 결과 <span class="h2-sub">보류 확인</span><button type="button" class="card-print" data-print="calc" aria-label="계산 결과 PDF 저장 또는 인쇄">PDF / 인쇄</button></h2>';
   html += '<p class="genline">' + esc(GEN_LABEL[gen] + ' · ' + subDesc(gen) + ' · 자료 대조일 2026-12-26') + '</p>';
   if (gen === '1') html += '<div class="note danger">' + esc(GEN1_NOTICE) + '</div>';
   var allHold = res.holds > 0 && !res.fixed && res.totalPaid === 0 && res.holdBill === res.totalBill, shown = res.fixed ? res.lo : res.totalPaid;
@@ -2902,7 +3030,7 @@ function recalcCancel(){
   var hasAny = r.totalPaid > 0 || r.surr > 0 || r.future > 0;
   var cls = r.diff < 0 ? 'neg' : (r.diff > 0 ? 'pos' : '');
   function row(a, b, c){ return '<p class="cmp-item"><span class="cl">' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></p>'; }
-  var html = '<div class="card"><h2>해지 vs 유지 — 나란히 비교</h2>';
+  var html = '<div class="card"><h2>해지 vs 유지 — 나란히 비교<button type="button" class="card-print" data-print="cancel" aria-label="해지·유지 비교 PDF 저장 또는 인쇄">PDF / 인쇄</button></h2>';
   html += '<p class="sub">왼쪽은 지금 해지했을 때, 오른쪽은 계속 유지했을 때입니다.</p>';
   html += '<div class="cmp2"><div class="cmp-col"><p class="cmp-h">지금 해지하면</p><p class="cmp-label">받는 환급금</p>';
   html += '<p class="cmp-num">' + (r.noSurr ? '미입력' : fmt(r.surr) + '<span class="u">원</span>') + '</p>';
@@ -3320,7 +3448,7 @@ function histCustHtml(c){
   if (!open) return h + '</section>';
   h += '<div class="hist-detail">';
   h += '<p class="hc-memo' + (c.memo ? '' : ' hc-memo-none') + '">' + (c.memo ? esc(c.memo) : '고객 메모 없음') + '</p>';
-  h += '<div class="hc-btns"><button type="button" class="btn sm" data-act="edit-customer">이름·메모 수정</button><button type="button" class="btn sm danger" data-act="del-customer">고객 삭제</button></div>';
+  h += '<div class="hc-btns"><button type="button" class="btn sm key" data-print="history:' + esc(c.id) + '" aria-label="이 고객의 이력 PDF 저장 또는 인쇄">PDF / 인쇄</button><button type="button" class="btn sm" data-act="edit-customer">이름·메모 수정</button><button type="button" class="btn sm danger" data-act="del-customer">고객 삭제</button></div>';
   if (!vs.length) h += '<p class="help">이 고객의 기록이 아직 없습니다. 아래 버튼으로 남겨 보세요.</p>';
   h += '<div class="hist-timeline">' + vs.map(histVisitHtml).join('') + '</div>';
   h += '<div class="hc-add"><button type="button" class="btn block" data-act="add-visit">+ 이 고객에 새 기록</button></div>';
@@ -4055,10 +4183,383 @@ function bindEvents(){
   });
 }
 
+/* ===================== ver11.4: 항목별 PDF / 인쇄 ===================== */
+var PRINT = { bound: false, tm: null, scope: null };
+function printPad2(n){ return ('0' + n).slice(-2); }
+function printStamp(){
+  var d = new Date(), w = ['일','월','화','수','목','금','토'];
+  return d.getFullYear() + '-' + printPad2(d.getMonth() + 1) + '-' + printPad2(d.getDate()) + ' (' + w[d.getDay()] + ') ' + printPad2(d.getHours()) + ':' + printPad2(d.getMinutes());
+}
+function printToast(msg){
+  var t = $('#printToast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(printToast._tm);
+  printToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function printHead(title, sub){
+  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.4</span></div>' +
+    '<h1>' + esc(title) + '</h1>' +
+    (sub ? '<p class="pd-sub">' + esc(sub) + '</p>' : '') +
+    '<p class="pd-meta">출력 일시 ' + esc(printStamp()) + ' · 참고용(실제 지급액·보험료 확정 아님)</p></header>';
+}
+function printFoot(){
+  return '<footer class="pd-foot">' + esc(DISCLAIMER) + ' · 만든 사람: 프라임에셋 약관본부 / 정진규 지사장</footer>';
+}
+function printTable(rows, cls){
+  if (!rows || !rows.length) return '';
+  return '<table class="pd-table' + (cls ? ' ' + cls : '') + '"><tbody>' + rows.map(function(r){
+    return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + (r[2] ? r[1] : esc(r[1])) + '</td></tr>';
+  }).join('') + '</tbody></table>';
+}
+function printLim23(L){
+  if (L.sel === '25_5') return '외래 25만원 + 처방 5만원';
+  if (L.sel === '20_10') return '외래 20만원 + 처방 10만원';
+  return '외래 ' + (blank(L.out) ? '미입력' : won(num(L.out))) + ' + 처방 ' + (blank(L.rx) ? '미입력' : won(num(L.rx)));
+}
+function printIp23(I){
+  if (I.sel === 'custom') return blank(I.v) ? '미입력' : won(num(I.v));
+  return { '50000000':'5천만원', '30000000':'3천만원', '10000000':'1천만원' }[I.sel] || I.sel;
+}
+function printCap23(g){
+  if (state.cap23[g] === 'sep') return g === 'S' ? '상해형·질병형 각각 500만원' : '상해입원·질병입원 각각 200만원';
+  if (state.cap23[g] === 'joint') return g === 'S' ? '상해·질병 합쳐서 500만원' : '종합입원 합쳐서 200만원';
+  return '모름';
+}
+function printConditionRows(){
+  var g = state.gen, R = [];
+  function add(a, b){ if (b !== '' && b != null) R.push([a, String(b)]); }
+  add('세대', GEN_LABEL[g] + ' (' + subDesc(g) + ')');
+  if (g !== '1' && state.start[g]) add('가입·전환일', state.start[g]);
+  if (g === '1') {
+    var d = state.d1;
+    if (d.preset === 'custom') {
+      add('1세대 설정', '직접 입력 (증권의 공제·한도 기준)');
+      add('입원 자기부담률', d.inSel === 'custom' ? (blank(d.inCustom) ? '미입력' : clampPct(d.inCustom) + '%') : clampPct(d.inSel) + '%');
+      add('통원 최소 공제금', d.outMinSel === 'custom' ? (blank(d.outMinCustom) ? '미입력' : won(num(d.outMinCustom))) : won(num(d.outMinSel)));
+      add('통원 정률 공제', blank(d.outRate) ? '미입력' : clampPct(d.outRate) + '%');
+      add('통원 1일·1회 한도', blank(d.perLimit) ? '' : won(num(d.perLimit)));
+      add('입원 한도 (하나의 상해·질병당)', blank(d.inLimit) ? '' : won(num(d.inLimit)));
+      add('연간 한도', blank(d.annualLimit) ? '' : won(num(d.annualLimit)));
+    } else {
+      var c = d.cov, L = d.lim, names = D1_COV.filter(function(x){ return c[x[0]]; }).map(function(x){ return x[1]; });
+      var IN = { '30000000':'3천만원', '50000000':'5천만원', '100000000':'1억원', '10000000':'1천만원' };
+      var OUT = { '10_5':'1일 10만원 (공제 5천원)', '30_10':'1일 30만원 (공제 1만원)' };
+      var SH = { '10000000':'1천만원', '5000000':'500만원', '3000000':'300만원', '1000000':'100만원' };
+      add('가입 담보', names.length ? names.join(', ') : '담보 미선택');
+      if (c.jilIn) add('질병입원 가입금액', IN[L.jilIn] || L.jilIn);
+      if (c.jilOut) add('질병통원 한도', OUT[L.out.ill] || L.out.ill);
+      if (c.sangIn) add('상해입원 가입금액', IN[L.sangIn] || L.sangIn);
+      if (c.sangOut) add('상해통원 한도', OUT[L.out.inj] || L.out.inj);
+      if (c.sanghae) add('상해의료비 가입금액', SH[L.sanghae] || L.sanghae);
+    }
+  }
+  if (g === '2') {
+    add('가입 시기', G2P[state.g2p].name + ' (' + G2P[state.g2p].range + ')');
+    add('증권 유형', G2P[state.g2p].types[state.g2]);
+    if (state.g2p === 'III') add('2016.1.1 이후 가입', { before:'아니오 (2015.12.31 이전)', after:'예 (2016.1.1 이후)', unknown:'모름' }[state.y16] || '모름');
+    add('통원 한도 (외래 + 처방조제)', printLim23(state.lim23['2']));
+    add('입원 가입금액 (하나의 상해·질병당)', printIp23(state.ip23['2']));
+    add('입원 담보 형태', printCap23('2'));
+  }
+  if (g === '3') {
+    add('기본형 유형', state.g3 === 'standard' ? '표준형 (급여 20%·비급여 20%)' : '선택형Ⅱ (급여 10%·비급여 20%)');
+    add('3대 비급여 특약', [state.g3cov.dosu ? '도수·체외충격파·증식 가입' : '도수·체외충격파·증식 미가입', state.g3cov.inj ? '비급여 주사 가입' : '비급여 주사 미가입', state.g3cov.mri ? '비급여 MRI·MRA 가입' : '비급여 MRI·MRA 미가입'].join(' / '));
+    add('통원 한도 (외래 + 처방조제)', printLim23(state.lim23['3']));
+    add('입원 가입금액 (하나의 상해·질병당)', printIp23(state.ip23['3']));
+    add('입원 담보 형태', printCap23('3'));
+  }
+  if (g === '4') {
+    add('비급여 특약', [state.g4cov.n ? '비급여 (상해·질병) 가입' : '비급여 (상해·질병) 미가입', state.g4cov.big3 ? '3대 비급여 가입' : '3대 비급여 미가입'].join(' / '));
+    add('급여 연간 가입금액', { '50000000':'5천만원', '30000000':'3천만원', '10000000':'1천만원' }[state.lim4.g] || state.lim4.g);
+    add('비급여 연간 가입금액', { '50000000':'5천만원', '30000000':'3천만원', '10000000':'1천만원' }[state.lim4.n] || state.lim4.n);
+    add('통원 1회 한도', { '200000':'20만원', '150000':'15만원', '100000':'10만원' }[state.lim4.v] || state.lim4.v);
+  }
+  if (g === '5') {
+    add('비급여 특약', [state.g5cov.s1 ? '특약1 중증 비급여 가입' : '특약1 중증 비급여 미가입', state.g5cov.s2 ? '특약2 비중증 비급여 가입' : '특약2 비중증 비급여 미가입'].join(' / '));
+    add('급여 연간 가입금액', { '50000000':'5천만원 (통원 20만원)', '30000000':'3천만원 (통원 15만원)', '10000000':'1천만원 (통원 10만원)' }[state.lim5.g] || state.lim5.g);
+    add('특약1 중증 연간 가입금액', { '50000000':'5천만원 (통원 20만원)', '30000000':'3천만원 (통원 15만원)', '10000000':'1천만원 (통원 10만원)' }[state.lim5.s1] || state.lim5.s1);
+    add('특약2 비중증 연간 가입금액', { '10000000':'1천만원 (통원 20만원)', '6000000':'600만원 (통원 15만원)', '2000000':'200만원 (통원 10만원)' }[state.lim5.s2] || state.lim5.s2);
+  }
+  if (g === 'U') {
+    add('입원 가입금액', printIp23(state.ip23.U));
+    add('입원 담보 형태', printCap23('U'));
+  }
+  if (g === 'S') {
+    add('상해·질병 각각 연간 가입금액', { '100000000':'1억원', '50000000':'5천만원', '30000000':'3천만원', '10000000':'1천만원' }[state.sen.lim] || state.sen.lim);
+    add('요양병원의료비 특약', state.sen.care ? '가입 (연 5천만원)' : '미가입');
+    add('상급병실료차액 특약', state.sen.room ? '가입 (연 2천만원)' : '미가입');
+    add('비급여 도수·주사·MRI', { yes:'보상함 — 비급여 70%, 별도 한도 없음', no:'보상하지 않음', unknown:'모름 — 보류' }[state.sen.big3] || state.sen.big3);
+    add('전액본인부담금(100/100) 보상 비율', { unknown:'모름 — 금액이 달라질 때만 보류', g:'급여로 보아 80%', n:'비급여로 보아 70% (요양병원 특약 50%)' }[state.sen.full] || state.sen.full);
+    add('입원 담보 형태', printCap23('S'));
+  }
+  return R;
+}
+function printPriorRows(){
+  var g = state.gen, P = state.prior[g] || {}, out = [];
+  if (g === '1' && state.d1.preset !== 'custom') return out;
+  (PRIOR_FIELDS[g] || []).forEach(function(f){
+    var keys = f[2] ? [[f[0] + '_ill', '질병 · ' + f[1]], [f[0] + '_inj', '상해 · ' + f[1]]] : [[f[0], f[1]]];
+    keys.forEach(function(k){
+      var v = P[k[0]];
+      if (blank(v)) return;
+      var cnt = /Cnt/.test(k[0]);
+      out.push([k[1], cnt ? num(v) + (/^mild/.test(k[0]) ? '일' : /^rx/.test(k[0]) ? '건' : '회') : won(num(v))]);
+    });
+  });
+  return out;
+}
+function printSlotRows(slot){
+  var g = state.gen, a = slot.a, isIn = slot.type === 'inpatient', R = [];
+  function add(l, v){ if (v !== '' && v != null) R.push([l, String(v)]); }
+  var mri = multiAmt(slot, 'nMri'), dosu = multiAmt(slot, 'nDosu');
+  add('진료 구분', isIn ? '입원' : '통원 (외래·약국)');
+  add(isIn ? (g === 'S' ? '입원일 (이번 청구의 시작일)' : '입원일') : '진료일', slot.date || '미입력');
+  add('상해·질병', slot.cause === 'inj' ? '상해' : '질병');
+  add('병명·치료 목적', slot.name || '');
+  if ((!isIn && g !== '1' && g !== 'U' && g !== 'S') || (isIn && g === '5')) add('병원종류', INST_LABEL[slot.inst] || slot.inst);
+  if (!isIn && g === '1' && state.d1.preset !== 'custom') {
+    add('진료 기관', { none:'일반 병·의원', han:'한방병원·한의원', dental:'치과' }[slot.g1Dept] || slot.g1Dept);
+    if (!blank(slot.g1Days)) add('이 병·사고로 이미 통원한 날', num(slot.g1Days) + '일');
+  }
+  if (isIn) {
+    if (!blank(slot.days)) add('입원일수', num(slot.days) + '일');
+    add('병실', slot.room === 'superior' ? '상급병실 1·2인실' : '기준병실 (4인실 이상)');
+    if (g === '1' && state.d1.preset !== 'custom') add('병실료 차액 50% 보상 확인', slot.okRoom ? '확인함' : '확인 안 함');
+  }
+  if (g === 'S') add('의료기관', slot.care === 'yes' ? '요양병원' : '요양병원이 아님');
+  if (g === '5') add('비급여 질환 구분', { mild:'비중증', severe:'중증 (산정특례)', unknown:'모름 (보류)' }[slot.severity] || slot.severity);
+  if (g === '5' && !isIn) {
+    var gh = slot.ghSel || 'receipt';
+    add('건강보험 본인부담률 (급여 통원)', { receipt:'영수증 공단부담금으로 계산', auto:'의료기관별 일반 비율로 추정', unknown:'모름 — 보류' }[gh] || (gh === 'custom' ? '직접 입력 ' + (blank(slot.ghCustom) ? '미입력' : slot.ghCustom + '%') : gh + '%'));
+  }
+  add(isIn ? '급여 일부본인부담금' : '외래 급여 일부본인부담금', num(a.gSelf) > 0 ? won(num(a.gSelf)) : '');
+  if (g === '5' && !isIn) add('급여 (공단부담금)', num(a.gCorp) > 0 ? won(num(a.gCorp)) : '');
+  add('전액본인부담', num(a.gFull) > 0 ? won(num(a.gFull)) : '');
+  add('비급여', num(a.nGen) > 0 ? won(num(a.nGen)) : '');
+  add('비급여 주사료', num(a.nInj) > 0 ? won(num(a.nInj)) : '');
+  mri.forEach(function(v, i){ if (v > 0) add('비급여 MRI' + (mri.length > 1 ? ' ' + (i + 1) + '회' : ''), won(v)); });
+  dosu.forEach(function(v, i){ if (v > 0) add('비급여 도수/체외충격파' + (dosu.length > 1 ? ' ' + (i + 1) + '회' : ''), won(v)); });
+  if (dosu.some(function(v){ return v > 0; })) add('도수·충격파 종류', slot.kind === 'manual' ? '도수치료' : '체외충격파·증식치료');
+  if (!isIn) {
+    add('약제 급여 (본인부담금)', num(a.rxSelf) > 0 ? won(num(a.rxSelf)) : '');
+    add('약제 비급여', num(a.rxNon) > 0 ? won(num(a.rxNon)) : '');
+  } else {
+    add('비급여 입원료 (상급병실료 차액)', num(a.nRoom) > 0 ? won(num(a.nRoom)) : '');
+  }
+  add('보상 제외 항목', num(a.extra) > 0 ? won(num(a.extra)) : '');
+  if (!blank(slot.ipFirst)) add(g === '1' ? '사고일·이 병의 최초 진료일' : (g === 'S' ? '이어진 입원의 최초 입원일' : '이 병의 최초 입원일'), slot.ipFirst);
+  if (!blank(slot.ipPrior)) add('이 병으로 이미 받은 입원 보험금', won(num(slot.ipPrior)));
+  if (!blank(slot.accPrior)) add('이 사고로 이미 받은 상해의료비', won(num(slot.accPrior)));
+  if (!blank(slot.ipEnd)) add('입원 한도를 다 쓴 날', slot.ipEnd);
+  if (!blank(slot.rxDate)) add('처방받은 진료일', slot.rxDate);
+  if (slot.rel && slot.rel !== 'auto') add('같은 날 다른 진료와의 관계', { same:'같은 치료 목적·같은 처방 (합산)', diff:'다른 치료 (따로 계산)' }[slot.rel] || slot.rel);
+  if (slot.relIll && slot.relIll !== 'auto') add('앞 진료 건과의 관계', { same:'하나의 질병·상해', diff:'서로 다른 질병·상해' }[slot.relIll] || slot.relIll);
+  if (slot.relAdm && slot.relAdm !== 'auto') add('앞 진료 건과 같은 입원', { same:'같은 입원', diff:'퇴원 후 다시 입원' }[slot.relAdm] || slot.relAdm);
+  if (slot.okDosu && slot.okDosu !== 'unknown') add('도수·충격파 10회 이후 호전 확인', slot.okDosu === 'yes' ? '확인됨' : '확인되지 않음 → 0원');
+  return R;
+}
+function printCalcHtml(){
+  syncRows();
+  var res = calc(), gen = res.gen;
+  var h = printHead('실손 계산 결과', GEN_LABEL[gen] + ' · ' + subDesc(gen));
+  h += '<section class="pd-block"><h2>계산 조건</h2>' + printTable(printConditionRows()) + '</section>';
+  var pr = printPriorRows();
+  if (pr.length) h += '<section class="pd-block"><h2>이미 사용한 한도 · 이전 지급보험금</h2>' + printTable(pr) + '</section>';
+  h += '<section class="pd-block"><h2>입력한 진료비</h2>';
+  if (!state.slots.length) h += '<p class="pd-empty">입력된 진료 건이 없습니다.</p>';
+  state.slots.forEach(function(slot, i){
+    h += '<div class="pd-slot"><h3>진료 건 ' + (i + 1) + ' — ' + (slot.type === 'inpatient' ? '입원' : '통원') + (slot.checked ? '' : ' <span class="pd-tag">합산 제외</span>') + '</h3>' + printTable(printSlotRows(slot)) + '</div>';
+  });
+  h += '</section>';
+  var allHold = res.holds > 0 && !res.fixed && res.totalPaid === 0 && res.holdBill === res.totalBill, shown = res.fixed ? res.lo : res.totalPaid;
+  h += '<section class="pd-block pd-result"><h2>최종 계산 결과</h2>';
+  h += '<div class="pd-big"><div><span>예상 지급 보험금' + (res.fixed ? ' (합계 확정 · 건별은 보류)' : res.holds ? ' (보류 제외)' : '') + (res.est ? ' · 추정 포함' : '') + '</span><strong>' + (allHold ? '보류' : won(shown)) + '</strong></div>' +
+    '<div><span>낸 병원비 합계</span><strong>' + won(res.totalBill) + '</strong></div>' +
+    '<div><span>보험금 뺀 실제 부담' + (res.holds && !res.fixed ? ' (보류 제외)' : '') + '</span><strong>' + (allHold ? '보류' : won(res.fixed ? res.totalBill - res.lo : res.totalBill - res.holdBill - res.totalPaid)) + '</strong></div></div>';
+  if (res.holds) h += '<div class="pd-holds"><b>보류 ' + res.holds + '건 · 병원비 ' + won(res.holdBill) + '</b> — ' + (res.fixed ? '어느 쪽이든 합계는 같고, 어느 진료에서 얼마가 나가는지만 정해지지 않았습니다.' : '확인된 항목만 더한 예상액이며 확정 보험금이 아닙니다.' + (res.errs ? '' : ' 확인 결과에 따라 합계는 ' + won(res.lo) + '~' + won(res.hi) + '입니다.')) + '</div>';
+  h += '</section>';
+  h += '<section class="pd-block"><h2>단계별 계산 과정</h2>';
+  var anyItem = false;
+  res.items.forEach(function(it){
+    if (it.bill <= 0) return;
+    anyItem = true;
+    h += '<div class="pd-step"><p class="pd-step-h">' + esc(itemHead(it)) + ' — 병원비 ' + won(it.bill) + '</p><ul>';
+    it.parts.forEach(function(p){
+      h += '<li><b>' + esc(p.label) + '</b> ' + won(p.bill) + ' → ' + (p.hold ? '보류 (' + esc(p.hold) + (p.err ? '' : ' · 가능한 범위 ' + won(p.lo) + '~' + won(p.hi)) + ')' : '<b>' + won(p.paid) + '</b>' + (p.est ? ' (추정)' : ''));
+      if (!p.hold && p.steps && p.steps.length) h += '<ul class="pd-substeps">' + p.steps.map(function(s){ return '<li>· ' + esc(s) + '</li>'; }).join('') + '</ul>';
+      h += '</li>';
+    });
+    it.warns.forEach(function(w){ h += '<li class="pd-warn">! ' + esc(w) + '</li>'; });
+    h += '</ul><p class="pd-step-f">예상 지급 ' + esc(itemPaidText(it)) + '</p></div>';
+  });
+  if (!anyItem) h += '<p class="pd-empty">금액을 입력하면 단계별 계산 과정이 여기에 표시됩니다.</p>';
+  h += '</section>';
+  h += '<section class="pd-block"><h2>적용 근거</h2><ul class="pd-list">' + res.basis.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+  h += '<h3 class="pd-h3">유의 · 약관 확인 필요</h3><ul class="pd-list">' + res.notes.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></section>';
+  h += printFoot();
+  return h;
+}
+function printCancelHtml(){
+  var r = cancelCalc(), c = state.claim;
+  var h = printHead('보험 해지·유지 비교', '지금 해지하면 받는 돈과 계속 유지할 때 내는 돈을 비교합니다');
+  var rows = [
+    ['지금까지 낸 총 보험료', blank(c.totalPaid) ? '미입력' : won(num(c.totalPaid))],
+    ['현재 해지환급금', blank(c.surrender) ? '미입력' : won(num(c.surrender))],
+    ['월 보험료', blank(c.monthly) ? '미입력' : won(num(c.monthly))],
+    ['남은 납입기간', blank(c.remYears) && blank(c.remMonths) ? '미입력' : r.totalMonths + '개월 (' + r.yrs + '년 ' + r.mos + '개월)'],
+    ['나중에 받을 환급금', blank(c.futSurr) ? '미입력' : won(num(c.futSurr))]
+  ];
+  if (r.renew) rows.push(['갱신형', '갱신형 (보험료 변동 가능)']);
+  if (r.renew) rows.push(['매년 보험료 인상률 (가정)', blank(c.renewRate) ? '미입력' : r.rate + '%']);
+  if (!r.renew) rows.push(['갱신형 여부', '아니오']);
+  h += '<section class="pd-block"><h2>입력한 조건</h2>' + printTable(rows) + '</section>';
+  var known = !r.noSurr && !r.noTotal;
+  var c1 = [
+    ['받는 환급금', r.noSurr ? '미입력' : won(r.surr)],
+    ['지금까지 낸 보험료', r.noTotal ? '미입력' : won(r.totalPaid)],
+    ['낸 보험료와의 차이', known ? signedWon(r.diff) + (r.diffPct !== null ? ' (' + signedPct(r.diffPct) + ')' : '') : '—'],
+    ['환급률', known && r.recovery !== null ? r.recovery.toFixed(1) + '%' : '—'],
+    ['해지 후 보장', '없음']
+  ];
+  var c2 = [['앞으로 낼 보험료' + (r.rate > 0 ? ' (매년 ' + r.rate + '% 인상 가정)' : ''), won(r.future)]];
+  if (r.rate > 0) c2.push(['지금 보험료 그대로면', won(r.flat)]);
+  c2.push(['남은 납입기간', r.totalMonths + '개월 (' + r.yrs + '년 ' + r.mos + '개월)']);
+  c2.push(['이미 낸 보험료 포함 총 납입액', r.noTotal ? '—' : won(r.totalAll)]);
+  if (r.futSurr > 0) c2.push(['나중에 받을 환급금', won(r.futSurr)]);
+  c2.push(['유지하는 동안 보장', '계속']);
+  h += '<section class="pd-block"><h2>최종 비교 결과</h2><div class="pd-cmp2"><div><h3>지금 해지하면</h3>' + printTable(c1) + '</div><div><h3>계속 유지하면</h3>' + printTable(c2) + '</div></div>';
+  h += '<div class="pd-gap"><span>해지와 유지의 현금 차이</span><strong>' + esc(gapTitle(r)) + '</strong>' + (r.gap !== null ? '<p>' + esc(gapFormula(r)) + '</p>' : '') + '<p>' + esc(gapNote(r)) + ' 이미 낸 보험료는 어느 쪽을 골라도 같아서 넣지 않았습니다.</p></div>';
+  h += '<div class="pd-warnbox"><b>금액만 보고 해지를 결정하지 마세요</b> — 해지하면 이 계약의 보장은 사라지고, 다시 가입할 때 심사(건강상태·나이)·면책·감액이 새로 적용될 수 있습니다.</div></section>';
+  h += printFoot();
+  return h;
+}
+function printStripCloned(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[id]'), function(el){ el.removeAttribute('id'); });
+  Array.prototype.forEach.call(root.querySelectorAll('details'), function(d){ d.setAttribute('open', ''); });
+  Array.prototype.forEach.call(root.querySelectorAll('button,input,select,textarea,a'), function(el){ el.setAttribute('tabindex', '-1'); });
+}
+function printGuideHtml(idx){
+  var cards = $$('#panel-guide > .card');
+  var picked = idx === null ? cards : [cards[idx]].filter(Boolean);
+  if (!picked.length) return printHead('세대 가이드', '실손 보험 계산기') + '<p class="pd-empty">인쇄할 항목이 없습니다.</p>' + printFoot();
+  var title = idx === null ? '세대 가이드' : (picked[0].dataset.printTitle || '세대 가이드');
+  var sub = idx === null ? '실손보험 세대별 기준 · 보상하지 않는 손해 · 근거 자료' : '실손 보험 계산기 · 세대 가이드';
+  var h = printHead(title, sub) + '<div class="pd-guide' + (idx === null ? '' : ' pd-single') + '">';
+  picked.forEach(function(card){
+    var tmp = document.createElement('div');
+    tmp.innerHTML = card.outerHTML;
+    printStripCloned(tmp);
+    h += tmp.innerHTML;
+  });
+  return h + '</div>' + printFoot();
+}
+function histVisibleList(){
+  var q = H.search.trim().toLowerCase();
+  var list = H.customers.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q) >= 0 || (c.memo || '').toLowerCase().indexOf(q) >= 0; });
+  list.sort(function(a, b){
+    if (H.sort === 'recent') {
+      var da = histLastDate(a.id), db = histLastDate(b.id);
+      if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? 1 : -1; }
+    }
+    return a.name.localeCompare(b.name, 'ko');
+  });
+  return list;
+}
+function printHistCustHtml(c, withReceipts){
+  var vs = histVisitsOf(c.id).sort(histVisitSort);
+  var h = '<section class="pd-block pd-cust"><h2>' + esc(c.name) + ' <span class="pd-cust-meta">' + (vs.length ? '방문 ' + vs.length + '회 · 최근 ' + esc(histDateShort(vs[0].visit_date)) : '기록 없음') + '</span></h2>';
+  if (c.memo) h += '<p class="pd-memo">' + esc(c.memo) + '</p>';
+  if (!vs.length) h += '<p class="pd-empty">기록이 없습니다.</p>';
+  vs.forEach(function(v){
+    h += '<div class="pd-visit"><p class="pd-visit-h">' + esc(histFmtDate(v.visit_date)) + (v.visit_type ? ' <span class="pd-tag">' + esc(v.visit_type) + '</span>' : '') + (v.hospital ? ' · ' + esc(v.hospital) : '') + '</p>';
+    var cs = v.calc_summary;
+    if (cs) {
+      var allHold = cs.held && (cs.all_hold || !(cs.expected_payout > 0));
+      h += '<p class="pd-visit-c">' + (cs.generation ? esc(cs.generation) + ' · ' : '') + '예상 보험금 ' + (allHold ? '보류' : won(cs.expected_payout)) + ' · 병원비 ' + won(cs.total_cost) + ' · 부담 ' + (allHold ? '—' : won(cs.self_paid)) + (cs.held ? ' · 보류 ' + (cs.hold_count || 1) + '건' : '') + (cs.estimated ? ' · 추정 포함' : '') + '</p>';
+    } else h += '<p class="pd-visit-c">계산 결과 연결 없음</p>';
+    if (v.memo) h += '<p class="pd-visit-m">' + esc(v.memo) + '</p>';
+    if (withReceipts && v.receipts && v.receipts.length) h += '<div class="pd-receipts">' + v.receipts.map(function(r){ return '<figure><img src="' + esc(r.data_url) + '" alt="' + esc(r.name || '영수증 사진') + '"><figcaption>' + esc(r.name || '영수증 사진') + '</figcaption></figure>'; }).join('') + '</div>';
+    else if (v.receipts && v.receipts.length) h += '<p class="pd-visit-m">영수증 사진 ' + v.receipts.length + '장</p>';
+    h += '</div>';
+  });
+  return h + '</section>';
+}
+function printHistoryHtml(cid){
+  if (!H.ready) return printHead('고객 이력', '내 기기에만 저장') + '<p class="pd-empty">저장된 이력을 불러오는 중입니다. 잠시 뒤 다시 인쇄해 주세요.</p>' + printFoot();
+  if (cid) {
+    var c = histCustomer(cid);
+    if (!c) return printHead('고객 이력', '내 기기에만 저장') + '<p class="pd-empty">고객 기록을 찾을 수 없습니다.</p>' + printFoot();
+    return printHead('고객 이력 — ' + c.name, '내 기기에만 저장 · 방문 기록·메모') + printHistCustHtml(c, true) + printFoot();
+  }
+  var list = histVisibleList();
+  var h = printHead('고객 이력', '내 기기에만 저장' + (H.search.trim() ? ' · 검색어: ' + H.search.trim() : '') + ' · 고객 ' + list.length + '명');
+  if (!list.length) h += '<p class="pd-empty">저장된 고객 이력이 없습니다.</p>';
+  list.forEach(function(c){ h += printHistCustHtml(c, false); });
+  return h + printFoot();
+}
+function printDocFor(scope){
+  if (scope === 'calc') return printCalcHtml();
+  if (scope === 'cancel') return printCancelHtml();
+  if (scope === 'guide') return printGuideHtml(null);
+  if (scope.indexOf('guide:') === 0) return printGuideHtml(Number(scope.slice(6)));
+  if (scope === 'history') return printHistoryHtml(null);
+  if (scope.indexOf('history:') === 0) return printHistoryHtml(scope.slice(8));
+  return '';
+}
+function finishPrint(){
+  if (PRINT.tm) { clearTimeout(PRINT.tm); PRINT.tm = null; }
+  document.body.classList.remove('printing');
+  document.body.removeAttribute('data-print-scope');
+  var doc = document.getElementById('printDoc');
+  if (doc) { doc.classList.remove('print-scope'); doc.innerHTML = ''; }
+  PRINT.scope = null;
+}
+function openPrint(scope){
+  var doc = document.getElementById('printDoc');
+  if (!doc) return;
+  try { doc.innerHTML = printDocFor(scope); }
+  catch (e) { doc.innerHTML = '<p class="pd-empty">인쇄 내용을 만드는 중 문제가 생겼습니다.</p>'; }
+  doc.classList.add('print-scope');
+  document.body.setAttribute('data-print-scope', scope);
+  document.body.classList.add('printing');
+  PRINT.scope = scope;
+  if (!PRINT.bound) { PRINT.bound = true; window.addEventListener('afterprint', finishPrint); }
+  if (typeof window.print !== 'function') {
+    printToast('이 화면에서는 인쇄 창이 열리지 않습니다. 브라우저에서 열어 PDF로 저장해 주세요.');
+    finishPrint(); return;
+  }
+  printToast('브라우저 인쇄/PDF 저장 창이 열립니다');
+  try { window.print(); }
+  catch (e) { printToast('인쇄 창을 열 수 없습니다. 브라우저에서 열어 인쇄하거나 PDF로 저장해 주세요.'); finishPrint(); return; }
+  if (PRINT.tm) clearTimeout(PRINT.tm);
+  PRINT.tm = setTimeout(finishPrint, 3000);
+}
+function initPrintFeatures(){
+  $$('#panel-guide > .card').forEach(function(card, i){
+    if (!card.id) card.id = 'guide-card-' + (i + 1);
+    var h2 = card.querySelector('h2');
+    if (!h2 || h2.querySelector('.card-print')) return;
+    var t = h2.cloneNode(true);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'card-print'; b.setAttribute('data-print', 'guide:' + i);
+    b.setAttribute('aria-label', '이 항목 PDF 저장 또는 인쇄');
+    b.textContent = 'PDF / 인쇄';
+    h2.appendChild(b);
+    card.dataset.printTitle = t.textContent.replace(/\s+/g, ' ').trim();
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-print]');
+    if (!b) return;
+    e.preventDefault();
+    openPrint(b.getAttribute('data-print'));
+  });
+}
+
 /* ===================== 시작 ===================== */
 function init(){
   bindEvents();
   histBindEvents();
+  initPrintFeatures();
   renderGenPanel();
   renderEditor();
   renderPrior();
@@ -4076,7 +4577,8 @@ else init();
 
 // 테스트용 노출(읽기 전용 계산 함수 + 진단용)
 window.__silson = { state: state, calc: calc, cancelCalc: cancelCalc, setGen: setGen, classifyDate: classifyDate, runSelfCheck: runSelfCheck,
-  syncRows: syncRows, slotToRows: slotToRows, slotStandalone: slotStandalone, activeSlot: activeSlot, renderAll: renderAll };
+  syncRows: syncRows, slotToRows: slotToRows, slotStandalone: slotStandalone, activeSlot: activeSlot, renderAll: renderAll,
+  openPrint: openPrint, finishPrint: finishPrint };
 
 })();
 </script>
