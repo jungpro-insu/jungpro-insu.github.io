@@ -183,7 +183,7 @@ details.helper[open] summary::after{transform:rotate(180deg)}
 .help{font-size:12.5px;color:var(--quiet);line-height:1.5;margin:6px 0 0}
 .hf-label{font-size:13.5px;font-weight:700;color:var(--quiet);margin:16px 0 8px;line-height:1.4}
 
-input[type=text],input[type=number],input[type=date],input[type=search],select{
+input[type=text],input[type=number],input[type=date],input[type=search],input[type=password],select{
   appearance:none;-webkit-appearance:none;width:100%;min-height:46px;border:0;border-radius:12px;
   background-color:var(--fill);color:var(--text);font-size:16px;padding:0 12px;
   transition:box-shadow .12s ease-out;
@@ -765,13 +765,67 @@ details.crit .help{margin:0}
   #printDoc .pd-receipts img{display:block;max-width:100%;max-height:62mm;border:1px solid #555}
   #printDoc .pd-receipts figcaption{font-size:7.5pt;color:#333}
 }
+
+/* ===== ver11.6: 개인 비밀번호 · 내 구글 시트 동기화 ===== */
+.head-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sync-open{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;border:1.5px solid var(--key-line);background:var(--card);color:var(--key);border-radius:999px;font-size:13.5px;font-weight:800;padding:0 14px;cursor:pointer;flex:0 0 auto;margin-left:auto;white-space:nowrap;transition:transform .12s ease-out}
+.sync-open:active{transform:scale(.97)}
+.sync-dot{width:10px;height:10px;border-radius:999px;background:var(--faint);flex:0 0 10px}
+.sync-dot[data-state="locked"]{background:var(--key)}
+.sync-dot[data-state="ok"]{background:var(--green)}
+.sync-dot[data-state="err"]{background:var(--red)}
+.sync-dot[data-state="busy"]{background:var(--amber);animation:syncPulse 1s ease-in-out infinite}
+@keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (max-width:359px){ .sync-open{font-size:12.5px;padding:0 10px;gap:5px} }
+.sync-sec{background:var(--fill-2);border:1px solid var(--fill);border-radius:16px;padding:14px 14px 16px}
+.sync-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.sync-sec-h h4{margin:0;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.sync-sec .help{margin:4px 0 2px}
+.sync-sec .field{margin-top:10px}
+.sync-sec .check{margin-top:10px}
+.sync-btn-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sync-btn-row .btn{flex:1 1 auto;min-height:46px;font-size:14.5px;padding:0 12px;white-space:nowrap}
+.sync-confirm{margin-top:10px;background:var(--red-bg);border-radius:12px;padding:10px 12px}
+.sync-confirm p{margin:0;font-size:13.5px;line-height:1.5;color:var(--red);font-weight:700}
+.sync-confirm .btn{margin-top:8px}
+.sync-status{margin:10px 0 0;font-size:13px;color:var(--quiet);line-height:1.55;white-space:pre-line}
+.sync-on-msg{margin:0 0 2px;font-size:13.5px;font-weight:700;color:var(--green)}
+.sync-sec .note{margin-top:10px}
+.sync-guide{margin-top:12px;border:1px solid var(--key-line);border-radius:14px;background:var(--key-bg-2);overflow:hidden}
+.sync-guide > summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:50px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:800;color:var(--key);line-height:1.35}
+.sync-guide > summary::-webkit-details-marker{display:none}
+.sync-guide > summary::after{content:"";flex:0 0 14px;width:14px;height:14px;margin-left:auto;background:var(--chev) center / 14px no-repeat;transition:transform .15s ease-out}
+.sync-guide[open] > summary::after{transform:rotate(180deg)}
+.sg-sub{font-size:12px;font-weight:600;color:var(--quiet);flex:0 0 auto;white-space:nowrap}
+.sg-steps{margin:0;padding:0 14px 4px 34px;font-size:13.5px;line-height:1.65}
+.sg-steps li{margin:4px 0}
+.sg-steps code{font-family:inherit;font-weight:800;background:var(--card);border-radius:6px;padding:0 5px}
+.sync-guide .btn.sg-btn{margin:8px 14px 0;width:calc(100% - 28px)}
+.sync-guide .help{padding:0 14px 12px;margin:8px 0 0}
+.sg-code{padding:0 14px 12px}
+.sg-code summary{min-height:44px;font-size:13px;padding:6px 0;color:var(--quiet)}
+.sg-code pre{margin:0;max-height:220px;overflow:auto;background:var(--card);border:1px solid var(--fill);border-radius:10px;padding:10px;font-size:11.5px;line-height:1.5;white-space:pre;color:var(--text)}
+.lock-screen{position:fixed;inset:0;z-index:200;background:var(--ground);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.lock-box{width:100%;max-width:360px;background:var(--card);border-radius:20px;padding:24px 20px 18px;box-shadow:0 8px 30px rgb(0 0 0 / .16)}
+.lock-ico{font-size:34px;line-height:1;text-align:center;margin:0 0 8px}
+.lock-box h2{font-size:19px;text-align:center;margin:0 0 4px;letter-spacing:-.01em}
+.lock-sub{text-align:center;font-size:13.5px;color:var(--quiet);margin:0 0 14px}
+.lock-err{color:var(--red);font-size:13.5px;font-weight:700;margin:8px 0 0}
+.lock-forgot{margin-top:10px;background:var(--fill-2);border:1px solid var(--fill);border-radius:14px;padding:12px}
+.lock-forgot p{margin:0 0 8px;font-size:13.5px;line-height:1.55}
+.lock-box .btn.linklike{display:block;background:transparent;color:var(--quiet);font-size:13.5px;font-weight:600;width:100%;margin:6px 0 0;text-decoration:underline;text-underline-offset:2px;min-height:44px}
+body.app-locked{overflow:hidden}
+body.app-locked > *:not(.lock-screen){visibility:hidden}
 </style>
 </head>
 <body>
 
 <header class="page-head">
   <p class="report-bar"><span class="rb-label">오류·수정 제보</span> <a class="rb-mail" href="prompt:실손 계산기 오류·수정 제보: " data-mail="jungjk@kakao.com">jungjk@kakao.com</a><span class="rb-sep" aria-hidden="true">·</span><a class="rb-kakao" href="https://open.kakao.com/me/jungjk" target="_blank" rel="noopener noreferrer">카카오톡 제보</a></p>
-  <h1>실손 보험 계산기 <span class="ver">ver11.5 · 고객 이력 진단·검색</span></h1>
+  <div class="head-top">
+    <h1>실손 보험 계산기 <span class="ver">ver11.6 · 비밀번호·시트 동기화</span></h1>
+    <button type="button" class="sync-open" id="syncOpenBtn" aria-label="잠금 · 동기화 설정" title="잠금 · 동기화"><span aria-hidden="true">🔒</span> 잠금 · 동기화 <span class="sync-dot" id="syncDot" data-state="off" aria-hidden="true"></span></button>
+  </div>
   <p class="sub">약관·공공자료 근거 · 참고용 · 자료 대조일 2026-12-26</p>
 </header>
 
@@ -1185,8 +1239,8 @@ details.crit .help{margin:0}
     <button type="button" class="print-btn" data-print="history" aria-label="고객 이력 목록 PDF 저장 또는 인쇄">PDF / 인쇄</button>
   </div>
   <div class="card">
-    <h2>고객 이력 <span class="h2-sub">내 기기에만 저장</span></h2>
-    <p class="hist-note" id="histStoreNote">이 기기에만 저장되며 외부로 전송되지 않습니다.</p>
+    <h2>고객 이력 <span class="h2-sub">내 기기 · 내 구글 시트</span></h2>
+    <p class="hist-note" id="histStoreNote">이 기기에 저장됩니다. ‘잠금 · 동기화’에서 내 구글 시트를 연결하면 PC·폰에서 같은 이력을 봅니다.</p>
     <div class="note warn" id="histFallbackNote" hidden></div>
     <div class="hist-actions">
       <button type="button" class="btn key" id="histNewBtn">+ 새 기록</button>
@@ -1299,6 +1353,495 @@ details.crit .help{margin:0}
     </div>
   </div>
 </div>
+
+<!-- ver11.6: 잠금 화면 -->
+<div class="lock-screen" id="lockScreen" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-box">
+    <p class="lock-ico" aria-hidden="true">🔐</p>
+    <h2 id="lockTitle">실손 보험 계산기</h2>
+    <p class="lock-sub">비밀번호를 입력하면 열립니다.</p>
+    <div class="field">
+      <label for="lockInput">비밀번호</label>
+      <input type="password" id="lockInput" inputmode="numeric" autocomplete="current-password" maxlength="40">
+    </div>
+    <p class="lock-err" id="lockErr" hidden>비밀번호가 맞지 않습니다. 다시 입력해 주세요.</p>
+    <button type="button" class="btn key block" id="lockUnlockBtn">열기</button>
+    <button type="button" class="btn linklike" id="lockForgotBtn">비밀번호를 잊었나요?</button>
+    <div class="lock-forgot" id="lockForgot" hidden>
+      <p>이 잠금은 이 기기에만 저장된 화면 잠금입니다. <b>[잠금 초기화]</b>를 누르면 잠금이 풀리고 <b>고객 이력은 지워지지 않습니다.</b></p>
+      <p id="lockForgotSync" hidden>구글 시트 동기화를 연결해 두었다면 같은 고객 이력이 내 구글 시트에 그대로 있습니다. 시트를 열어 확인할 수 있습니다.</p>
+      <div class="sync-btn-row">
+        <button type="button" class="btn" id="lockForgotCancel">닫기</button>
+        <button type="button" class="btn danger-key" id="lockForgotReset">잠금 초기화</button>
+      </div>
+      <div class="sync-confirm" id="lockForgotConfirm" hidden>
+        <p>정말 잠금을 초기화할까요? 고객 이력은 그대로 남습니다.</p>
+        <div class="sync-btn-row">
+          <button type="button" class="btn" id="lockForgotNo">취소</button>
+          <button type="button" class="btn danger-key" id="lockForgotYes">초기화 확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ver11.6: 잠금 · 동기화 설정 -->
+<div class="hist-modal sheet" id="syncModal" hidden role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+  <div class="hm-back" id="syncBack"></div>
+  <div class="hm-sheet" role="document">
+    <div class="hs-head">
+      <h3 id="syncTitle">잠금 · 동기화</h3>
+      <button type="button" class="hs-x" id="syncClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="hs-body">
+      <section class="sync-sec" id="lockSec">
+        <div class="sync-sec-h"><h4>🔐 개인 비밀번호</h4><span class="tag" id="lockStateTag">꺼짐</span></div>
+        <p class="help">선택 사항입니다. 처음 쓰는 분은 비밀번호 없이 바로 계산·고객 이력을 씁니다. 비밀번호를 정하면 이 기기에서 앱을 열 때마다 먼저 입력합니다.</p>
+        <div id="lockFormOff">
+          <div class="field"><label for="lockNew1">새 비밀번호 (4자 이상)</label><input type="password" id="lockNew1" inputmode="numeric" autocomplete="new-password" maxlength="40"></div>
+          <div class="field"><label for="lockNew2">새 비밀번호 확인</label><input type="password" id="lockNew2" inputmode="numeric" autocomplete="new-password" maxlength="40"></div>
+          <div class="note danger" id="lockErrOff" hidden></div>
+          <button type="button" class="btn key block" id="lockSetBtn">비밀번호 설정</button>
+        </div>
+        <div id="lockFormOn" hidden>
+          <p class="sync-on-msg">✅ 이 기기에서 앱을 열 때 비밀번호를 묻습니다.</p>
+          <div class="field"><label for="lockCur">현재 비밀번호</label><input type="password" id="lockCur" inputmode="numeric" autocomplete="current-password" maxlength="40"></div>
+          <div class="field"><label for="lockCh1">새 비밀번호 (4자 이상)</label><input type="password" id="lockCh1" inputmode="numeric" autocomplete="new-password" maxlength="40"></div>
+          <div class="field"><label for="lockCh2">새 비밀번호 확인</label><input type="password" id="lockCh2" inputmode="numeric" autocomplete="new-password" maxlength="40"></div>
+          <div class="note danger" id="lockErrOn" hidden></div>
+          <div class="sync-btn-row">
+            <button type="button" class="btn key" id="lockChangeBtn">비밀번호 변경</button>
+            <button type="button" class="btn danger" id="lockOffBtn">잠금 해제</button>
+          </div>
+          <div class="sync-confirm" id="lockOffConfirm" hidden>
+            <p>정말 잠금을 해제할까요? 다음부터는 비밀번호를 묻지 않습니다.</p>
+            <div class="sync-btn-row">
+              <button type="button" class="btn" id="lockOffCancel">취소</button>
+              <button type="button" class="btn danger-key" id="lockOffYes">해제 확인</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sync-sec" id="syncSec">
+        <div class="sync-sec-h"><h4>☁️ 내 구글 시트 동기화</h4><span class="tag" id="syncStateTag">미연결</span></div>
+        <p class="help">PC·폰 어디서 열어도 같은 고객 이력이 보이게 내 구글 시트에 저장합니다. 고객 정보는 내 시트에만 들어가고 다른 사람과 섞이지 않습니다.</p>
+        <div class="field"><label for="syncUrl">Apps Script 웹앱 주소 (/exec)</label><input type="text" id="syncUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></div>
+        <div class="field"><label for="syncPw">동기화 비밀번호 (시트 Code.gs와 동일)</label><input type="password" id="syncPw" autocomplete="off" maxlength="60" placeholder="Code.gs의 ACCESS_PASSWORD"></div>
+        <label class="check" for="syncPhoto"><input type="checkbox" id="syncPhoto" checked><span class="box"></span><span>영수증 사진도 함께 동기화 <span class="hd-sub">(내 구글 드라이브 ‘실손계산기_영수증’ 폴더)</span></span></label>
+        <div class="note danger" id="syncErr" hidden></div>
+        <div class="note ok" id="syncInfo" hidden></div>
+        <div class="sync-btn-row">
+          <button type="button" class="btn" id="syncTestBtn">연결 테스트</button>
+          <button type="button" class="btn key" id="syncNowBtn">지금 동기화</button>
+        </div>
+        <button type="button" class="btn danger block" id="syncUnlinkBtn" hidden>연결 해제</button>
+        <p class="sync-status" id="syncStatus"></p>
+        <details class="sync-guide" id="syncGuide">
+          <summary>처음이세요? 구글 시트 연결 5단계 <span class="sg-sub">팀원용 안내</span></summary>
+          <ol class="sg-steps">
+            <li><b>새 구글 시트</b>를 하나 만듭니다. 이름은 아무거나 좋습니다(예: ‘내 실손 고객’).</li>
+            <li>시트 메뉴에서 <b>확장 프로그램 › Apps Script</b>를 엽니다.</li>
+            <li>열려 있는 코드를 모두 지우고, 아래 <b>[Code.gs 복사]</b>를 눌러 붙여넣습니다. 맨 위 <code>ACCESS_PASSWORD</code>의 ‘여기에_본인_비밀번호’를 <b>본인만 아는 비밀번호</b>로 바꾸고 저장합니다.</li>
+            <li><b>배포 › 새 배포</b> → 유형 ‘웹 앱’ · 실행 계정 ‘나’ · 액세스 ‘모든 사용자’ → <b>배포</b> 후 권한을 허용하고 나온 주소(…/exec)를 복사합니다.</li>
+            <li>이 화면의 <b>Apps Script 웹앱 주소</b>와 <b>동기화 비밀번호</b>를 넣고 <b>[연결 테스트]</b> → <b>[지금 동기화]</b>를 누릅니다.</li>
+          </ol>
+          <button type="button" class="btn key sg-btn" id="copyGsBtn">Code.gs 복사</button>
+          <p class="help" id="copyGsMsg" hidden></p>
+          <details class="sg-code"><summary>Code.gs 직접 보기</summary><pre id="codeGsView"></pre></details>
+          <p class="help">PC와 폰에서 각각 이 화면에 같은 주소와 비밀번호를 한 번씩 넣으면 서로 같은 고객 이력이 보입니다. 고객 정보는 내 구글 시트와 내 드라이브에만 저장되며, 비밀번호를 아는 사람만 동기화할 수 있습니다.</p>
+        </details>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ver11.6: 팀원 설치용 Code.gs 원문 (오프라인에서도 [Code.gs 복사]로 복사) -->
+<script type="text/plain" id="codeGsSrc">/************************************************************
+ * 실손 보험 계산기 — 내 구글 시트 동기화 (Google Apps Script)
+ *
+ * [처음 한 번만 하면 됩니다]
+ *  ① 바로 아래 ACCESS_PASSWORD 의 '여기에_본인_비밀번호' 부분을
+ *     본인만 아는 비밀번호로 바꾸고 저장(💾)하세요.
+ *     (또는 이 스크립트가 붙은 구글 시트의 '설정' 탭 A2 칸에 적어도 됩니다.)
+ *     비밀번호는 팀원에게 알려 주지 마세요. 팀원은 각자 자기 시트에
+ *     이 코드를 복사해 자기 비밀번호로 따로 배포합니다.
+ *  ② 배포 > 새 배포 > 유형 '웹 앱'
+ *     · 실행 계정: 나
+ *     · 액세스 권한: 모든 사용자
+ *     → [배포] 후 권한을 허용하고 나온 주소(…/exec)를 복사합니다.
+ *  ③ 실손 계산기 앱의 [잠금 · 동기화]에 그 주소와 같은 비밀번호를
+ *     넣고 [연결 테스트] → [지금 동기화]를 누릅니다.
+ *
+ * [자동으로 생기는 시트 탭]
+ *  · 설정      : 동기화 비밀번호(A2)와 안내
+ *  · 고객목록  : id, name, memo, updatedAt, deletedAt
+ *  · 진료이력  : id, customerId, visitDate, visitType, diagnosis, visitReason,
+ *                hospital, memo, snapshotJson, receiptCount, updatedAt, deletedAt
+ *  · 영수증    : photoId, visitId, driveFileId, mime, updatedAt, deletedAt
+ *  영수증 사진 파일은 본인 구글 드라이브의 '실손계산기_영수증' 폴더에 저장됩니다.
+ ************************************************************/
+
+const ACCESS_PASSWORD = '여기에_본인_비밀번호';
+
+const RECEIPT_FOLDER_NAME = '실손계산기_영수증';
+const SHEET_SETTINGS = '설정';
+const SHEET_CUSTOMERS = '고객목록';
+const SHEET_VISITS = '진료이력';
+const SHEET_PHOTOS = '영수증';
+
+const CUST_HEAD = ['id', 'name', 'memo', 'updatedAt', 'deletedAt'];
+const VISIT_HEAD = ['id', 'customerId', 'visitDate', 'visitType', 'diagnosis', 'visitReason', 'hospital', 'memo', 'snapshotJson', 'receiptCount', 'updatedAt', 'deletedAt'];
+const PHOTO_HEAD = ['photoId', 'visitId', 'driveFileId', 'mime', 'updatedAt', 'deletedAt'];
+
+function doGet() {
+  return jsonOut_({ ok: true, code: 200, message: '실손 계산기 동기화 서버입니다. 앱의 [잠금 · 동기화]에서 연결하세요.' });
+}
+
+function doPost(e) {
+  try {
+    var body = {};
+    try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}') || {}; } catch (err) { body = {}; }
+    var action = String(body.action || '');
+    var pw = accessPassword_();
+    if (!pw) {
+      return jsonOut_({ ok: false, code: 400, error: '서버 비밀번호가 설정되지 않았습니다. Code.gs 맨 위 ACCESS_PASSWORD 또는 시트 설정 탭 A2에 적어 주세요.' });
+    }
+    if (String(body.password || '') !== pw) {
+      return jsonOut_({ ok: false, code: 401, error: '동기화 비밀번호가 맞지 않습니다.' });
+    }
+    if (action === 'ping') return jsonOut_(apiPing_());
+    if (action === 'sync') return jsonOut_(apiSync_(body));
+    if (action === 'syncPhotos') return jsonOut_(apiSyncPhotos_(body));
+    if (action === 'uploadPhoto') return jsonOut_(apiUploadPhoto_(body));
+    if (action === 'getPhoto') return jsonOut_(apiGetPhoto_(body));
+    return jsonOut_({ ok: false, code: 400, error: '알 수 없는 요청입니다: ' + action });
+  } catch (err) {
+    return jsonOut_({ ok: false, code: 500, error: '서버 오류: ' + (err && err.message ? err.message : String(err)) });
+  }
+}
+
+/* 구글 시트 메뉴에 [실손 동기화] 추가 (시트에서 직접 열었을 때) */
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi().createMenu('실손 동기화')
+      .addItem('설정 · 탭 만들기', 'setupTabs')
+      .addToUi();
+  } catch (err) {}
+}
+
+function setupTabs() {
+  settingsSheet_();
+  tableSheet_(SHEET_CUSTOMERS, CUST_HEAD);
+  tableSheet_(SHEET_VISITS, VISIT_HEAD);
+  tableSheet_(SHEET_PHOTOS, PHOTO_HEAD);
+  try { SpreadsheetApp.getUi().alert('설정 · 고객목록 · 진료이력 · 영수증 탭을 준비했습니다. 이제 배포 > 새 배포 > 웹 앱으로 배포하세요.'); } catch (err) {}
+}
+
+/* ---------------- 공통 ---------------- */
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function ss_() {
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
+function num_(v) {
+  var n = Number(v);
+  return isFinite(n) && n > 0 ? n : 0;
+}
+
+function accessPassword_() {
+  var c = String(ACCESS_PASSWORD || '').trim();
+  if (c && c !== '여기에_본인_비밀번호') return c;
+  try {
+    var p = PropertiesService.getScriptProperties().getProperty('ACCESS_PASSWORD');
+    if (p && String(p).trim()) return String(p).trim();
+  } catch (err) {}
+  var sh = settingsSheet_();
+  var v = String(sh.getRange('A2').getValue() || '').trim();
+  return v;
+}
+
+function settingsSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(SHEET_SETTINGS);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_SETTINGS, 0);
+    sh.getRange('A1').setValue('동기화 비밀번호 → 바로 아래 A2 칸에 입력');
+    sh.getRange('A2').setValue('');
+    sh.getRange('A4').setValue('SETUP_KEY');
+    sh.getRange('A5').setValue('처음 한 번만 설정: Code.gs 맨 위 ACCESS_PASSWORD 를 바꾸거나, 이 시트 A2 칸에 같은 비밀번호를 적으세요.');
+    sh.getRange('A6').setValue('비밀번호는 팀원에게 알려 주지 마세요. 어디에도 비어 있으면 모든 동기화 요청을 거부합니다.');
+    sh.getRange('A8').setValue('고객목록 · 진료이력 · 영수증 탭은 동기화할 때 자동으로 채워집니다. 직접 고치지 마세요.');
+    sh.getRange('A1').setFontWeight('bold');
+    sh.getRange('A2').setBackground('#FFF2CC');
+    sh.setColumnWidth(1, 420);
+  }
+  return sh;
+}
+
+function tableSheet_(name, head) {
+  var ss = ss_();
+  var sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  var cur = sh.getLastColumn() >= head.length ? sh.getRange(1, 1, 1, head.length).getValues()[0] : [];
+  var same = cur.length === head.length;
+  for (var i = 0; same && i < head.length; i++) if (String(cur[i]) !== head[i]) same = false;
+  if (!same) sh.getRange(1, 1, 1, head.length).setValues([head]);
+  sh.setFrozenRows(1);
+  return sh;
+}
+
+function readRows_(sheetName, head) {
+  var sh = tableSheet_(sheetName, head);
+  var lr = sh.getLastRow();
+  var out = [];
+  if (lr < 2) return out;
+  var vals = sh.getRange(2, 1, lr - 1, head.length).getValues();
+  for (var i = 0; i < vals.length; i++) {
+    var row = {}, any = false;
+    for (var j = 0; j < head.length; j++) {
+      var v = vals[i][j];
+      if (v !== '' && v !== null && v !== undefined) any = true;
+      row[head[j]] = v;
+    }
+    if (any) out.push(row);
+  }
+  return out;
+}
+
+function writeRows_(sheetName, head, rows) {
+  var sh = tableSheet_(sheetName, head);
+  var lr = sh.getLastRow();
+  if (lr >= 2) sh.getRange(2, 1, lr - 1, head.length).clearContent();
+  if (!rows.length) return;
+  var vals = rows.map(function (r) {
+    return head.map(function (k) {
+      var v = r[k];
+      return (v === null || v === undefined) ? '' : v;
+    });
+  });
+  sh.getRange(2, 1, vals.length, head.length).setValues(vals);
+}
+
+function typedRow_(head, r) {
+  var o = {};
+  for (var i = 0; i < head.length; i++) o[head[i]] = (r[head[i]] === undefined || r[head[i]] === null) ? '' : r[head[i]];
+  o.updatedAt = num_(o.updatedAt);
+  if ('deletedAt' in o) o.deletedAt = num_(o.deletedAt) || null;
+  return o;
+}
+
+/* 들어온 레코드를 updatedAt 최신 우선(Last-Write-Wins)으로 합치고 시트에 다시 쓴다 */
+function mergeGeneric_(sheetName, head, keyField, incoming, normalize) {
+  var existing = readRows_(sheetName, head);
+  var map = {}, order = [];
+  for (var i = 0; i < existing.length; i++) {
+    var k = String(existing[i][keyField] || '');
+    if (!k) continue;
+    map[k] = existing[i];
+    order.push(k);
+  }
+  for (var j = 0; j < incoming.length; j++) {
+    var item = normalize ? normalize(incoming[j]) : incoming[j];
+    if (!item) continue;
+    var key = String(item[keyField] || '');
+    if (!key) continue;
+    var cur = map[key];
+    if (!cur) {
+      map[key] = item;
+      order.push(key);
+    } else if (num_(item.updatedAt) > num_(cur.updatedAt)) {
+      if (cur.driveFileId && !item.driveFileId && ('driveFileId' in item)) item.driveFileId = cur.driveFileId;
+      map[key] = item;
+    }
+  }
+  var rows = [];
+  for (var m = 0; m < order.length; m++) rows.push(map[order[m]]);
+  writeRows_(sheetName, head, rows);
+  return rows.map(function (r) { return typedRow_(head, r); });
+}
+
+/* ---------------- 요청별 처리 ---------------- */
+
+function apiPing_() {
+  settingsSheet_();
+  tableSheet_(SHEET_CUSTOMERS, CUST_HEAD);
+  tableSheet_(SHEET_VISITS, VISIT_HEAD);
+  tableSheet_(SHEET_PHOTOS, PHOTO_HEAD);
+  var cs = readRows_(SHEET_CUSTOMERS, CUST_HEAD);
+  var vs = readRows_(SHEET_VISITS, VISIT_HEAD);
+  var ps = readRows_(SHEET_PHOTOS, PHOTO_HEAD);
+  return {
+    ok: true, code: 200, app: 'silson-calc-sync', version: 1,
+    sheetName: ss_().getName(), now: Date.now(),
+    counts: { customers: cs.length, visits: vs.length, photos: ps.length }
+  };
+}
+
+function normCustIn_(c) {
+  if (!c || typeof c !== 'object') return null;
+  return {
+    id: String(c.id || ''), name: String(c.name || ''), memo: String(c.memo || ''),
+    updatedAt: num_(c.updatedAt), deletedAt: num_(c.deletedAt) || ''
+  };
+}
+
+function normVisitIn_(v) {
+  if (!v || typeof v !== 'object') return null;
+  var sj = v.snapshotJson;
+  if (sj && typeof sj !== 'string') { try { sj = JSON.stringify(sj); } catch (err) { sj = ''; } }
+  return {
+    id: String(v.id || ''), customerId: String(v.customerId || ''), visitDate: String(v.visitDate || ''),
+    visitType: String(v.visitType || ''), diagnosis: String(v.diagnosis || ''), visitReason: String(v.visitReason || ''),
+    hospital: String(v.hospital || ''), memo: String(v.memo || ''), snapshotJson: String(sj || ''),
+    receiptCount: Number(v.receiptCount) || 0, updatedAt: num_(v.updatedAt), deletedAt: num_(v.deletedAt) || ''
+  };
+}
+
+function normPhotoIn_(p) {
+  if (!p || typeof p !== 'object') return null;
+  var pid = String(p.photoId || '');
+  if (!pid) return null;
+  return {
+    photoId: pid, visitId: String(p.visitId || ''), driveFileId: String(p.driveFileId || ''),
+    mime: String(p.mime || 'image/jpeg'), updatedAt: num_(p.updatedAt), deletedAt: num_(p.deletedAt) || ''
+  };
+}
+
+function visitOut_(r) {
+  var o = typedRow_(VISIT_HEAD, r);
+  o.receiptCount = Number(o.receiptCount) || 0;
+  var sj = o.snapshotJson;
+  if (sj && typeof sj === 'string') {
+    try { o.snapshotJson = JSON.parse(sj); } catch (err) { o.snapshotJson = null; }
+  }
+  if (!o.snapshotJson) o.snapshotJson = null;
+  return o;
+}
+
+function apiSync_(body) {
+  var now = Date.now();
+  var customers = mergeGeneric_(SHEET_CUSTOMERS, CUST_HEAD, 'id', Array.isArray(body.customers) ? body.customers : [], normCustIn_);
+  var visitsRaw = mergeGeneric_(SHEET_VISITS, VISIT_HEAD, 'id', Array.isArray(body.visits) ? body.visits : [], normVisitIn_);
+  var visits = visitsRaw.map(visitOut_);
+  return { ok: true, code: 200, now: now, customers: customers, visits: visits };
+}
+
+function apiSyncPhotos_(body) {
+  var incoming = [];
+  var ph = Array.isArray(body.photos) ? body.photos : [];
+  var dl = Array.isArray(body.deleted) ? body.deleted : [];
+  var i;
+  for (i = 0; i < ph.length; i++) {
+    var a = normPhotoIn_(ph[i]);
+    if (a) incoming.push(a);
+  }
+  for (i = 0; i < dl.length; i++) {
+    var d = dl[i] || {};
+    var b = normPhotoIn_({
+      photoId: d.photoId, visitId: d.visitId, mime: d.mime || '',
+      updatedAt: d.updatedAt || d.deletedAt, deletedAt: d.deletedAt
+    });
+    if (b) incoming.push(b);
+  }
+  var rows = mergeGeneric_(SHEET_PHOTOS, PHOTO_HEAD, 'photoId', incoming, null);
+  var photos = rows.map(function (r) {
+    r.driveFileId = String(r.driveFileId || '');
+    r.mime = String(r.mime || 'image/jpeg');
+    return r;
+  });
+  return { ok: true, code: 200, photos: photos };
+}
+
+function receiptFolder_() {
+  var it = DriveApp.getFoldersByName(RECEIPT_FOLDER_NAME);
+  if (it.hasNext()) return it.next();
+  return DriveApp.createFolder(RECEIPT_FOLDER_NAME);
+}
+
+function extFor_(mime) {
+  var m = String(mime || '').toLowerCase();
+  if (m.indexOf('png') >= 0) return '.png';
+  if (m.indexOf('webp') >= 0) return '.webp';
+  if (m.indexOf('gif') >= 0) return '.gif';
+  return '.jpg';
+}
+
+function apiUploadPhoto_(body) {
+  var photoId = String(body.photoId || '');
+  if (!photoId) return { ok: false, code: 400, error: '사진 번호(photoId)가 없습니다.' };
+  var dataUrl = String(body.dataUrl || '');
+  var m = /^data:([^;,]+);base64,(.+)$/i.exec(dataUrl);
+  if (!m) return { ok: false, code: 400, error: '사진 데이터가 올바르지 않습니다.' };
+  var mime = m[1] || 'image/jpeg';
+  var bytes = Utilities.base64Decode(m[2]);
+  var updatedAt = num_(body.updatedAt) || Date.now();
+  var visitId = String(body.visitId || '');
+
+  var rows = readRows_(SHEET_PHOTOS, PHOTO_HEAD);
+  var cur = null;
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i].photoId) === photoId) { cur = rows[i]; break; }
+  }
+  if (cur && num_(cur.updatedAt) > updatedAt) {
+    var oldOut = typedRow_(PHOTO_HEAD, cur);
+    oldOut.driveFileId = String(cur.driveFileId || '');
+    oldOut.mime = String(cur.mime || mime);
+    oldOut.skipped = true;
+    return { ok: true, code: 200, photo: oldOut };
+  }
+
+  var folder = receiptFolder_();
+  var file = folder.createFile(Utilities.newBlob(bytes, mime, photoId + extFor_(mime)));
+  var newId = file.getId();
+  if (cur && cur.driveFileId && String(cur.driveFileId) !== newId) {
+    try { DriveApp.getFileById(String(cur.driveFileId)).setTrashed(true); } catch (err) {}
+  }
+
+  var row = { photoId: photoId, visitId: visitId, driveFileId: newId, mime: mime, updatedAt: updatedAt, deletedAt: '' };
+  var outRows = [];
+  var found = false;
+  for (var j = 0; j < rows.length; j++) {
+    if (String(rows[j].photoId) === photoId) { outRows.push(row); found = true; }
+    else outRows.push(rows[j]);
+  }
+  if (!found) outRows.push(row);
+  writeRows_(SHEET_PHOTOS, PHOTO_HEAD, outRows);
+
+  var outRow = typedRow_(PHOTO_HEAD, row);
+  outRow.driveFileId = newId;
+  outRow.mime = mime;
+  return { ok: true, code: 200, photo: outRow };
+}
+
+function apiGetPhoto_(body) {
+  var photoId = String(body.photoId || '');
+  var rows = readRows_(SHEET_PHOTOS, PHOTO_HEAD);
+  var cur = null;
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i].photoId) === photoId) { cur = rows[i]; break; }
+  }
+  if (!cur) return { ok: false, code: 404, error: '사진을 찾을 수 없습니다.' };
+  if (num_(cur.deletedAt)) return { ok: false, code: 410, error: '지워진 사진입니다.' };
+  var fileId = String(cur.driveFileId || '');
+  if (!fileId) return { ok: false, code: 404, error: '드라이브에 사진 파일이 없습니다.' };
+  var file;
+  try { file = DriveApp.getFileById(fileId); } catch (err) {
+    return { ok: false, code: 404, error: '드라이브 사진 파일을 찾지 못했습니다.' };
+  }
+  var bytes = file.getBlob().getBytes();
+  var b64 = Utilities.base64Encode(bytes);
+  var mime = String(cur.mime || 'image/jpeg');
+  return {
+    ok: true, code: 200, photoId: photoId, mime: mime, updatedAt: num_(cur.updatedAt),
+    dataUrl: 'data:' + mime + ';base64,' + b64
+  };
+}
+</script>
 
 <div class="hist-toast" id="histToast" role="status" aria-live="polite"></div>
 <div class="hist-toast" id="printToast" role="status" aria-live="polite"></div>
@@ -3282,24 +3825,34 @@ function histNormReceipt(r){
 }
 function histNormCustomer(c){
   c = c || {}; var t = histNow();
+  var u = Number(c.updatedAt); if (!(u > 0)) u = Date.parse(c.updated_at || c.created_at || '') || Date.now();
+  var d = c.deletedAt ? Number(c.deletedAt) : null; if (d && !(d > 0)) d = null;
+  var ca = String(c.created_at || ''); if (!ca || isNaN(Date.parse(ca))) ca = new Date(u).toISOString();
+  var ua = String(c.updated_at || ''); if (!ua || isNaN(Date.parse(ua))) ua = new Date(u).toISOString();
   return { id: String(c.id || histUid('c_')), name: String(c.name == null ? '' : c.name).trim() || '(이름 없음)', memo: String(c.memo || ''),
-    created_at: String(c.created_at || t), updated_at: String(c.updated_at || c.created_at || t) };
+    created_at: ca, updated_at: ua, updatedAt: u, deletedAt: d };
 }
 function histNormVisit(v){
   v = v || {}; var t = histNow();
+  var u = Number(v.updatedAt); if (!(u > 0)) u = Date.parse(v.updated_at || v.created_at || '') || Date.now();
+  var d = v.deletedAt ? Number(v.deletedAt) : null; if (d && !(d > 0)) d = null;
+  var ca = String(v.created_at || ''); if (!ca || isNaN(Date.parse(ca))) ca = new Date(u).toISOString();
+  var ua = String(v.updated_at || ''); if (!ua || isNaN(Date.parse(ua))) ua = new Date(u).toISOString();
   return { id: String(v.id || histUid('v_')), customer_id: String(v.customer_id || ''), visit_date: String(v.visit_date || ''),
     hospital: String(v.hospital || ''), visit_type: String(v.visit_type || ''), diagnosis: String(v.diagnosis || ''), visitReason: String(v.visitReason || ''),
     calc_summary: histNormCalc(v.calc_summary), memo: String(v.memo || ''),
     receipts: Array.isArray(v.receipts) ? v.receipts.map(histNormReceipt).filter(Boolean) : [],
-    created_at: String(v.created_at || t), updated_at: String(v.updated_at || v.created_at || t) };
+    created_at: ca, updated_at: ua, updatedAt: u, deletedAt: d };
 }
-function histCustomer(id){ return H.customers.filter(function(c){ return c.id === id; })[0] || null; }
-function histVisit(id){ return H.visits.filter(function(v){ return v.id === id; })[0] || null; }
-function histVisitsOf(cid){ return H.visits.filter(function(v){ return v.customer_id === cid; }); }
+function histActiveCustomers(){ return H.customers.filter(function(c){ return !c.deletedAt; }); }
+function histActiveVisits(){ return H.visits.filter(function(v){ return !v.deletedAt; }); }
+function histCustomer(id){ return H.customers.filter(function(c){ return c.id === id && !c.deletedAt; })[0] || null; }
+function histVisit(id){ return H.visits.filter(function(v){ return v.id === id && !v.deletedAt; })[0] || null; }
+function histVisitsOf(cid){ return H.visits.filter(function(v){ return v.customer_id === cid && !v.deletedAt; }); }
 function histFindCustomerByName(name, excludeId){
   var n = String(name || '').trim().toLowerCase();
   if (!n) return null;
-  return H.customers.filter(function(c){ return c.id !== excludeId && c.name.trim().toLowerCase() === n; })[0] || null;
+  return H.customers.filter(function(c){ return !c.deletedAt && c.id !== excludeId && c.name.trim().toLowerCase() === n; })[0] || null;
 }
 function histVisitSort(a, b){
   if (a.visit_date !== b.visit_date) return a.visit_date < b.visit_date ? 1 : -1;
@@ -3446,7 +3999,7 @@ function histCustMatches(c, qn){
 }
 function histVisibleList(){
   var qn = histSearchNorm(H.search);
-  var list = H.customers.filter(function(c){ return histCustMatches(c, qn); });
+  var list = histActiveCustomers().filter(function(c){ return histCustMatches(c, qn); });
   list.sort(function(a, b){
     if (H.sort === 'recent') {
       var da = histLastDate(a.id), db = histLastDate(b.id);
@@ -3468,19 +4021,20 @@ function renderHistory(){
   }
   var note = $('#histStoreNote'); if (note) note.hidden = !!H.fallback;
   var sum = $('#histSummary');
-  var rc = 0; H.visits.forEach(function(v){ rc += (v.receipts || []).length; });
+  var acs = histActiveCustomers(), avs = histActiveVisits();
+  var rc = 0; avs.forEach(function(v){ rc += (v.receipts || []).length; });
   var host = $('#histList'); if (!host) return;
   if (!H.ready) { if (sum) sum.textContent = ''; host.innerHTML = '<div class="card"><p class="help">저장된 이력을 불러오는 중…</p></div>'; return; }
-  if (!H.customers.length) {
+  if (!acs.length) {
     if (sum) sum.textContent = '';
-    host.innerHTML = '<div class="card"><div class="empty-hint"><p class="eh-t">아직 저장한 고객이 없습니다</p><p>실손 계산 결과의 <b>이력에 저장</b>을 누르거나 위의 <b>+ 새 기록</b>으로 첫 기록을 남겨 보세요. 기록은 이 기기 안에만 저장됩니다.</p></div></div>';
+    host.innerHTML = '<div class="card"><div class="empty-hint"><p class="eh-t">아직 저장한 고객이 없습니다</p><p>실손 계산 결과의 <b>이력에 저장</b>을 누르거나 위의 <b>+ 새 기록</b>으로 첫 기록을 남겨 보세요. 기록은 이 기기에 저장되고, ‘잠금 · 동기화’에서 내 구글 시트를 연결하면 PC·폰에서 함께 봅니다.</p></div></div>';
     return;
   }
   var qn = histSearchNorm(H.search);
   var list = histVisibleList();
   if (sum) sum.textContent = qn
-    ? ('검색 결과 ' + list.length + '명 · 전체 고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건')
-    : ('고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건 · 영수증 ' + rc + '장');
+    ? ('검색 결과 ' + list.length + '명 · 전체 고객 ' + acs.length + '명 · 기록 ' + avs.length + '건')
+    : ('고객 ' + acs.length + '명 · 기록 ' + avs.length + '건 · 영수증 ' + rc + '장');
   if (!list.length) {
     host.innerHTML = '<div class="card hist-empty"><p class="hist-empty-t">일치하는 고객 이력이 없습니다.</p><p class="help">‘' + esc(H.search.trim()) + '’ 검색 결과가 없습니다. 다른 검색어를 입력하거나 × 버튼으로 검색을 지워 보세요.</p></div>';
     return;
@@ -3594,11 +4148,11 @@ function histSheetCustHint(){
   }
   if (!name) {
     box.innerHTML = '';
-    hint.textContent = H.customers.length ? '기존 고객 이름을 고르거나 새 고객 이름을 입력하세요.' : '새 고객 이름을 입력하세요.';
+    hint.textContent = histActiveCustomers().length ? '기존 고객 이름을 고르거나 새 고객 이름을 입력하세요.' : '새 고객 이름을 입력하세요.';
     return;
   }
   var q = name.toLowerCase();
-  var ms = H.customers.filter(function(c){ return c.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 5);
+  var ms = histActiveCustomers().filter(function(c){ return c.name.toLowerCase().indexOf(q) >= 0; }).slice(0, 5);
   box.innerHTML = ms.map(function(c){ return '<button type="button" class="chip sm" data-pickcust="' + esc(c.id) + '">' + esc(c.name) + '</button>'; }).join('');
   var exact = histFindCustomerByName(name);
   hint.textContent = exact ? ('기존 고객 ‘' + exact.name + '’에 저장됩니다.') : ('새 고객 ‘' + name + '’으로 저장됩니다.');
@@ -3633,7 +4187,7 @@ function histOpenSheet(opt){
   $('#hsvCustField').hidden = (sh.mode === 'edit');
   $('#hsvCustStatic').hidden = (sh.mode !== 'edit');
 
-  $('#hsvCustList').innerHTML = H.customers.map(function(c){ return '<option value="' + esc(c.name) + '"></option>'; }).join('');
+  $('#hsvCustList').innerHTML = histActiveCustomers().map(function(c){ return '<option value="' + esc(c.name) + '"></option>'; }).join('');
 
   if (sh.mode === 'edit') {
     $('#hsvCustStatic').textContent = '고객: ' + (cust ? cust.name : '(알 수 없는 고객)');
@@ -3669,17 +4223,17 @@ function histSaveSheet(){
   var errBox = $('#hsvErr');
   function fail(msg){ errBox.textContent = msg; errBox.hidden = false; try { errBox.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
   errBox.hidden = true;
-  var now = histNow();
+  var nowMs = Date.now(); var now = new Date(nowMs).toISOString();
 
   if (sh.mode === 'customer') {
     var cname = ($('#hsvCust').value || '').trim();
     if (!cname) { fail('고객 이름을 입력하세요.'); $('#hsvCust').focus(); return; }
     if (histFindCustomerByName(cname, sh.customerId)) { fail('같은 이름의 고객이 이미 있습니다.'); $('#hsvCust').focus(); return; }
     var c0 = histCustomer(sh.customerId); if (!c0) return;
-    var nc = Object.assign({}, c0, { name: cname, memo: ($('#hsvCustMemo').value || '').trim(), updated_at: now });
+    var nc = Object.assign({}, c0, { name: cname, memo: ($('#hsvCustMemo').value || '').trim(), updated_at: now, updatedAt: nowMs });
     histDbPut('customers', nc).then(function(){
       var i = H.customers.indexOf(c0); if (i >= 0) H.customers[i] = nc;
-      histCloseSheet(); renderHistory(); histToast('고객 정보를 저장했습니다');
+      histCloseSheet(); renderHistory(); histToast('고객 정보를 저장했습니다'); syncSchedule();
     }).catch(histDbFail);
     return;
   }
@@ -3693,11 +4247,15 @@ function histSaveSheet(){
 
   if (sh.mode === 'edit') {
     var v0 = histVisit(sh.visitId); if (!v0) return;
+    var newReceipts = sh.receipts.map(function(r){ return Object.assign({}, r); });
+    var newIds = {}; newReceipts.forEach(function(r){ newIds[r.id] = 1; });
+    var removedIds = (v0.receipts || []).map(function(r){ return r.id; }).filter(function(id){ return !newIds[id]; });
     var nv = Object.assign({}, v0, { visit_date: vdate, visit_type: vtype, diagnosis: diag, visitReason: reason, hospital: hosp, memo: memo,
-      receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), updated_at: now });
+      receipts: newReceipts, updated_at: now, updatedAt: nowMs });
     histDbPut('visits', nv).then(function(){
       var i = H.visits.indexOf(v0); if (i >= 0) H.visits[i] = nv;
-      histCloseSheet(); renderHistory(); histToast('기록을 수정했습니다');
+      photoMetaNote(v0.id, removedIds, newReceipts);
+      histCloseSheet(); renderHistory(); histToast('기록을 수정했습니다'); syncSchedule();
     }).catch(histDbFail);
     return;
   }
@@ -3705,19 +4263,20 @@ function histSaveSheet(){
   var name = ($('#hsvCust').value || '').trim();
   if (!name) { fail('고객 이름을 입력하세요.'); try { $('#hsvCust').focus(); } catch (e) {} return; }
   var cust = histFindCustomerByName(name), newCust = null;
-  if (!cust) { newCust = { id: histUid('c_'), name: name, memo: '', created_at: now, updated_at: now }; cust = newCust; }
+  if (!cust) { newCust = { id: histUid('c_'), name: name, memo: '', created_at: now, updated_at: now, updatedAt: nowMs, deletedAt: null }; cust = newCust; }
   var visit = { id: histUid('v_'), customer_id: cust.id, visit_date: vdate, hospital: hosp, visit_type: vtype,
     diagnosis: diag, visitReason: reason,
     calc_summary: sh.snapshot ? Object.assign({}, sh.snapshot) : null, memo: memo,
-    receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), created_at: now, updated_at: now };
+    receipts: sh.receipts.map(function(r){ return Object.assign({}, r); }), created_at: now, updated_at: now, updatedAt: nowMs, deletedAt: null };
   var p = Promise.resolve();
   if (newCust) p = p.then(function(){ return histDbPut('customers', newCust); });
   p.then(function(){ return histDbPut('visits', visit); }).then(function(){
     if (newCust) H.customers.push(newCust);
     H.visits.push(visit);
+    photoMetaNote(visit.id, [], visit.receipts);
     H.openId = cust.id;
     if (H.search) { H.search = ''; H.searchClosed = {}; var si = $('#histSearch'); if (si) si.value = ''; histSyncSearchClear(); }
-    histCloseSheet(); renderHistory(); histToast('고객 이력에 저장했습니다');
+    histCloseSheet(); renderHistory(); histToast('고객 이력에 저장했습니다'); syncSchedule();
   }).catch(histDbFail);
 }
 
@@ -3785,9 +4344,12 @@ function histRequestDeleteVisit(vid){
     actions: [{ label: '취소', value: 'cancel' }, { label: '삭제', value: 'ok', kind: 'danger' }],
     onPick: function(val){
       if (val !== 'ok') return;
-      histDbDelete('visits', vid).then(function(){
-        H.visits = H.visits.filter(function(x){ return x.id !== vid; });
-        renderHistory(); histToast('기록을 삭제했습니다');
+      var nowMs = Date.now();
+      var nv = Object.assign({}, v, { deletedAt: nowMs, updatedAt: nowMs, updated_at: new Date(nowMs).toISOString() });
+      histDbPut('visits', nv).then(function(){
+        var i = H.visits.indexOf(v); if (i >= 0) H.visits[i] = nv;
+        photoMetaNote(v.id, (v.receipts || []).map(function(r){ return r.id; }), []);
+        renderHistory(); histToast('기록을 삭제했습니다'); syncSchedule();
       }).catch(histDbFail);
     }
   });
@@ -3801,11 +4363,18 @@ function histRequestDeleteCustomer(cid){
     actions: [{ label: '취소', value: 'cancel' }, { label: '고객 삭제', value: 'ok', kind: 'danger' }],
     onPick: function(val){
       if (val !== 'ok') return;
-      histDbDeleteCustomer(cid).then(function(){
-        H.customers = H.customers.filter(function(x){ return x.id !== cid; });
-        H.visits = H.visits.filter(function(x){ return x.customer_id !== cid; });
+      var nowMs = Date.now(), nowIso = new Date(nowMs).toISOString();
+      var nc = Object.assign({}, c, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso });
+      var vs = H.visits.filter(function(x){ return x.customer_id === cid && !x.deletedAt; });
+      var nvs = vs.map(function(x){ return Object.assign({}, x, { deletedAt: nowMs, updatedAt: nowMs, updated_at: nowIso }); });
+      histDbPutMany([nc], nvs).then(function(){
+        var ci = H.customers.indexOf(c); if (ci >= 0) H.customers[ci] = nc;
+        for (var k = 0; k < vs.length; k++) {
+          var vi = H.visits.indexOf(vs[k]); if (vi >= 0) H.visits[vi] = nvs[k];
+          photoMetaNote(nvs[k].id, (nvs[k].receipts || []).map(function(r){ return r.id; }), []);
+        }
         if (H.openId === cid) H.openId = null;
-        renderHistory(); histToast('고객을 삭제했습니다');
+        renderHistory(); histToast('고객을 삭제했습니다'); syncSchedule();
       }).catch(histDbFail);
     }
   });
@@ -3826,14 +4395,14 @@ function histDialogShow(opt){
 }
 function histDialogClose(){ $('#histDialog').hidden = true; H.dlgPick = null; histUpdateLock(); }
 function histUpdateLock(){
-  var on = !$('#histSheet').hidden || !$('#histDialog').hidden || !$('#histZoom').hidden;
+  var on = !$('#histSheet').hidden || !$('#histDialog').hidden || !$('#histZoom').hidden || !$('#syncModal').hidden;
   document.body.classList.toggle('hist-lock', on);
 }
 
 /* ---- 백업(JSON) 내보내기 / 불러오기 ---- */
 function histBuildExport(includeReceipts){
-  var custs = H.customers.map(function(c){ return { id: c.id, name: c.name, memo: c.memo, created_at: c.created_at, updated_at: c.updated_at }; });
-  var visits = H.visits.map(function(v){
+  var custs = histActiveCustomers().map(function(c){ return { id: c.id, name: c.name, memo: c.memo, created_at: c.created_at, updated_at: c.updated_at }; });
+  var visits = histActiveVisits().map(function(v){
     return { id: v.id, customer_id: v.customer_id, visit_date: v.visit_date, hospital: v.hospital, visit_type: v.visit_type,
       diagnosis: v.diagnosis || '', visitReason: v.visitReason || '',
       calc_summary: v.calc_summary ? Object.assign({}, v.calc_summary) : null, memo: v.memo,
@@ -3856,10 +4425,10 @@ function histDownloadJson(obj, includeReceipts){
   histToast('백업 파일을 저장했습니다');
 }
 function histOpenExportDialog(){
-  var rc = 0; H.visits.forEach(function(v){ rc += v.receipts.length; });
+  var rc = 0; histActiveVisits().forEach(function(v){ rc += v.receipts.length; });
   histDialogShow({
     title: '백업 파일 저장(JSON)',
-    html: '<p>고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건 · 영수증 사진 ' + rc + '장을 JSON 파일 하나로 저장합니다.</p>' +
+    html: '<p>고객 ' + histActiveCustomers().length + '명 · 기록 ' + histActiveVisits().length + '건 · 영수증 사진 ' + rc + '장을 JSON 파일 하나로 저장합니다.</p>' +
       '<label class="check" for="hdReceipts"><input type="checkbox" id="hdReceipts" checked><span class="box"></span><span>영수증 사진 포함 <span class="hd-sub">(끄면 파일이 가벼워집니다)</span></span></label>' +
       '<p class="help">이 파일은 ‘설계사용 다이어리’ 같은 다른 도구로 옮길 수 있는 표준 형식(export_meta · customers · visits)입니다.</p>',
     actions: [{ label: '취소', value: 'cancel' }, { label: 'JSON 파일 저장', value: 'save', kind: 'key' }],
@@ -3901,7 +4470,7 @@ function histImportPreview(obj){
     title: '백업 불러오기',
     html: '<p>파일에 <b>고객 ' + cs + '명 · 기록 ' + vs + '건 · 영수증 사진 ' + rs + '장</b>이 있습니다.</p>' +
       (meta.exported_at ? '<p class="help">내보낸 시각: ' + esc(histFmtDateTime(meta.exported_at)) + (meta.receipts_included === false ? ' · 영수증 사진 미포함 백업' : '') + '</p>' : '') +
-      '<p>지금 이 기기에는 고객 ' + H.customers.length + '명 · 기록 ' + H.visits.length + '건이 있습니다.</p>' +
+      '<p>지금 이 기기에는 고객 ' + histActiveCustomers().length + '명 · 기록 ' + histActiveVisits().length + '건이 있습니다.</p>' +
       '<ul class="plain"><li><b>기존에 합치기</b>: 지금 기록은 두고, 같은 id는 더 최신 것(updated_at)으로 갱신합니다.</li><li><b>전체 덮어쓰기</b>: 지금 기록을 모두 지우고 파일 내용으로 바꿉니다.</li></ul>',
     actions: [{ label: '취소', value: 'cancel' }, { label: '기존에 합치기', value: 'merge', kind: 'key' }, { label: '전체 덮어쓰기', value: 'overwrite', kind: 'danger' }],
     onPick: function(val){ if (val === 'merge') histImportMerge(obj); else if (val === 'overwrite') histImportOverwrite(obj); }
@@ -3923,12 +4492,12 @@ function histImportMerge(obj){
   inc.customers.forEach(function(c){
     var cur = cMap[c.id];
     if (!cur) { cMap[c.id] = c; putCs.push(c); addedC++; }
-    else if (String(c.updated_at || '') > String(cur.updated_at || '')) { cMap[c.id] = c; putCs.push(c); updC++; }
+    else if ((c.updatedAt || 0) > (cur.updatedAt || 0)) { cMap[c.id] = c; putCs.push(c); updC++; }
   });
   inc.visits.forEach(function(v){
     var cur = vMap[v.id];
     if (!cur) { vMap[v.id] = v; putVs.push(v); addedV++; }
-    else if (String(v.updated_at || '') > String(cur.updated_at || '')) {
+    else if ((v.updatedAt || 0) > (cur.updatedAt || 0)) {
       var nv = Object.assign({}, v);
       if (!inc.receiptsIncluded && !(v.receipts && v.receipts.length) && cur.receipts.length) nv.receipts = cur.receipts.map(function(r){ return Object.assign({}, r); });
       vMap[v.id] = nv; putVs.push(nv); updV++;
@@ -3941,16 +4510,20 @@ function histImportMerge(obj){
   inc.visits.forEach(function(v){ if (newV.indexOf(vMap[v.id]) < 0) newV.push(vMap[v.id]); });
   histDbPutMany(putCs, putVs).then(function(){
     H.customers = newC; H.visits = newV;
+    inc.visits.forEach(function(v){ if (v.receipts && v.receipts.length) photoMetaNote(v.id, [], v.receipts); });
     renderHistory();
     histToast('합치기 완료 · 고객 +' + addedC + (updC ? '·' + updC + '갱신' : '') + ' · 기록 +' + addedV + (updV ? '·' + updV + '갱신' : ''));
+    syncSchedule();
   }).catch(histDbFail);
 }
 function histImportOverwrite(obj){
   var inc = histImportNormalized(obj);
   histDbReplaceAll(inc.customers, inc.visits).then(function(){
     H.customers = inc.customers; H.visits = inc.visits; H.openId = null;
+    try { localStorage.removeItem(PMETA_LS); } catch (e) {}
     renderHistory();
     histToast('덮어쓰기 완료 · 고객 ' + inc.customers.length + '명 · 기록 ' + inc.visits.length + '건');
+    syncSchedule();
   }).catch(histDbFail);
 }
 
@@ -4021,8 +4594,632 @@ function histBindEvents(){
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
     if (!$('#histZoom').hidden) { histCloseZoom(); return; }
+    if (!$('#syncModal').hidden) { syncCloseModal(); return; }
     if (!$('#histDialog').hidden) { histDialogClose(); return; }
     if (!$('#histSheet').hidden) { histCloseSheet(); return; }
+  });
+}
+
+/* ===================== ver11.6: 잠금 · 구글 시트 동기화 ===================== */
+var LOCK_LS = 'silson_calc_lock_v1', SYNC_LS = 'silson_calc_sync_v1', PMETA_LS = 'silson_calc_photo_meta_v1';
+var LOCK = { cfg: null, _offOk: false };
+var SYNC = { cfg: null, state: 'off', busy: false, timer: null, errMsg: '', photoWarn: '', pendingResync: false };
+
+function lsRead(key, dflt){ try { var t = localStorage.getItem(key); return t ? JSON.parse(t) : dflt; } catch (e) { return dflt; } }
+function lsWrite(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+function isoFromMs(ms){ var n = Number(ms); if (!(n > 0)) n = Date.now(); return new Date(n).toISOString(); }
+
+/* ---- SHA-256 (Web Crypto 우선 · 없으면 같은 결과의 내장 계산) ---- */
+function lockHex(bytes){ var s = ''; for (var i = 0; i < bytes.length; i++) s += ('0' + bytes[i].toString(16)).slice(-2); return s; }
+function lockRandomSalt(){
+  var a = new Uint8Array(16);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+  else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+  return lockHex(a);
+}
+function lockShaFallback(str){
+  function rotr(x, n){ return (x >>> n) | (x << (32 - n)); }
+  function utf8(s){ var out = [], u = encodeURIComponent(String(s)), i; for (i = 0; i < u.length; i++) { if (u.charAt(i) === '%') { out.push(parseInt(u.substr(i + 1, 2), 16)); i += 2; } else out.push(u.charCodeAt(i)); } return out; }
+  var bytes = utf8(str);
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l = bytes.length; bytes.push(0x80); while (bytes.length % 64 !== 56) bytes.push(0);
+  var bits = l * 8, hi = Math.floor(bits / 4294967296), lo = bits >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  var w = new Array(64), off, i;
+  for (off = 0; off < bytes.length; off += 64) {
+    for (i = 0; i < 16; i++) w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) | 0;
+    for (i = 16; i < 64; i++) w[i] = (w[i - 16] + (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+    var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+    for (i = 0; i < 64; i++) {
+      var t1 = (hh + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      var t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0;
+    h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + hh) | 0;
+  }
+  var out = '';
+  for (i = 0; i < 8; i++) out += ('00000000' + (h[i] >>> 0).toString(16)).slice(-8);
+  return out;
+}
+function lockSha256(str){
+  var s = String(str);
+  if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+    try {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf){ return lockHex(new Uint8Array(buf)); }, function(){ return lockShaFallback(s); });
+    } catch (e) { return Promise.resolve(lockShaFallback(s)); }
+  }
+  return Promise.resolve(lockShaFallback(s));
+}
+function lockHash(pw, salt){ return lockSha256(salt + ':' + pw); }
+
+/* ---- 잠금 상태 ---- */
+function lockLoad(){ LOCK.cfg = lsRead(LOCK_LS, null); return LOCK.cfg; }
+function lockEnabled(){ return !!(LOCK.cfg && LOCK.cfg.enabled && LOCK.cfg.salt && LOCK.cfg.hash); }
+function lockClear(){ LOCK.cfg = null; try { localStorage.removeItem(LOCK_LS); } catch (e) {} }
+function lockSaveCfg(salt, hash){ LOCK.cfg = { v: 1, enabled: true, salt: salt, hash: hash, at: histNow() }; return lsWrite(LOCK_LS, LOCK.cfg); }
+function lockShowScreen(){
+  var el = $('#lockScreen'); if (!el) return;
+  el.hidden = false; document.body.classList.add('app-locked');
+  var inp = $('#lockInput'); if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+  var le = $('#lockErr'); if (le) le.hidden = true;
+  var fg = $('#lockForgot'); if (fg) fg.hidden = true;
+  var cf = $('#lockForgotConfirm'); if (cf) cf.hidden = true;
+}
+function lockHideScreen(){ var el = $('#lockScreen'); if (el) el.hidden = true; document.body.classList.remove('app-locked'); }
+function lockTryUnlock(pw, cb){
+  if (!lockEnabled()) { cb(true); return; }
+  lockHash(pw, LOCK.cfg.salt).then(function(h){ cb(h === LOCK.cfg.hash); }, function(){ cb(false); });
+}
+function lockErrShow(id, msg){ var el = $(id); if (!el) return; el.textContent = msg || ''; el.hidden = !msg; }
+
+function lockScreenTry(){
+  var inp = $('#lockInput'), err = $('#lockErr');
+  var pw = inp ? inp.value : '';
+  if (!pw) { if (err) { err.textContent = '비밀번호를 입력하세요.'; err.hidden = false; } return; }
+  lockTryUnlock(pw, function(ok){
+    if (!ok) {
+      if (err) { err.textContent = '비밀번호가 맞지 않습니다. 다시 입력해 주세요.'; err.hidden = false; }
+      if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+      return;
+    }
+    lockHideScreen();
+    if (inp) inp.value = '';
+    histToast('잠금을 풀었습니다');
+    if (syncIsConnected()) syncDo(false);
+  });
+}
+function lockRenderModalSec(){
+  var on = lockEnabled();
+  var fo = $('#lockFormOff'), fn = $('#lockFormOn');
+  if (fo) fo.hidden = on; if (fn) fn.hidden = !on;
+  var tag = $('#lockStateTag'); if (tag) tag.textContent = on ? '켜짐' : '꺼짐';
+  lockErrShow('#lockErrOff', ''); lockErrShow('#lockErrOn', '');
+  var cf = $('#lockOffConfirm'); if (cf) cf.hidden = true; LOCK._offOk = false;
+  ['#lockCur', '#lockCh1', '#lockCh2'].forEach(function(id){ var el = $(id); if (el) el.value = ''; });
+}
+function lockModalSet(){
+  var a = ($('#lockNew1').value || ''), b = ($('#lockNew2').value || '');
+  if (a.length < 4) { lockErrShow('#lockErrOff', '4자 이상으로 정해 주세요.'); return; }
+  if (a !== b) { lockErrShow('#lockErrOff', '두 칸에 같은 비밀번호를 입력해 주세요.'); return; }
+  lockErrShow('#lockErrOff', '');
+  var salt = lockRandomSalt();
+  lockHash(a, salt).then(function(h){
+    if (!lockSaveCfg(salt, h)) { lockErrShow('#lockErrOff', '이 브라우저에는 저장할 수 없습니다.'); return; }
+    $('#lockNew1').value = ''; $('#lockNew2').value = '';
+    lockRenderModalSec(); syncSetState();
+    histToast('비밀번호를 설정했습니다. 다음에 열 때 묻습니다');
+  });
+}
+function lockModalChange(){
+  var cur = ($('#lockCur').value || ''), a = ($('#lockCh1').value || ''), b = ($('#lockCh2').value || '');
+  lockTryUnlock(cur, function(ok){
+    if (!ok) { lockErrShow('#lockErrOn', '현재 비밀번호가 맞지 않습니다.'); return; }
+    if (a.length < 4) { lockErrShow('#lockErrOn', '새 비밀번호는 4자 이상으로 정해 주세요.'); return; }
+    if (a !== b) { lockErrShow('#lockErrOn', '새 비밀번호 두 칸이 서로 다릅니다.'); return; }
+    lockErrShow('#lockErrOn', '');
+    var salt = lockRandomSalt();
+    lockHash(a, salt).then(function(h){
+      lockSaveCfg(salt, h);
+      lockRenderModalSec(); syncSetState();
+      histToast('비밀번호를 바꿨습니다');
+    });
+  });
+}
+function lockModalOffAsk(){
+  var cur = ($('#lockCur').value || '');
+  lockTryUnlock(cur, function(ok){
+    if (!ok) { lockErrShow('#lockErrOn', '현재 비밀번호가 맞지 않습니다.'); return; }
+    lockErrShow('#lockErrOn', '');
+    LOCK._offOk = true;
+    var cf = $('#lockOffConfirm'); if (cf) cf.hidden = false;
+  });
+}
+function lockModalOffConfirm(){
+  if (!LOCK._offOk) { var cf = $('#lockOffConfirm'); if (cf) cf.hidden = true; return; }
+  lockClear();
+  lockRenderModalSec(); syncSetState();
+  histToast('잠금을 해제했습니다');
+}
+
+/* ---- 시트 동기화 설정 ---- */
+function syncCfgLoad(){
+  var c = lsRead(SYNC_LS, null);
+  if (!c || typeof c !== 'object') c = {};
+  SYNC.cfg = { url: String(c.url || ''), pw: String(c.pw || ''), photoSync: c.photoSync !== false, lastSyncAt: String(c.lastSyncAt || ''), lastCounts: c.lastCounts || null, connectedAt: String(c.connectedAt || '') };
+  return SYNC.cfg;
+}
+function syncCfgSave(){ lsWrite(SYNC_LS, SYNC.cfg); }
+function syncIsConnected(){ return !!(SYNC.cfg && SYNC.cfg.url && SYNC.cfg.pw); }
+function syncUrlOk(u){ return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{10,}\/exec(\?[^\s]*)?$/.test(String(u || '').trim()); }
+function syncErrText(err){
+  var code = err && err.code;
+  if (code === 401) return '동기화 비밀번호가 맞지 않습니다. Code.gs의 ACCESS_PASSWORD와 시트 설정 탭 A2를 확인하세요.';
+  if (code === 'offline') return '인터넷 연결을 확인하세요. 연결되지 않아도 이 기기에는 그대로 저장되고, 다음에 다시 동기화합니다.';
+  if (code === 'parse') return '시트 서버 응답을 읽지 못했습니다. 주소가 …/exec 인지, 배포 액세스가 ‘모든 사용자’인지 확인하세요.';
+  if (code === 400 || code === 404 || code === 410 || code === 500) return (err && err.message) || '시트 서버가 요청을 거부했습니다.';
+  if (err && err.message) return err.message;
+  return '동기화하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+}
+function syncPost(action, data, timeoutMs){
+  var cfg = SYNC.cfg;
+  var body = Object.assign({ action: action, password: cfg.pw }, data || {});
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var tm = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, timeoutMs || 20000);
+  var opts = { method: 'POST', redirect: 'follow', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) };
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(cfg.url, opts).then(function(res){
+    clearTimeout(tm);
+    if (!res.ok) throw { sync: true, code: res.status, message: '구글 시트 서버가 오류(' + res.status + ')를 보냈습니다.' };
+    return res.text();
+  }, function(e){
+    clearTimeout(tm);
+    throw { sync: true, code: 'offline', message: 'offline' };
+  }).then(function(txt){
+    var obj;
+    try { obj = JSON.parse(txt); } catch (e) { throw { sync: true, code: 'parse', message: 'parse' }; }
+    if (!obj || obj.ok !== true) {
+      throw { sync: true, code: (obj && obj.code) || 400, message: (obj && obj.error) || '시트 서버가 요청을 거부했습니다.' };
+    }
+    return obj;
+  });
+}
+function syncSeq(items, fn){
+  var i = 0;
+  function next(){ if (i >= items.length) return Promise.resolve(); var it = items[i++]; return Promise.resolve().then(function(){ return fn(it); }).then(next); }
+  return next();
+}
+function syncStatusText(){
+  if (!syncIsConnected()) return '아직 구글 시트에 연결하지 않았습니다.';
+  var c = SYNC.cfg.lastCounts;
+  var when = SYNC.cfg.lastSyncAt ? histFmtDateTime(SYNC.cfg.lastSyncAt) : '아직 없음';
+  var s = '마지막 동기화 ' + when;
+  if (c) s += ' · 고객 ' + c.customers + '명 · 기록 ' + c.visits + '건 · 영수증 사진 ' + (c.photos || 0) + '장';
+  if (SYNC.state === 'err' && SYNC.errMsg) s += '\n⚠ ' + SYNC.errMsg;
+  if (SYNC.photoWarn) s += '\n⚠ ' + SYNC.photoWarn;
+  return s;
+}
+function syncRenderModalState(){
+  var tag = $('#syncStateTag');
+  if (tag) tag.textContent = !syncIsConnected() ? '미연결' : (SYNC.busy ? '동기화 중…' : (SYNC.state === 'err' ? '연결 오류' : '연결됨'));
+  var st = $('#syncStatus'); if (st) st.textContent = syncStatusText();
+  var ub = $('#syncUnlinkBtn'); if (ub && !ub.getAttribute('data-armed')) ub.hidden = !syncIsConnected();
+  var lt = $('#lockStateTag'); if (lt) lt.textContent = lockEnabled() ? '켜짐' : '꺼짐';
+}
+function syncSetState(state, msg){
+  if (state) SYNC.state = state;
+  if (msg !== undefined) SYNC.errMsg = msg || '';
+  var dot = $('#syncDot');
+  var d = 'off';
+  if (SYNC.busy || SYNC.state === 'busy') d = 'busy';
+  else if (syncIsConnected()) d = SYNC.state === 'err' ? 'err' : 'ok';
+  else d = lockEnabled() ? 'locked' : 'off';
+  if (dot) dot.setAttribute('data-state', d);
+  var btn = $('#syncOpenBtn');
+  if (btn) {
+    var label = { off: '잠금 · 동기화 — 설정 안 함', locked: '잠금 · 동기화 — 화면 잠금 켜짐', ok: '잠금 · 동기화 — 시트 동기화 연결됨', err: '잠금 · 동기화 — 동기화 오류', busy: '잠금 · 동기화 — 동기화 중' }[d];
+    btn.setAttribute('aria-label', label); btn.title = label;
+  }
+  syncRenderModalState();
+}
+function syncShowErr(msg){ var e = $('#syncErr'); if (!e) return; e.textContent = msg; e.hidden = false; var i = $('#syncInfo'); if (i) i.hidden = true; }
+function syncShowInfo(msg){ var e = $('#syncInfo'); if (!e) return; e.textContent = msg; e.hidden = false; var r = $('#syncErr'); if (r) r.hidden = true; }
+function syncSetBusyUi(b){
+  var t = $('#syncTestBtn'), n = $('#syncNowBtn');
+  if (t) t.disabled = b;
+  if (n) { n.disabled = b; n.textContent = b ? '동기화 중…' : '지금 동기화'; }
+}
+function syncReadForm(){ return { url: ($('#syncUrl').value || '').trim(), pw: ($('#syncPw').value || ''), photoSync: !!$('#syncPhoto').checked }; }
+function syncOpenModal(){
+  syncCfgLoad(); lockLoad();
+  var se = $('#syncErr'), si = $('#syncInfo'); if (se) se.hidden = true; if (si) si.hidden = true;
+  $('#syncUrl').value = SYNC.cfg.url || '';
+  $('#syncPw').value = SYNC.cfg.pw || '';
+  $('#syncPhoto').checked = SYNC.cfg.photoSync !== false;
+  var ub = $('#syncUnlinkBtn'); if (ub) { ub.removeAttribute('data-armed'); ub.textContent = '연결 해제'; }
+  lockRenderModalSec();
+  syncRenderModalState();
+  $('#syncModal').hidden = false; histUpdateLock();
+}
+function syncCloseModal(){ $('#syncModal').hidden = true; histUpdateLock(); }
+function syncTestClick(){
+  var f = syncReadForm();
+  if (!syncUrlOk(f.url)) { syncShowErr('주소가 올바르지 않습니다. https://script.google.com/macros/s/…/exec 형식이어야 합니다.'); return; }
+  if (!f.pw) { syncShowErr('동기화 비밀번호를 입력하세요. Code.gs의 ACCESS_PASSWORD와 같아야 합니다.'); return; }
+  var cfg = SYNC.cfg, prev = { url: cfg.url, pw: cfg.pw };
+  cfg.url = f.url; cfg.pw = f.pw; cfg.photoSync = f.photoSync;
+  syncSetBusyUi(true); SYNC.busy = true; syncSetState('busy');
+  syncPost('ping', {}, 15000).then(function(res){
+    SYNC.busy = false; syncSetBusyUi(false);
+    cfg.connectedAt = histNow(); syncCfgSave();
+    var c = res.counts || {};
+    syncShowInfo('연결 성공! 시트 ‘' + (res.sheetName || '내 시트') + '’ · 지금 저장된 고객 ' + (c.customers || 0) + '명 · 기록 ' + (c.visits || 0) + '건');
+    syncSetState('ok');
+    histToast('연결 테스트 성공');
+  }).catch(function(err){
+    SYNC.busy = false; syncSetBusyUi(false);
+    cfg.url = prev.url; cfg.pw = prev.pw;
+    var msg = syncErrText(err);
+    syncShowErr(msg);
+    syncSetState(syncIsConnected() ? 'err' : 'off', msg);
+  });
+}
+function syncNowClick(){
+  var f = syncReadForm();
+  if (!syncUrlOk(f.url)) { syncShowErr('주소가 올바르지 않습니다. https://script.google.com/macros/s/…/exec 형식이어야 합니다.'); return; }
+  if (!f.pw) { syncShowErr('동기화 비밀번호를 입력하세요. Code.gs의 ACCESS_PASSWORD와 같아야 합니다.'); return; }
+  SYNC.cfg.url = f.url; SYNC.cfg.pw = f.pw; SYNC.cfg.photoSync = f.photoSync; syncCfgSave();
+  syncRenderModalState();
+  syncDo(true).then(function(res){
+    if (res && res.ok) syncShowInfo('동기화 완료' + (res.summary ? ' · ' + res.summary : ''));
+    else if (res && res.error) syncShowErr(res.error);
+  });
+}
+function syncUnlinkClick(){
+  var b = $('#syncUnlinkBtn'); if (!b) return;
+  if (b.getAttribute('data-armed') !== '1') {
+    b.setAttribute('data-armed', '1');
+    b.textContent = '정말 연결 해제할까요? 한 번 더 누르세요';
+    return;
+  }
+  b.removeAttribute('data-armed'); b.textContent = '연결 해제';
+  SYNC.cfg.url = ''; SYNC.cfg.pw = ''; SYNC.cfg.lastSyncAt = ''; SYNC.cfg.lastCounts = null; SYNC.cfg.connectedAt = '';
+  syncCfgSave();
+  $('#syncUrl').value = ''; $('#syncPw').value = '';
+  SYNC.state = 'off'; SYNC.errMsg = '';
+  syncSetState('off');
+  syncShowInfo('연결을 해제했습니다. 이 기기의 고객 이력은 그대로 남습니다.');
+}
+function copyCodeGs(){
+  var el = document.getElementById('codeGsSrc');
+  var txt = el ? (el.textContent || '').replace(/^\n+/, '').replace(/\s+$/, '') + '\n' : '';
+  function done(ok){
+    var m = $('#copyGsMsg');
+    if (m) { m.hidden = false; m.textContent = ok ? 'Code.gs를 복사했습니다. Apps Script 편집기에서 전체 선택 → 붙여넣기 하세요.' : '자동 복사가 막혔습니다. 아래 [Code.gs 직접 보기]의 글을 길게 눌러 전체 복사해 주세요.'; }
+    histToast(ok ? 'Code.gs를 복사했습니다' : '복사하지 못했습니다');
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-999px'; ta.style.left = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove(); done(ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+
+/* ---- 사진 메타(톰스톤 포함) ---- */
+function photoMetaLoad(){ var m = lsRead(PMETA_LS, null); if (!m || typeof m !== 'object') m = {}; return m; }
+function photoMetaSave(m){ return lsWrite(PMETA_LS, m); }
+function photoMetaNote(visitId, removedIds, newReceipts){
+  if (!removedIds || !removedIds.length) { if (!newReceipts || !newReceipts.length) return; }
+  var meta = photoMetaLoad(), now = Date.now(), dirty = false;
+  (removedIds || []).forEach(function(id){
+    if (!id) return;
+    var m = meta[id] || { u: now, d: null, v: visitId };
+    m.d = now; m.u = now; m.v = visitId; meta[id] = m; dirty = true;
+  });
+  (newReceipts || []).forEach(function(r){
+    if (!r || !r.id) return;
+    var m = meta[r.id];
+    if (!m) { meta[r.id] = { u: now, d: null, v: visitId }; dirty = true; }
+    else if (m.d != null) { m.d = null; m.u = now; m.v = visitId; dirty = true; }
+  });
+  if (dirty) photoMetaSave(meta);
+  return meta;
+}
+
+/* ---- 텍스트 동기화 ---- */
+function syncOutCust(c){ return { id: c.id, name: c.name, memo: c.memo || '', updatedAt: c.updatedAt || 0, deletedAt: c.deletedAt || '' }; }
+function syncOutVisit(v){
+  return { id: v.id, customerId: v.customer_id || '', visitDate: v.visit_date || '', visitType: v.visit_type || '',
+    diagnosis: v.diagnosis || '', visitReason: v.visitReason || '', hospital: v.hospital || '', memo: v.memo || '',
+    snapshotJson: v.calc_summary ? Object.assign({}, v.calc_summary) : null, receiptCount: (v.receipts || []).length,
+    updatedAt: v.updatedAt || 0, deletedAt: v.deletedAt || '' };
+}
+function syncInCust(r){
+  if (!r || !r.id) return null;
+  var u = Number(r.updatedAt) || 0, d = r.deletedAt ? Number(r.deletedAt) : null; if (d && !(d > 0)) d = null;
+  return { id: String(r.id), name: String(r.name == null ? '' : r.name).trim() || '(이름 없음)', memo: String(r.memo || ''),
+    created_at: isoFromMs(u), updated_at: isoFromMs(u), updatedAt: u, deletedAt: d };
+}
+function syncInVisit(r){
+  if (!r || !r.id) return null;
+  var u = Number(r.updatedAt) || 0, d = r.deletedAt ? Number(r.deletedAt) : null; if (d && !(d > 0)) d = null;
+  return { id: String(r.id), customer_id: String(r.customerId || ''), visit_date: String(r.visitDate || ''),
+    hospital: String(r.hospital || ''), visit_type: String(r.visitType || ''), diagnosis: String(r.diagnosis || ''),
+    visitReason: String(r.visitReason || ''), calc_summary: histNormCalc(r.snapshotJson || null), memo: String(r.memo || ''),
+    receipts: [], created_at: isoFromMs(u), updated_at: isoFromMs(u), updatedAt: u, deletedAt: d };
+}
+function syncMergeCust(cur, rem){
+  if (!cur) return rem;
+  var newer = rem.updatedAt > (cur.updatedAt || 0) || (rem.updatedAt === (cur.updatedAt || 0) && rem.deletedAt && !cur.deletedAt);
+  if (!newer) return null;
+  var m = Object.assign({}, rem);
+  m.created_at = cur.created_at || rem.created_at;
+  m.updated_at = isoFromMs(rem.updatedAt);
+  return m;
+}
+function syncMergeVisit(cur, rem){
+  if (!cur) { var nv = Object.assign({}, rem); nv.updated_at = isoFromMs(rem.updatedAt); nv.created_at = nv.updated_at; return nv; }
+  var newer = rem.updatedAt > (cur.updatedAt || 0) || (rem.updatedAt === (cur.updatedAt || 0) && rem.deletedAt && !cur.deletedAt);
+  if (!newer) return null;
+  var m = Object.assign({}, cur, {
+    customer_id: rem.customer_id, visit_date: rem.visit_date, hospital: rem.hospital, visit_type: rem.visit_type,
+    diagnosis: rem.diagnosis, visitReason: rem.visitReason, calc_summary: rem.calc_summary, memo: rem.memo,
+    updatedAt: rem.updatedAt, updated_at: isoFromMs(rem.updatedAt), deletedAt: rem.deletedAt || null
+  });
+  m.receipts = cur.receipts || [];
+  return m;
+}
+function syncApplyText(res){
+  var changedC = [], changedV = [], i;
+  var cMap = {}; H.customers.forEach(function(c){ cMap[c.id] = c; });
+  (res.customers || []).forEach(function(rc){
+    var rem = syncInCust(rc); if (!rem) return;
+    var cur = cMap[rem.id] || null;
+    var merged = syncMergeCust(cur, rem);
+    if (merged) { cMap[rem.id] = merged; changedC.push(merged); }
+  });
+  var vMap = {}; H.visits.forEach(function(v){ vMap[v.id] = v; });
+  (res.visits || []).forEach(function(rv){
+    var rem = syncInVisit(rv); if (!rem) return;
+    var cur = vMap[rem.id] || null;
+    var merged = syncMergeVisit(cur, rem);
+    if (merged) { vMap[rem.id] = merged; changedV.push(merged); }
+  });
+  if (changedC.length || changedV.length) {
+    H.customers = Object.keys(cMap).map(function(k){ return cMap[k]; });
+    H.visits = Object.keys(vMap).map(function(k){ return vMap[k]; });
+    histDbPutMany(changedC, changedV).catch(function(){});
+    renderHistory();
+  }
+  return { changed: !!(changedC.length || changedV.length), customers: changedC.length, visits: changedV.length };
+}
+
+/* ---- 영수증 사진 동기화 ---- */
+function histVisitOfReceipt(pid){
+  for (var i = 0; i < H.visits.length; i++) {
+    var v = H.visits[i]; if (v.deletedAt) continue;
+    var rs = v.receipts || [];
+    for (var j = 0; j < rs.length; j++) if (rs[j].id === pid) return v;
+  }
+  return null;
+}
+function syncPhotosTick(){
+  var meta = photoMetaLoad(), metaDirty = false, now = Date.now();
+  H.visits.forEach(function(v){
+    if (!v.deletedAt) return;
+    (v.receipts || []).forEach(function(r){
+      var m = meta[r.id];
+      if (!m || m.d == null) { meta[r.id] = { u: v.deletedAt, d: v.deletedAt, v: v.id }; metaDirty = true; }
+    });
+  });
+  var localActive = [], seen = {};
+  H.visits.forEach(function(v){
+    if (v.deletedAt) return;
+    (v.receipts || []).forEach(function(r){
+      seen[r.id] = 1;
+      var m = meta[r.id];
+      if (!m) { m = meta[r.id] = { u: v.updatedAt || now, d: null, v: v.id }; metaDirty = true; }
+      if (m.d != null) return;
+      localActive.push({ photoId: r.id, visitId: v.id, mime: r.mime || 'image/jpeg', updatedAt: m.u || v.updatedAt || now, receipt: r, visit: v });
+    });
+  });
+  var deleted = [];
+  Object.keys(meta).forEach(function(pid){
+    var m = meta[pid];
+    if (m && m.d != null) deleted.push({ photoId: pid, visitId: m.v || '', updatedAt: m.u || m.d, deletedAt: m.d });
+  });
+  if (metaDirty) photoMetaSave(meta);
+  return syncPost('syncPhotos', {
+    photos: localActive.map(function(p){ return { photoId: p.photoId, visitId: p.visitId, mime: p.mime, updatedAt: p.updatedAt }; }),
+    deleted: deleted
+  }, 30000).then(function(res){ return syncPhotosApply(res, meta, localActive, seen); });
+}
+function syncPhotosApply(res, meta, localActive, seen){
+  var rows = (res && res.photos) || [];
+  var serverMap = {}; rows.forEach(function(r){ serverMap[r.photoId] = r; });
+  var metaDirty = false;
+  var uploads = [], downloads = [], removeList = [];
+  var laMap = {}; localActive.forEach(function(p){ laMap[p.photoId] = p; });
+
+  Object.keys(serverMap).forEach(function(pid){
+    var sr = serverMap[pid];
+    var su = Number(sr.updatedAt) || 0, sd = sr.deletedAt ? Number(sr.deletedAt) : null;
+    var la = laMap[pid];
+    if (sd) {
+      if (la) {
+        var m = meta[pid];
+        if (!m || m.d == null || (m.d || 0) < sd) removeList.push(sr);
+      } else {
+        var m2 = meta[pid] || (meta[pid] = { u: su, d: null, v: sr.visitId || '' });
+        if (m2.d == null || m2.d < sd) { m2.d = sd; m2.u = Math.max(m2.u || 0, su); m2.v = sr.visitId || m2.v || ''; metaDirty = true; }
+      }
+      return;
+    }
+    if (la) {
+      if (su > la.updatedAt && sr.driveFileId) downloads.push(sr);
+      return;
+    }
+    if (seen[pid]) return;
+    var mm = meta[pid];
+    if (mm && mm.d != null && (mm.d || 0) >= su) return;
+    if (!sr.driveFileId) return;
+    downloads.push(sr);
+  });
+  localActive.forEach(function(p){
+    var sr = serverMap[p.photoId];
+    if (!sr || sr.deletedAt || !sr.driveFileId || (Number(sr.updatedAt) || 0) < p.updatedAt) uploads.push(p);
+  });
+
+  var errs = [], changedVisits = {}, cvOrder = [];
+  function touchVisit(v){
+    v.updatedAt = Date.now(); v.updated_at = isoFromMs(v.updatedAt);
+    if (!changedVisits[v.id]) cvOrder.push(v.id);
+    changedVisits[v.id] = v;
+  }
+  function noteErr(e){ var t = syncErrText(e); if (errs.indexOf(t) < 0) errs.push(t); }
+
+  return syncSeq(downloads, function(sr){
+    return syncPost('getPhoto', { photoId: sr.photoId }, 30000).then(function(g){
+      if (!/^data:image\//i.test(g.dataUrl || '')) return;
+      var v = histVisit(sr.visitId) || histVisitOfReceipt(sr.photoId);
+      if (!v) return;
+      var rs = v.receipts || [];
+      if (!rs.some(function(r){ return r.id === sr.photoId; })) {
+        rs.push({ id: sr.photoId, name: '영수증 사진', mime: g.mime || sr.mime || 'image/jpeg', data_url: g.dataUrl, size: histDataBytes(g.dataUrl) });
+        v.receipts = rs;
+        touchVisit(v);
+      }
+      meta[sr.photoId] = { u: Number(sr.updatedAt) || Date.now(), d: null, v: v.id };
+      metaDirty = true;
+    }).catch(noteErr);
+  }).then(function(){
+    return syncSeq(uploads, function(p){
+      return syncPost('uploadPhoto', { photoId: p.photoId, visitId: p.visitId, mime: p.mime, dataUrl: p.receipt.data_url, updatedAt: p.updatedAt }, 60000).then(function(u){
+        var pr = (u && u.photo) || {};
+        var cur = meta[p.photoId] || { u: p.updatedAt, d: null, v: p.visitId };
+        cur.u = Number(pr.updatedAt) || p.updatedAt; cur.v = p.visitId; cur.d = null; cur.fileId = pr.driveFileId || cur.fileId || '';
+        meta[p.photoId] = cur; metaDirty = true;
+      }).catch(noteErr);
+    });
+  }).then(function(){
+    return syncSeq(removeList, function(sr){
+      var pid = sr.photoId;
+      var v = histVisitOfReceipt(pid);
+      if (v) {
+        v.receipts = (v.receipts || []).filter(function(r){ return r.id !== pid; });
+        touchVisit(v);
+      }
+      var m = meta[pid] || { u: 0, d: null, v: sr.visitId || '' };
+      m.d = Number(sr.deletedAt) || Date.now(); m.u = Math.max(m.u || 0, Number(sr.updatedAt) || 0); m.v = sr.visitId || m.v || '';
+      meta[pid] = m; metaDirty = true;
+    });
+  }).then(function(){
+    if (metaDirty) photoMetaSave(meta);
+    var cv = cvOrder.map(function(id){ return changedVisits[id]; });
+    if (cv.length) {
+      histDbPutMany([], cv).then(function(){ renderHistory(); SYNC.pendingResync = true; }, function(){ renderHistory(); SYNC.pendingResync = true; });
+    }
+    if (errs.length) SYNC.photoWarn = '영수증 사진 일부를 동기화하지 못했습니다: ' + errs[0];
+    return { ok: !errs.length, error: errs[0] || '' };
+  });
+}
+
+/* ---- 동기화 실행 ---- */
+function syncDo(manual){
+  if (!syncIsConnected()) { if (manual) syncShowErr('먼저 Apps Script 웹앱 주소와 동기화 비밀번호를 입력하세요.'); return Promise.resolve({ ok: false, skipped: 'off' }); }
+  if (SYNC.busy) { if (manual) histToast('동기화가 진행 중입니다…'); return Promise.resolve({ ok: false, skipped: 'busy' }); }
+  SYNC.busy = true; SYNC.photoWarn = '';
+  syncSetState('busy'); syncSetBusyUi(true);
+  var wait = H.ready ? Promise.resolve() : (H.readyP || Promise.resolve());
+  return wait.then(function(){
+    return syncPost('sync', { customers: H.customers.map(syncOutCust), visits: H.visits.map(syncOutVisit) }, 30000);
+  }).then(function(res){
+    syncApplyText(res);
+    if (SYNC.cfg.photoSync === false) return { photo: null };
+    return syncPhotosTick().then(function(pr){ return { photo: pr }; }, function(perr){
+      SYNC.photoWarn = '영수증 사진 동기화는 나중에 다시 시도합니다. (' + syncErrText(perr) + ')';
+      return { photo: { ok: false } };
+    });
+  }).then(function(){
+    SYNC.busy = false;
+    SYNC.cfg.lastSyncAt = histNow();
+    var ac = histActiveCustomers().length, av = histActiveVisits().length, rc = 0;
+    histActiveVisits().forEach(function(v){ rc += (v.receipts || []).length; });
+    SYNC.cfg.lastCounts = { customers: ac, visits: av, photos: rc };
+    syncCfgSave();
+    syncSetBusyUi(false);
+    syncSetState('ok');
+    var summary = '고객 ' + ac + '명 · 기록 ' + av + '건 · 영수증 ' + rc + '장';
+    if (manual) histToast('동기화했습니다 · ' + summary);
+    if (SYNC.pendingResync) { SYNC.pendingResync = false; syncSchedule(); }
+    return { ok: true, summary: summary };
+  }).catch(function(err){
+    SYNC.busy = false;
+    syncSetBusyUi(false);
+    var msg = syncErrText(err);
+    syncSetState('err', msg);
+    if (manual) syncShowErr(msg);
+    return { ok: false, error: msg };
+  });
+}
+function syncSchedule(){
+  if (!syncIsConnected()) return;
+  if (SYNC.timer) clearTimeout(SYNC.timer);
+  SYNC.timer = setTimeout(function(){ SYNC.timer = null; syncDo(false); }, 1500);
+}
+function syncOnFocus(){
+  if (!syncIsConnected() || SYNC.busy) return;
+  if (document.visibilityState === 'hidden') return;
+  syncDo(false);
+}
+function lockBoot(){
+  lockLoad(); syncCfgLoad();
+  if (syncIsConnected() && !SYNC.cfg.lastSyncAt) SYNC.state = 'ok';
+  syncSetState(syncIsConnected() ? (SYNC.state === 'err' ? 'err' : 'ok') : 'off', '');
+  if (lockEnabled()) lockShowScreen(); else lockHideScreen();
+}
+function syncAfterLoad(){
+  var gs = document.getElementById('codeGsSrc'), gv = $('#codeGsView');
+  if (gs && gv) gv.textContent = (gs.textContent || '').replace(/^\n+/, '').replace(/\s+$/, '');
+  var boot = H.readyP || Promise.resolve();
+  boot.then(function(){ if (syncIsConnected()) syncDo(false); });
+  window.addEventListener('focus', syncOnFocus);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') syncOnFocus(); });
+}
+function syncBindEvents(){
+  $('#syncOpenBtn').addEventListener('click', syncOpenModal);
+  $('#syncClose').addEventListener('click', syncCloseModal);
+  $('#syncBack').addEventListener('click', syncCloseModal);
+  $('#lockSetBtn').addEventListener('click', lockModalSet);
+  $('#lockChangeBtn').addEventListener('click', lockModalChange);
+  $('#lockOffBtn').addEventListener('click', lockModalOffAsk);
+  $('#lockOffCancel').addEventListener('click', function(){ var cf = $('#lockOffConfirm'); if (cf) cf.hidden = true; LOCK._offOk = false; });
+  $('#lockOffYes').addEventListener('click', lockModalOffConfirm);
+  $('#syncTestBtn').addEventListener('click', syncTestClick);
+  $('#syncNowBtn').addEventListener('click', syncNowClick);
+  $('#syncUnlinkBtn').addEventListener('click', syncUnlinkClick);
+  $('#copyGsBtn').addEventListener('click', copyCodeGs);
+  $('#lockUnlockBtn').addEventListener('click', lockScreenTry);
+  $('#lockInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); lockScreenTry(); } });
+  $('#lockForgotBtn').addEventListener('click', function(){
+    var f = $('#lockForgot'); if (!f) return;
+    f.hidden = !f.hidden;
+    var cf = $('#lockForgotConfirm'); if (cf) cf.hidden = true;
+    var fs = $('#lockForgotSync'); if (fs) fs.hidden = !syncIsConnected();
+  });
+  $('#lockForgotCancel').addEventListener('click', function(){ var f = $('#lockForgot'); if (f) f.hidden = true; });
+  $('#lockForgotReset').addEventListener('click', function(){ var cf = $('#lockForgotConfirm'); if (cf) cf.hidden = false; });
+  $('#lockForgotNo').addEventListener('click', function(){ var cf = $('#lockForgotConfirm'); if (cf) cf.hidden = true; });
+  $('#lockForgotYes').addEventListener('click', function(){
+    lockClear(); lockHideScreen(); syncSetState();
+    histToast('잠금을 초기화했습니다');
+    if (syncIsConnected()) syncDo(false);
   });
 }
 
@@ -4273,7 +5470,7 @@ function printToast(msg){
   printToast._tm = setTimeout(function(){ t.classList.remove('show'); }, 2600);
 }
 function printHead(title, sub){
-  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.5</span></div>' +
+  return '<header class="pd-head"><div class="pd-brand">실손 보험 계산기 <span class="pd-ver">ver11.6</span></div>' +
     '<h1>' + esc(title) + '</h1>' +
     (sub ? '<p class="pd-sub">' + esc(sub) + '</p>' : '') +
     '<p class="pd-meta">출력 일시 ' + esc(printStamp()) + ' · 참고용(실제 지급액·보험료 확정 아님)</p></header>';
@@ -4625,6 +5822,8 @@ function initPrintFeatures(){
 function init(){
   bindEvents();
   histBindEvents();
+  syncBindEvents();
+  lockBoot();
   initPrintFeatures();
   renderGenPanel();
   renderEditor();
@@ -4634,6 +5833,7 @@ function init(){
   renderHelper();
   setTab('calc');
   histInit();
+  syncAfterLoad();
   // 오류·수정 제보 메일 링크: 웹(파일 열기·GitHub Pages)에서는 mailto:, 미니앱에서는 prompt: 로 동작
   var rbMail = document.querySelector('.page-head .report-bar a.rb-mail');
   if (rbMail && (location.protocol === 'file:' || /(^|\.)github\.io$/i.test(location.hostname))) rbMail.href = 'mailto:' + rbMail.getAttribute('data-mail');
